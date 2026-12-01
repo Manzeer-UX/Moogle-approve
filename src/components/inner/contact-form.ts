@@ -4,7 +4,7 @@ import { failureMessage, keepPhoneChars } from "@/components/forms/validation";
 import { fetchVisitorCountry } from "@/lib/api/client";
 
 /** Field ids in the inner pages' HTML form (#f), by validation key. */
-const FIELD_IDS: Record<Exclude<keyof ContactErrors, "captcha">, string> = { name: "nm", email: "em", phone: "ph", attachments: "att" };
+const FIELD_IDS: Record<keyof ContactErrors, string> = { name: "nm", email: "em", phone: "ph", attachments: "att" };
 
 /**
  * The inner pages' contact form (#f, static HTML in src/content/pages): validates, posts to

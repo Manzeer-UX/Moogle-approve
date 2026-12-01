@@ -57,10 +57,10 @@
 .fl [aria-invalid="true"] {
   border-color: #ff8a7a;
 }
-/* the reCAPTCHA checkbox loads late (when the form is near the screen); holding its 78px
-   height means the Send button below never jumps when it appears */
+/* the inline "protected by reCAPTCHA" badge (256x60) loads late; holding its height keeps the
+   Send button from jumping when it appears */
 .fl-captcha {
-  min-height: 78px;
+  min-height: 60px;
 }
 .fl-err,
 .form-err {

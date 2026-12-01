@@ -64,7 +64,7 @@ export const INNER_PAGES: Record<string, InnerPageMeta> = {
   "enterprise-workflow-automation": {
     "slug": "enterprise-workflow-automation",
     "title": "Enterprise Workflow Automation",
-    "description": "We automate workflows end to end across your systems, combining integration, document AI, business rules, RPA and AI agents, so work flows from intake to…",
+    "description": "Our enterprise workflow automation services connect your core business systems end to end -combining API integration, document AI, business rules, RPA, and…",
     "family": "solution"
   },
   "data-engineering-services": {

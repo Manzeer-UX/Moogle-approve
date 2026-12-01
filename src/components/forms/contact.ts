@@ -17,14 +17,11 @@ export interface ContactFields {
   /** The form's extra choice (the visitor's challenge or goal), added to the comment. */
   topic?: { label: string; value: string };
   files: File[];
-  /**
-   * The reCAPTCHA token, on forms that show the checkbox. `null` means it is shown but not ticked;
-   * `undefined` means the form has no captcha.
-   */
-  recaptchaToken?: string | null;
+  /** The reCAPTCHA Enterprise token, on forms protected by it (fetched at submit time). */
+  recaptchaToken?: string;
 }
 
-export type ContactErrors = Partial<Record<"name" | "email" | "phone" | "attachments" | "captcha", string>>;
+export type ContactErrors = Partial<Record<"name" | "email" | "phone" | "attachments", string>>;
 
 const MB = MAX_ATTACHMENT_BYTES / (1024 * 1024);
 
@@ -35,7 +32,6 @@ export function validateContact(f: ContactFields): ContactErrors {
   if (!isPhone(f.phone)) errors.phone = "Please enter a valid phone number.";
   const big = f.files.find((file) => file.size > MAX_ATTACHMENT_BYTES);
   if (big) errors.attachments = `"${big.name}" is larger than ${MB} MB.`;
-  if (f.recaptchaToken === null) errors.captcha = "Please complete the reCAPTCHA verification.";
   return errors;
 }
 
@@ -57,6 +53,6 @@ export function sendContact(f: ContactFields): Promise<string> {
     companyname: f.company?.trim() || undefined,
     comment,
     attachments: f.files,
-    recaptchaToken: f.recaptchaToken ?? undefined,
+    recaptchaToken: f.recaptchaToken,
   });
 }

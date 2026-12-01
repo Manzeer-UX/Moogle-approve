@@ -82,6 +82,7 @@ h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;letter-spacing:-.03em;margi
 .cap .t{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc)}
 .cap b{font-size:18px;letter-spacing:-.01em}
 .cap p{margin:0;color:var(--ink-2);font-size:15px}
+.cap p strong{font-weight:700;color:var(--ink)}
 .cap.hl{background:var(--night);border-color:var(--night);color:#fff}
 .cap.hl p{color:var(--night-ink)}
 .cap.hl .t{background:rgba(242,169,59,.16);color:#f6b48f}
@@ -118,6 +119,9 @@ h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;letter-spacing:-.03em;margi
 .quote p{margin:0;font-size:19px;font-weight:600;line-height:1.45}
 .quote small{display:block;margin-top:8px;color:#a39ca8;font-size:13px}
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px;align-items:start}
+/* some pages split the questions into two column wrappers: space their cards with the same
+   12px, so the gap is even everywhere (and when the columns stack on mobile) */
+.qcol{display:grid;gap:12px;align-content:start}
 details.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px}
 details.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:700;font-size:16px}
 details.q summary::-webkit-details-marker{display:none}
@@ -171,6 +175,17 @@ form{display:grid;gap:14px}
 .inl span{font-weight:700;font-size:16.5px}
 .def{font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:70ch;margin:18px 0 0;color:var(--ink)}
 .def+.def{font-size:17px;color:var(--ink-2)}
+/* definition cards (Blockchain & Web3 "What are…" section): one card per definition, icon tile
+   on top, orange accent edge; same dark hover as the other pages' cards */
+.defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.def-c{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 28px 30px 32px;display:flex;flex-direction:column;gap:18px;transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s}
+.def-c::before{content:"";position:absolute;left:0;top:24px;bottom:24px;width:3px;border-radius:0 3px 3px 0;background:var(--grad)}
+.def-c .t{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);transition:background-color .2s,color .2s}
+.def-c p{margin:0;font-size:17px;line-height:1.65;color:var(--ink-2);transition:color .2s}
+.def-c:hover{transform:translateY(-4px);box-shadow:var(--shadow);background:var(--night);border-color:var(--night)}
+.def-c:hover p{color:var(--night-ink)}
+.def-c:hover .t{background:rgba(242,169,59,.16);color:#f6b48f}
+@media (max-width:760px){.defs{grid-template-columns:minmax(0,1fr)}}
 .fnote{margin-top:16px;font-size:13px;color:var(--ink-3)}
 .sub3{font-size:22px;margin:56px 0 0;letter-spacing:-.01em}
 .caps{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
@@ -220,6 +235,17 @@ form{display:grid;gap:14px}
 .sym3 + .fix3{gap:20px;margin-top:20px}
 .sym3 + .fix3 .fx{padding:24px}
 @media (max-width:1080px){.sym3{grid-template-columns:minmax(0,1fr)}.sym3 .sts{grid-column:auto}.sym3 > div:first-child{padding-right:0}}
+/* "Why Agent Projects Fail" (Agentic AI, section.fails): heading left, Gartner context right,
+   then risk -> answer cards. Scoped to .fails so no other page changes. */
+.fails-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end}
+.fails-head h2{margin-bottom:0}
+.fails-lede{margin:0;font-size:17px;line-height:1.65;color:var(--night-ink);padding-left:22px;border-left:2px solid rgba(240,138,93,.45)}
+.fails-lede em{font-style:normal;font-weight:800;background:linear-gradient(95deg,#f08a5d,#f5c26b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fails-src{display:block;margin-top:10px;font-family:var(--mono);font-size:12px;color:#8c8590}
+/* cards keep their original look; the old ".sym3 + .fix3" spacing no longer matches here, so it is set directly */
+.fails .fix3{gap:20px;margin-top:40px}
+.fails .fix3 .fx{padding:24px}
+@media (max-width:1080px){.fails-head{grid-template-columns:minmax(0,1fr);gap:20px}}
 .dark .fnote{color:#8c8590}
 .fix3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
 .dark .fx{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
@@ -255,14 +281,14 @@ form{display:grid;gap:14px}
 .arch{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;margin-top:40px}
 .stack{display:grid;gap:8px}
 .arch.solo{grid-template-columns:minmax(0,1fr)}
-.ly{display:grid;grid-template-columns:48px minmax(180px,.42fr) minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;position:relative;transition:transform .2s,border-color .2s}
-.ly:hover{transform:translateX(4px);border-color:rgba(232,97,60,.4)}
+.ly{display:grid;grid-template-columns:48px minmax(180px,.42fr) minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;position:relative;transition:transform .2s,border-color .2s,background-color .2s,color .2s}
+/* the dark treatment is the hover state only: no row is highlighted at rest */
+.ly:hover{transform:translateX(4px);background:var(--night);border-color:var(--night);color:#fff}
 .ly::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--grad);opacity:.8}
 .ly-n{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--acc)}
 .ly b{font-size:16px}
-.ly p{margin:0;color:var(--ink-2);font-size:14.5px}
-.ly.hl{background:var(--night);border-color:var(--night);color:#fff}
-.ly.hl p{color:var(--night-ink)}
+.ly p{margin:0;color:var(--ink-2);font-size:14.5px;transition:color .2s}
+.ly:hover p{color:var(--night-ink)}
 .rails{display:grid;gap:8px;grid-auto-rows:1fr}
 .rail{border-radius:16px;padding:18px;background:repeating-linear-gradient(135deg,rgba(232,97,60,.06) 0 10px,transparent 10px 20px),var(--acc-soft);border:1px dashed rgba(232,97,60,.45);display:flex;flex-direction:column;gap:6px}
 .rail b{font-size:15.5px}
@@ -330,7 +356,6 @@ form{display:grid;gap:14px}
 .tl{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(200px,.42fr);gap:22px;padding:18px 0;align-items:start;border-bottom:1px solid var(--line)}
 .tl:last-child{border-bottom:0}
 .tl-n span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--acc);font-family:var(--mono);font-weight:700;font-size:13px;color:var(--acc);position:relative;z-index:1}
-.tl:last-child .tl-n span{background:var(--grad);color:#fff;border-color:transparent}
 .tl-b b{font-size:19px}
 .tl-b p{margin:6px 0 0;color:var(--ink-2);font-size:15px}
 .tl-b .act{font-size:13.5px;color:var(--ink-3)}
@@ -363,8 +388,9 @@ form{display:grid;gap:14px}
 .tg{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
 .tg b{font-size:14.5px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
-.chips span.pr{background:var(--night);color:#fff;border-color:var(--night)}
+.chips span{font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--line);transition:background-color .2s,color .2s,border-color .2s}
+/* dark is the hover state only: no chip (PRISM AI included) is dark at rest */
+.chips span:hover{background:var(--night);color:#fff;border-color:var(--night)}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:40px;background:rgba(255,255,255,.1);border-radius:22px;overflow:hidden}
 .wy{background:#1b181f;padding:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px}
 .wy>span{font-family:var(--mono);font-weight:700;font-size:13px;color:#f5c26b;padding-top:4px}
@@ -392,12 +418,14 @@ form{display:grid;gap:14px}
 .en b{font-size:18px}
 .en p{margin:0;color:var(--ink-2);font-size:14.5px}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
-.tier{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:8px}
-.tier.on{background:var(--night);color:#fff;border-color:var(--night)}
-.tier.on p{color:var(--night-ink)}
+.tier{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s,color .2s}
+/* the dark treatment is the hover state only (same as the other pages' cards): no tier is highlighted at rest */
+.tier:hover{transform:translateY(-4px);box-shadow:var(--shadow);background:var(--night);color:#fff;border-color:var(--night)}
+.tier:hover p{color:var(--night-ink)}
+.tier:hover .ph{background:rgba(242,169,59,.2)}
 .tier b{font-size:22px}
 .cov{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--acc)}
-.tier p{margin:0;color:var(--ink-2);font-size:14.5px}
+.tier p{margin:0;color:var(--ink-2);font-size:14.5px;transition:color .2s}
 .split{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:start}
 .split .lede{font-size:17px}
 .chk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -432,14 +460,14 @@ a.sel:hover .sa{background:var(--grad);color:#fff}
 .lpl b{color:var(--ink)}
 .lpl li::marker{color:var(--acc);font-weight:800}
 .trust3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px;position:relative}
-.tl3{border-radius:22px;padding:26px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;position:relative;transition:transform .2s,box-shadow .2s}
-.tl3:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tl3{border-radius:22px;padding:26px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;position:relative;transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s,color .2s}
+/* the dark treatment is the hover state only: no layer is highlighted at rest */
+.tl3:hover{transform:translateY(-4px);box-shadow:var(--shadow);background:var(--night);border-color:var(--night);color:#fff}
 .tl3>span{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--acc);font-weight:700}
 .tl3 b{font-size:22px}
-.tl3 p{margin:0;color:var(--ink-2)}
+.tl3 p{margin:0;color:var(--ink-2);transition:color .2s}
 .tl3 em{font-style:normal;margin-top:auto;font-weight:800;color:var(--acc)}
-.tl3.hl{background:var(--night);border-color:var(--night);color:#fff}
-.tl3.hl p{color:var(--night-ink)}
+.tl3:hover p{color:var(--night-ink)}
 .trust3 .tl3:not(:last-child)::after{content:"\2192 ";position:absolute;right:-13px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;z-index:1}
 .inds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
 .ind{padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
@@ -467,24 +495,26 @@ a.sel:hover .sa{background:var(--grad);color:#fff}
 .pm p{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
 .aloop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:30px}
 .aloop span{font-weight:700;font-size:14px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
-.aloop span.h{background:var(--night);color:#fff;border-color:var(--night)}
 .aloop i{font-style:normal;color:var(--acc);font-weight:800}
 .cta .ffs{font-size:13px;color:#a39ca8}
 .fl6s{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:10px;margin-top:40px;position:relative}
-.fl6{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;position:relative}
+.fl6{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;position:relative;transition:background-color .2s,border-color .2s,transform .2s,box-shadow .2s,color .2s}
+/* same dark hover as the other pages' cards (.ly, .tl3, chips): every step looks the same at rest */
+.fl6:hover{background:var(--night);border-color:var(--night);color:#fff;transform:translateY(-4px);box-shadow:var(--shadow)}
 .fl6:not(:last-child)::after{content:"";position:absolute;right:-9px;top:30px;width:8px;height:2px;background:var(--acc)}
 .fl6 span{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--acc)}
 .fl6 b{font-size:17px}
-.fl6 p{margin:0;font-size:14px;color:var(--ink-2)}
-.fl6.ex{background:#fbf1e1;border-color:rgba(226,118,15,.4);transform:translateY(18px)}
+.fl6 p{margin:0;font-size:14px;color:var(--ink-2);transition:color .2s}
+.fl6:hover p{color:var(--night-ink)}
+/* the exception step keeps only its amber number, matching the "Exception path" legend */
 .fl6.ex span{color:#b36b0b}
+.fl6.ex:hover span{color:#f2a93b}
 .fl6l{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:13px;font-weight:700;color:var(--ink-2)}
 .fl6l span{display:flex;gap:8px;align-items:center}
 .fl6l span::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--grad)}
 .fl6l .b::before{background:#e2760f}
 @media (max-width:1080px){.fl6s{grid-template-columns:repeat(3,minmax(0,1fr))}
-.fl6::after{display:none}
-.fl6.ex{transform:none}}
+.fl6::after{display:none}}
 @media (max-width:640px){.fl6s{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1080px){.sts-g,.split,.prose,.offer,.loopw,.prism{grid-template-columns:minmax(0,1fr)}
 .fixes,.ens{grid-template-columns:repeat(2,minmax(0,1fr))}

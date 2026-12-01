@@ -34,7 +34,7 @@ const COPY = {
     company: "Company Name",
     attachments: "(PDF, DOCX, images, PPT and all file types · max 10 MB per file · up to 1 file)",
     submit: "Send Message",
-    note: "We reply within [one business day] · NDA available on request",
+    note: "We reply within one business day · NDA available on request",
   },
 } as const;
 
@@ -50,9 +50,8 @@ export function ContactForm({
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<ContactErrors>({});
   const [country, setCountry] = useState<string>(DEFAULT_COUNTRY);
-  // The /contact-us form asks for reCAPTCHA, as mooglelabs.com does.
+  // The /contact-us form is protected by reCAPTCHA Enterprise (invisible, score-based).
   const withCaptcha = variant === "contact";
-  const [captcha, setCaptcha] = useState<string | null>(null);
   const captchaRef = useRef<RecaptchaHandle>(null);
 
   // Preselect the visitor's country when the backend can tell.
@@ -83,7 +82,6 @@ export function ContactForm({
       message: text("message"),
       topic: challenge && challenge !== NOT_SURE ? { label: "Challenge", value: challenge } : undefined,
       files: data.getAll("attachments").filter((f): f is File => f instanceof File && f.size > 0),
-      recaptchaToken: withCaptcha ? captcha : undefined,
     };
 
     const found = validateContact(fields);
@@ -94,15 +92,25 @@ export function ContactForm({
     }
 
     setStatus({ kind: "sending" });
+    if (withCaptcha) {
+      // A fresh token for every submission (each one is valid for two minutes).
+      try {
+        if (!captchaRef.current) throw new Error("reCAPTCHA is not ready");
+        fields.recaptchaToken = await captchaRef.current.getToken();
+      } catch {
+        setStatus({
+          kind: "error",
+          message: "We couldn't verify your request. Please check your connection and try again.",
+        });
+        return;
+      }
+    }
     try {
       await sendContact(fields);
       form.reset();
       setStatus({ kind: "sent" });
     } catch (err) {
       setStatus({ kind: "error", message: failureMessage(err) });
-    } finally {
-      // A token is single-use: ask for a fresh tick after every attempt.
-      captchaRef.current?.reset();
     }
   };
 
@@ -191,16 +199,7 @@ export function ContactForm({
       </div>
       {withCaptcha && (
         <div className="fl">
-          <Recaptcha
-            ref={captchaRef}
-            onChange={(token) => {
-              setCaptcha(token);
-              if (token) setErrors(({ captcha: _, ...rest }) => rest);
-            }}
-            invalid={!!errors.captcha}
-            describedBy={errors.captcha ? "captcha-err" : undefined}
-          />
-          {error("captcha")}
+          <Recaptcha ref={captchaRef} />
         </div>
       )}
       <div className="sub">

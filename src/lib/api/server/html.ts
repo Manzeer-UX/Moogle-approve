@@ -1,6 +1,7 @@
 import "server-only";
 import sanitizeHtml from "sanitize-html";
 import { isSitePath, withBase } from "@/lib/routes";
+import { BASE_PATH } from "../config";
 import { mediaUrl } from "../media";
 import type { InterlinkRule } from "../types";
 
@@ -27,6 +28,18 @@ function localHref(href: string): string | null {
   if (!SITE_HOSTS.has(url.hostname)) return null;
   const path = url.pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
   return isSitePath(path) ? withBase(path) + url.search + url.hash : null;
+}
+
+/**
+ * Article images through Next's image optimiser: a WebP up to 1080px wide instead of the full
+ * upload (often several MB). One size only, no srcset, so the image keeps its natural size where
+ * it is smaller (the optimiser never enlarges) and CSS sizes it exactly as before. Skipped for
+ * static exports (no optimiser), other hosts, SVG and GIF.
+ */
+const OPTIMISE_IMAGES = process.env.NEXT_PUBLIC_STATIC_EXPORT !== "1";
+function articleImageSrc(src: string): string {
+  if (!OPTIMISE_IMAGES || !src.startsWith("/") || src.startsWith("//") || /\.(svg|gif)(\?|#|$)/i.test(src)) return src;
+  return `${BASE_PATH}/_next/image?url=${encodeURIComponent(src)}&w=1080&q=75`;
 }
 
 /** http(s), mailto, tel, root-relative or in-page links only. */
@@ -67,7 +80,7 @@ const SANITIZE: sanitizeHtml.IOptions = {
     },
     img: (tagName, attribs) => ({
       tagName,
-      attribs: { ...attribs, src: mediaUrl(attribs.src) ?? "", loading: "lazy", decoding: "async" },
+      attribs: { ...attribs, src: articleImageSrc(mediaUrl(attribs.src) ?? ""), loading: "lazy", decoding: "async" },
     }),
     iframe: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy" } }),
   },

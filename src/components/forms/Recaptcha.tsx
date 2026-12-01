@@ -119,7 +119,9 @@ export const Recaptcha = forwardRef<RecaptchaHandle, { theme?: "light" | "dark" 
     form?.addEventListener("focusin", start);
     const io =
       "IntersectionObserver" in window
-        ? new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && start(), { rootMargin: "600px 0px" })
+        ? // 200px ahead: the badge is ready before it scrolls into view, but phones that never reach
+          // the form don't download Google's script. Its 60px slot is reserved, so nothing shifts.
+          new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && start(), { rootMargin: "200px 0px" })
         : null;
     if (io) io.observe(el);
     else start();

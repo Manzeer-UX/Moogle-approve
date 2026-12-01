@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import "@/styles/contact-form.css";
+import { wireContactForm } from "./contact-form";
 
 /** Arrow keys, Home and End move between the tabs of a tablist (clicking still works as before). */
 function arrowKeys(tabs: HTMLElement[], signal: AbortSignal) {
@@ -31,7 +33,7 @@ function arrowKeys(tabs: HTMLElement[], signal: AbortSignal) {
  * The interactive parts of the inner pages, as on the original site:
  * - lifecycle tabs (.lc-t / .lc-p) on the solution pages,
  * - the handover-kit preview (#klist .ki / .kview .kp) on the challenge pages,
- * - the contact form (#f), which shows its thank-you message (#done).
+ * - the contact form (#f), which posts to the backend (see ./contact-form.ts).
  * The page markup is static HTML, so this only attaches listeners after hydration.
  */
 export function InnerPageScripts() {
@@ -72,15 +74,8 @@ export function InnerPageScripts() {
     );
     arrowKeys(kit, signal);
 
-    document.getElementById("f")?.addEventListener(
-      "submit",
-      (e) => {
-        e.preventDefault();
-        const done = document.getElementById("done");
-        if (done) done.hidden = false;
-      },
-      { signal },
-    );
+    const form = document.getElementById("f");
+    if (form instanceof HTMLFormElement) wireContactForm(form, signal);
 
     return () => ac.abort();
   }, []);

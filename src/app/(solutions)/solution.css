@@ -384,6 +384,9 @@ form{display:grid;gap:14px}
 .rc-m small{font-size:12px;color:var(--ink-3)}
 .ens{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:12px;margin-top:34px}
 .en{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+/* label, title and text share row tracks across the row of cards, so a label that wraps to two
+   lines pushes every title in that row down together and the titles stay level */
+@supports (grid-template-rows:subgrid){.en{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}}
 .en.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
 .en-h{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--acc)}
 .en b{font-size:18px}
@@ -549,3 +552,17 @@ main .icard,main .pr-trace,main .result{top:92px!important}
 .eis-a{height:22px;position:relative}
 .eis-a::before{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:2px;transform:translateX(-50%);background:var(--grad);border-radius:2px}
 .eis-a::after{content:"";position:absolute;left:50%;top:2px;width:8px;height:8px;border-left:2px solid var(--acc);border-top:2px solid var(--acc);transform:translateX(-50%) rotate(45deg)}
+
+/* the last block in a section (e.g. a footnote <p>) keeps its default bottom margin, adding ~13px under the section padding */
+section.band > .in > :last-child{margin-bottom:0}
+
+/* hover feedback for links and FAQ questions that had none */
+details.q{transition:border-color .15s}
+details.q:hover{border-color:rgba(232,97,60,.35)}
+details.q summary{transition:color .15s}
+details.q summary:hover{color:var(--acc)}
+.go{transition:gap .2s,color .15s}
+.go:hover{gap:10px;text-decoration:underline;text-underline-offset:3px}
+main p a:not([class]),main li a:not([class]){transition:color .15s}
+main p a:not([class]):hover,main li a:not([class]):hover{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+main .dark p a:not([class]):hover{color:#f6b48f}

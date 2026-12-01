@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { ConsentManager } from "@/components/consent/ConsentManager";
 import { LogoSprite } from "@/components/layout/Logo";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
-import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SITE_URL } from "@/lib/api/config";
 import "./globals.css";
 
 // Self-hosted at build time, preloaded, with metric-matched fallbacks (no layout shift on swap).
@@ -24,6 +25,8 @@ const description =
   "From enterprise challenge to production-scale intelligence. MoogleLabs finds high-value AI opportunities, defines the technology and data strategy, engineers production-grade solutions and runs them at scale.";
 
 export const metadata: Metadata = {
+  // Resolves relative Open Graph / canonical URLs (NEXT_PUBLIC_SITE_URL, see .env.example).
+  metadataBase: new URL(SITE_URL),
   title: { default: "MoogleLabs Enterprise AI", template: "%s | MoogleLabs" },
   description,
   applicationName: "MoogleLabs",
@@ -53,9 +56,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
+        {/* Each page renders its own <main id="main"> and <SiteFooter> (the same footer everywhere). */}
+        {children}
         <ScrollReveal />
+        <ConsentManager />
       </body>
     </html>
   );

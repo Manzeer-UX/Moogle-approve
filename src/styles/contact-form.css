@@ -1,0 +1,76 @@
+/*
+ * Additions to the dark contact forms (the #talk form and the inner pages' #f form) for the
+ * backend: phone with country code, attachments, and error messages. The base field styles
+ * (.fl, .two, .sub, .done) come from each template's stylesheet.
+ */
+.fl-phone {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 8px;
+}
+.fl-phone select {
+  display: block;
+  width: 100%;
+  padding: 13px 28px 13px 12px;
+  border: 1px solid var(--night-line);
+  border-radius: 11px;
+  background-color: var(--night-2);
+  background-image: linear-gradient(45deg, transparent 50%, #e9b9a2 50%), linear-gradient(135deg, #e9b9a2 50%, transparent 50%);
+  background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  appearance: none;
+}
+.fl-phone select option {
+  color: #fff;
+  background-color: var(--night-2);
+}
+.fl input[type="file"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px dashed var(--night-line);
+  border-radius: 11px;
+  background: transparent;
+  color: var(--night-ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fl input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fl label small {
+  font-weight: 500;
+  color: #8c8590;
+}
+.fl [aria-invalid="true"] {
+  border-color: #ff8a7a;
+}
+.fl-err,
+.form-err {
+  display: block;
+  margin: 6px 0 0;
+  color: #ffb4a9;
+  font-size: 13px;
+  font-weight: 600;
+}
+.form-err {
+  margin: 0;
+  font-size: 14px;
+}
+.cta form .btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+  transform: none;
+}

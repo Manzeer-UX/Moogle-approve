@@ -103,7 +103,6 @@ export const SOLUTION_GROUPS: SolutionGroup[] = [
     items: [
       { title: "AI Security & Governance", blurb: "Secure, compliant, controllable AI", slug: "ai-security-governance", icon: "shield" },
       { title: "AI Testing", blurb: "Test AI systems before launch", slug: "ai-testing-services", icon: "flask" },
-      { title: "AI Quality Engineering", blurb: "AI-powered QA for your software", slug: "ai-quality-engineering", icon: "check" },
       { title: "Web3 & Decentralized AI", blurb: "Blockchain, Web3 and decentralized AI", slug: "blockchain-web3-solutions", icon: "blocks" },
     ],
   },
@@ -220,8 +219,8 @@ export const INDUSTRIES: { name: string; icon: IconName }[] = [
   { name: "EdTech", icon: "gradCap" },
   { name: "Real Estate", icon: "house" },
   { name: "Manufacturing", icon: "factory" },
-  { name: "Insurance", icon: "umbrella" },
-  { name: "Construction", icon: "hardHat" },
+  { name: "Insurance", icon: "insurance" },
+  { name: "Construction", icon: "crane" },
   { name: "Government", icon: "columns" },
 ];
 
@@ -445,16 +444,6 @@ export const OM_ROWS: { label: string; cells: [string, string, string] }[] = [
   { label: "Governance", cells: ["Controls built in from day one", "Standard approval path", "One model for every use case"] },
   { label: "Reusable components", cells: ["First connectors and guardrails", "Component library", "New use cases in weeks"] },
   { label: "Engineering practices", cells: ["CI/CD and evaluation", "LLMOps on every release", "AI Center of Excellence"] },
-];
-
-/* ------------------------------------------------------------------ */
-/* Work (placeholder case studies, as on the original page)             */
-/* ------------------------------------------------------------------ */
-
-export const CASES = [
-  { industry: "Insurance", result: "[x]%" },
-  { industry: "Hospitality", result: "[x]×" },
-  { industry: "Manufacturing", result: "$[x]" },
 ];
 
 /* ------------------------------------------------------------------ */

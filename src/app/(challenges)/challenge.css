@@ -224,7 +224,7 @@ form{display:grid;gap:14px}
 .fl textarea{min-height:96px;resize:vertical}
 .fl ::placeholder{color:#8c8590}
 .fl select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#e9b9a2 50%),linear-gradient(135deg,#e9b9a2 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
-.fl select option{color:#16141a}
+.fl select option{color:#fff;background-color:var(--night-2)}
 .sub{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .sub small{color:#a39ca8;font-size:13px}
 .done{background:rgba(95,224,173,.12);border:1px solid rgba(95,224,173,.4);color:#bff3de;border-radius:12px;padding:14px;font-weight:600}
@@ -503,3 +503,15 @@ form{display:grid;gap:14px}
 .finder{padding:20px}
 .uc{grid-template-columns:30px minmax(0,1fr)}
 .uc .tag{grid-column:2;justify-self:start}}
+
+/* the last block in a section (e.g. a footnote <p>) keeps its default bottom margin, adding ~13px under the section padding */
+section.band > .in > :last-child{margin-bottom:0}
+
+/* hover feedback for links and FAQ questions that had none */
+summary{transition:color .15s}
+summary:hover{color:var(--blue)}
+details:hover{border-color:rgba(232,97,60,.35)}
+.crumb a{transition:color .15s}
+.crumb a:hover{color:var(--blue)}
+main p a:not([class]),main li a:not([class]){transition:color .15s}
+main p a:not([class]):hover,main li a:not([class]):hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}

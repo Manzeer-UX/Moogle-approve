@@ -24,8 +24,12 @@ const PATHS = {
   gradCap: "M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6",
   house: "M3 10.5L12 4l9 6.5V20H3zM9.5 20v-6h5v6",
   factory: "M3 21V10l6 4v-4l6 4V4h5v17zM7 17h2M12 17h2",
-  umbrella: "M3 12a9 9 0 0 1 18 0zM12 12v6a2 2 0 0 1-4 0",
-  hardHat: "M2 18h20M4 18v-2a8 8 0 0 1 16 0v2M10 8.3V6h4v2.3",
+  // a checked shield held in an open hand
+  insurance:
+    "M12 2l4.5 1.8v3.4c0 2.4-1.8 4.1-4.5 4.8-2.7-.7-4.5-2.4-4.5-4.8V3.8zM10.2 6.9l1.3 1.3 2.4-2.4M2 14h3v7H2zM5 15.5h3.2c.7 0 1.4.3 1.9.8l.7.7h2.7a1.5 1.5 0 0 1 0 3H10M5 20h9.4c.8 0 1.6-.3 2.2-.9l4.1-4a1.4 1.4 0 0 0-2-2l-3.2 3.1",
+  // tower crane: braced mast, jib with counterweight and ties, a load on the hook
+  crane:
+    "M7 21V6M10 21V6M7 9l3 3M10 12l-3 3M7 15l3 3M5 21h7M3 6h18M3 6v3h3V6M7 6l1.5-4L10 6M8.5 2L21 6M8.5 2L3 6M17 6v6M15 12h4v3h-4z",
   columns: "M3 9l9-5 9 5zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M4 18h16M3 21h18",
   chevron: "M6 9l6 6 6-6",
   menu: "M4 7h16M4 12h16M4 17h16",

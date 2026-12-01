@@ -46,7 +46,7 @@ export const INNER_PAGES: Record<string, InnerPageMeta> = {
   "ai-implementation-services": {
     "slug": "ai-implementation-services",
     "title": "AI Implementation Services",
-    "description": "A proof of concept works on sample data in an isolated sandbox. Enterprise production demands live data pipelines, deep ERP/CRM integration, security…",
+    "description": "Sandboxes run on sample data. Production requires live pipelines, ERP/CRM integrations, security guardrails, and predictable costs. MoogleLabs engineers the full stack so your AI ships safely, scales reliably, and drives measurable ROI.",
     "family": "solution"
   },
   "enterprise-ai-solutions": {
@@ -70,25 +70,25 @@ export const INNER_PAGES: Record<string, InnerPageMeta> = {
   "data-engineering-services": {
     "slug": "data-engineering-services",
     "title": "Data Engineering Services",
-    "description": "Great AI fails on broken data. Our data engineering services unify, clean, and govern your pipelines so AI ships faster and scales safely.",
+    "description": "Great AI fails on broken data. Our data engineering services unify, clean, and govern your pipelines, so AI ships faster and scales safely.",
     "family": "solution"
   },
   "ai-cloud-engineering": {
     "slug": "ai-cloud-engineering",
     "title": "AI Cloud Engineering",
-    "description": "We build and run the cloud platforms behind production AI: model serving, MLOps and LLMOps pipelines, observability and cost control on AWS, Azure, Google…",
+    "description": "We engineer and operate resilient AI platforms on AWS, Azure, Google Cloud, or your data center, keeping latency, drift, and spend in check under defined SLAs.",
     "family": "solution"
   },
   "ai-security-governance": {
     "slug": "ai-security-governance",
     "title": "AI Security & Governance Services",
-    "description": "We govern the data that feeds your AI, secure the models and agents that use it, and produce the evidence regulators and auditors ask for, so you can scale AI…",
+    "description": "We govern the data feeding your AI, secure your models and agents in production, and generate the audit-ready evidence regulators demand - so you can ship AI faster without security or compliance blind spots.",
     "family": "solution"
   },
   "ai-testing-services": {
     "slug": "ai-testing-services",
     "title": "AI Testing Services",
-    "description": "Prove your AI is accurate, safe, fair and robust before your users test it for you. We evaluate models, RAG applications and AI agents against measurable…",
+    "description": "Our ISTQB-certified QA architects audit and red-team your LLMs, RAG pipelines, and autonomous agents against measurable release gates, while deploying AI quality engineering solutions that cut testing bottlenecks across web, mobile, and enterprise platforms.",
     "family": "solution"
   },
   "ai-quality-engineering": {
@@ -100,7 +100,7 @@ export const INNER_PAGES: Record<string, InnerPageMeta> = {
   "blockchain-web3-solutions": {
     "slug": "blockchain-web3-solutions",
     "title": "Blockchain, Web3 & Decentralized AI Solutions",
-    "description": "We help enterprises and Web3 builders find where decentralization creates real value, design the right chain and token architecture, engineer audited smart…",
+    "description": "As an enterprise Web3 & blockchain development company, we help builders find where decentralization creates real value, design the right chain and token architecture, engineer custom blockchain solutions and dApps, and run them securely at scale with one partner accountable from Discover to Scale.",
     "family": "solution"
   }
 };

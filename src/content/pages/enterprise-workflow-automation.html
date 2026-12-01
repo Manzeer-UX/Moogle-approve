@@ -39,7 +39,10 @@
     <div class="fl"><label for="idea">Tell Us About Your Process</label><textarea id="idea" placeholder="e.g. Purchase approvals go back and forth by email and take a week."></textarea></div>
     <div class="two"><div class="fl"><label for="nm">Your name</label><input id="nm" placeholder="Full name"></div><div class="fl"><label for="em">Work email</label><input id="em" type="email" placeholder="name@company.com"></div></div>
     <div class="fl"><label for="co">Company</label><input id="co" placeholder="Company name"></div>
+    <div class="fl"><label for="ph">Phone</label><div class="fl-phone"><select id="cc" aria-label="Country code"></select><input id="ph" type="tel" placeholder="Phone number" autocomplete="tel-national"></div></div>
+    <div class="fl"><label for="att">Attachments <small>(optional, up to 10 MB each)</small></label><input id="att" type="file" multiple></div>
     <div class="sub"><button class="btn" type="submit">Book an Automation Discovery Sprint &#8594;</button><small>We reply within <span class="ph">[one business day]</span>. NDA available on request.</small></div>
+    <p class="form-err" id="ferr" role="alert" hidden></p>
     <div class="done" id="done" hidden>Thanks. A specialist will reply within [one business day].</div>
   </form>
 </div></section>

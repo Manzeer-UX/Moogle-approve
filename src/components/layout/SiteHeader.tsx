@@ -1,6 +1,7 @@
 import { Icon } from "@/components/ui/Icon";
 import { ALL_SOLUTIONS, CHALLENGES, SOLUTION_GROUPS } from "@/lib/content";
-import { CONTACT_HREF, pageHref, withBase } from "@/lib/routes";
+import { CONTACT_PAGE, pageHref, withBase } from "@/lib/routes";
+import { COMPANY_PAGES as NAV_LINKS } from "@/lib/site-nav";
 import { Logo } from "./Logo";
 import { BurgerButton, Drawer, HeaderBar, MegaItem, NavProvider } from "./nav-client";
 
@@ -63,8 +64,13 @@ export function SiteHeader() {
                 </a>
               </div>
             </MegaItem>
+            {NAV_LINKS.map((l) => (
+              <li key={l.slug}>
+                <a href={pageHref(l.slug)}>{l.label}</a>
+              </li>
+            ))}
           </ul>
-          <a className="sx-cta" href={CONTACT_HREF}>
+          <a className="sx-cta" href={pageHref(CONTACT_PAGE)}>
             Contact Us &#8594;
           </a>
           <BurgerButton />
@@ -94,7 +100,12 @@ export function SiteHeader() {
             ))}
           </div>
         </details>
-        <a className="sx-cta" href={CONTACT_HREF}>
+        {NAV_LINKS.map((l) => (
+          <a className="sx-plain" href={pageHref(l.slug)} key={l.slug}>
+            {l.label}
+          </a>
+        ))}
+        <a className="sx-cta" href={pageHref(CONTACT_PAGE)}>
           Contact Us &#8594;
         </a>
       </Drawer>

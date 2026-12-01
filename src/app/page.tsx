@@ -4,25 +4,27 @@ import { Hero } from "@/components/home/Hero";
 import { Lifecycle } from "@/components/home/Lifecycle";
 import { OperatingModel } from "@/components/home/OperatingModel";
 import { Platforms } from "@/components/home/Platforms";
-import { Solutions } from "@/components/home/Solutions";
 import { Talk } from "@/components/home/Talk";
 import { Why } from "@/components/home/Why";
 import { Work } from "@/components/home/Work";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import "./home.css";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <Capabilities />
-      <Work />
-      <Platforms />
-      <Lifecycle />
-      <Why />
-      <OperatingModel />
-      <Solutions />
-      <Talk />
-      <Faq />
+      <main id="main">
+        <Hero />
+        <Capabilities />
+        <Work />
+        <Platforms />
+        <Lifecycle />
+        <Why />
+        <OperatingModel />
+        <Talk />
+        <Faq />
+      </main>
+      <SiteFooter />
     </>
   );
 }

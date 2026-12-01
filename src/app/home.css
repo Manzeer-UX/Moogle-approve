@@ -1660,105 +1660,6 @@ section.band.hero {
   transition-delay: 1.2s;
 }
 
-/* ---------- solutions ---------- */
-#solutions {
-  background: var(--bg);
-}
-.so-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
-  flex-wrap: wrap;
-}
-.so-head p {
-  max-width: 420px;
-  color: var(--ink-2);
-}
-.so-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 44px;
-}
-.so-col {
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 22px 18px 12px;
-  background: var(--card);
-  position: relative;
-  overflow: hidden;
-}
-.so-col::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 3px;
-  background: var(--grad);
-  opacity: 0.85;
-}
-.so-col h3 {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  font-weight: 700;
-  padding: 0 8px 10px;
-}
-.so-col ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.so-it {
-  display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) 24px;
-  gap: 12px;
-  align-items: center;
-  padding: 13px 8px;
-  border-top: 1px solid var(--line);
-  border-radius: 12px;
-  transition: background 0.15s;
-}
-.so-it:hover {
-  background: var(--surface);
-}
-.so-it .si {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  background: rgba(232, 97, 60, 0.09);
-  color: #e8613c;
-}
-.so-it .si svg {
-  width: 19px;
-  height: 19px;
-}
-.so-it b {
-  display: block;
-  font-size: 15px;
-  line-height: 1.3;
-}
-.so-it small {
-  display: block;
-  font-size: 12.5px;
-  color: var(--ink-3);
-  margin-top: 2px;
-}
-.so-it .ar {
-  color: var(--ink-3);
-  transition: transform 0.15s, color 0.15s;
-}
-.so-it:hover .ar {
-  transform: translateX(3px);
-  color: #e8613c;
-}
-
 /* ---------- work ---------- */
 .work {
   background: var(--bg);
@@ -1778,11 +1679,50 @@ section.band.hero {
   box-shadow: var(--shadow);
 }
 .cv {
-  height: 110px;
+  position: relative;
+  overflow: hidden;
+  height: 150px;
   padding: 14px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+}
+/* case study image from the backend; the gradient shows if it is missing or fails to load */
+.cv img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cv img.is-broken {
+  display: none;
+}
+.cv .ind {
+  position: relative;
+}
+.case {
+  display: flex;
+  flex-direction: column;
+}
+.cb {
+  flex: 1;
+  align-content: start;
+}
+.cb h3 a:hover {
+  color: var(--accent);
+}
+.cb p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.case-more {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
 }
 .cv.c1 {
   background: linear-gradient(135deg, #e8613c, #f2a93b);
@@ -1935,7 +1875,8 @@ section.band.hero {
   color: #8c8590;
 }
 .fl select option {
-  color: #16141a;
+  color: #fff;
+  background-color: var(--night-2);
 }
 .sub {
   display: flex;
@@ -1981,9 +1922,6 @@ section.band.hero {
   }
 }
 @media (max-width: 960px) {
-  .so-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .omx-h {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -2253,4 +2191,27 @@ section.band.hero {
     padding: 0 0 22px 36px;
     font-size: 15px;
   }
+}
+
+/* ---------- hover feedback for links that had none ---------- */
+.case-more,
+.pl > a {
+  transition: color 0.15s;
+}
+.case:hover .case-more,
+.case-more:hover,
+.pl > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pl > a:hover {
+  color: #fff;
+}
+.hub {
+  transition: box-shadow 0.25s var(--ease), filter 0.25s;
+}
+.hub:hover {
+  filter: brightness(1.08);
+  animation: none;
+  box-shadow: 0 0 0 14px rgba(232, 97, 60, 0.16), 0 22px 48px rgba(232, 97, 60, 0.45);
 }

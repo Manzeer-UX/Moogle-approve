@@ -1,0 +1,164 @@
+/*
+ * Contact page (/contact-us). Shared tokens, header and footer come from globals.css; the dark
+ * form card (.cta, .fl, .two, .sub) comes from styles/talk.css.
+ */
+
+/* ---------- heading + steps ---------- */
+section.band.ct-hero {
+  padding-block: 72px 48px;
+  background: var(--surface);
+}
+.ct-hero h1 {
+  margin-top: 14px;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.ct-steps {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  counter-reset: none;
+}
+.ct-steps li {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 24px 26px;
+  box-shadow: var(--shadow);
+}
+.ct-steps li:not(:last-child)::after {
+  content: "\2192";
+  position: absolute;
+  right: -17px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  text-align: center;
+  color: var(--accent);
+  font-weight: 700;
+}
+.ct-n {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 14px;
+}
+.ct-steps small {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.ct-steps b {
+  display: block;
+  margin-top: 6px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+/* ---------- form ---------- */
+section.band.ct-form {
+  padding-block: 64px;
+}
+.ct-form .cta h2 {
+  font-size: clamp(28px, 3.2vw, 42px);
+}
+.ct-reach {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.ct-reach li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ct-reach .ico {
+  color: var(--accent);
+}
+.ct-reach a {
+  color: #fff;
+  font-weight: 600;
+}
+.ct-reach a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- offices ---------- */
+section.band.ct-offices {
+  padding-block: 32px 96px;
+}
+.ct-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.ct-office {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+}
+.ct-office .t {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ct-office b {
+  display: block;
+  margin-top: 16px;
+  font-size: 18px;
+}
+.ct-office p {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 960px) {
+  .ct-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .ct-steps,
+  .ct-grid {
+    grid-template-columns: 1fr;
+  }
+  .ct-steps li:not(:last-child)::after {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  /* match the 64px mobile band rhythm */
+  section.band.ct-hero {
+    padding-block: 56px 40px;
+  }
+  section.band.ct-offices {
+    padding-bottom: 64px;
+  }
+}

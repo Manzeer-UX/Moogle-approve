@@ -1,4 +1,5 @@
 import { INNER_PAGES } from "./inner-pages";
+import { PORTED_PATHS } from "./service-slugs";
 
 /**
  * Link helpers.
@@ -9,11 +10,20 @@ import { INNER_PAGES } from "./inner-pages";
  */
 export const LEGACY_SITE = "https://stgps.appsndevs.com/BEL/mooglelabs_v1/";
 
-const PORTED = new Set(Object.keys(INNER_PAGES));
+const PORTED = new Set<string>([...Object.keys(INNER_PAGES), ...PORTED_PATHS, "blog", "case-study", "sitemap", "contact-us"]);
 
-// Read at build time (pages are prerendered); see next.config.ts.
-const BASE = process.env.NEXT_BASE_PATH ?? "";
-const TRAILING_SLASH = process.env.NEXT_OUTPUT === "export";
+/** Blog posts and case studies come from the backend, so any slug under these is a page here. */
+const CMS_PATH = /^(blog|case-study)\/[^/]+$/;
+
+/** True when a path ("agentic-ai", "/blog/<slug>", "case-study/<slug>") is a page of this site. */
+export function isSitePath(path: string): boolean {
+  const p = path.replace(/^\/+|\/+$/g, "");
+  return p === "" || PORTED.has(p) || CMS_PATH.test(p);
+}
+
+// Set in next.config.ts (inlined into client code too).
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const TRAILING_SLASH = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 
 /**
  * A root-relative href ("/agentic-ai#how") for a plain <a>: adds the deployment's base path and,
@@ -29,11 +39,14 @@ export function withBase(href: string): string {
 }
 
 export function pageHref(slug: string, hash = ""): string {
-  return PORTED.has(slug) ? withBase(`/${slug}${hash}`) : `${LEGACY_SITE}${slug}.html${hash}`;
+  return isSitePath(slug) ? withBase(`/${slug}${hash}`) : `${LEGACY_SITE}${slug}.html${hash}`;
 }
 
 /** The contact section: every page (home and inner) ends with section#talk. */
 export const CONTACT_HREF = "#talk";
+
+/** The Contact Us page, linked from the header button. */
+export const CONTACT_PAGE = "contact-us";
 
 export const EXTERNAL = {
   devforge: "https://devforge.ai",

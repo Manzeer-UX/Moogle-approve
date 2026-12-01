@@ -165,8 +165,11 @@
       <div class="fl"><label for="nm">Your name</label><input id="nm" placeholder="Full name"></div>
       <div class="fl"><label for="em">Work email</label><input id="em" type="email" placeholder="name@company.com"></div>
     </div>
+    <div class="fl"><label for="ph">Phone</label><div class="fl-phone"><select id="cc" aria-label="Country code"></select><input id="ph" type="tel" placeholder="Phone number" autocomplete="tel-national"></div></div>
+    <div class="fl"><label for="att">Attachments <small>(optional, up to 10 MB each)</small></label><input id="att" type="file" multiple></div>
     <div class="sub"><button class="btn" type="submit">Get my AI risk assessment &#8594;</button><small>We reply within [one business day].</small></div>
+    <p class="form-err" id="ferr" role="alert" hidden></p>
     <div class="done" id="done" hidden>Thanks. A governance expert will reply within [one business day].</div>
   </form>
 </div></section>
-<div style="height:72px"></div>
+

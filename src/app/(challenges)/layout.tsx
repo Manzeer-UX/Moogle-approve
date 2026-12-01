@@ -1,6 +1,12 @@
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import "./challenge.css";
 
 /** The five challenge pages share one template; its stylesheet is inlined only into these pages. */
 export default function ChallengesLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <main id="main">{children}</main>
+      <SiteFooter />
+    </>
+  );
 }

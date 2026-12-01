@@ -7,9 +7,12 @@
 next-env.d.ts
 *.tsbuildinfo
 
-# env files
+# env files (never pushed)
 .env*
 !.env.example
+
+# server-only process config (PM2), never pushed
+ecosystem.config.js
 
 # logs
 npm-debug.log*

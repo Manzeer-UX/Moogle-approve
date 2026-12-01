@@ -80,6 +80,34 @@ src/
     routes.ts          link helpers (base path, contact anchor, external links)
 ```
 
+## Backend API
+
+Content, SEO, forms, consent and tracking come from the MoogleLabs backend. Copy `.env.example`
+to `.env.local` and set `BACKEND_URL` (staging: `https://stgps.appsndevs.com/moogleadmin`).
+
+```
+src/lib/api/
+  config.ts, http.ts, types.ts, media.ts   shared: env, JSON helper + ApiError, response types, media URLs
+  server/      server only: cached, tagged reads (blogs, case studies, testimonials, SEO), HTML sanitising, metadata
+  client/      browser: blog paging, AI summary, consultation, newsletter, consent, visitor events
+```
+
+- **Server reads** use `BACKEND_URL` through the Next.js data cache (5 min for content, 60 s for SEO), with
+  cache tags from `lib/api/server/tags.ts`. A failed optional read logs a warning and the page keeps its
+  ported copy. Builds limit parallel requests and retry transient failures.
+- **Browser calls** go to the site's own origin, and `next.config.ts` proxies the backend paths. For a
+  static export, set `NEXT_PUBLIC_API_BASE_URL` (e.g. `/moogleadmin` when served from the backend's host).
+- **Pages**: `/blog` and `/blog/<slug>`, `/case-study/<slug>` (CMS first; the ported pages are the fallback
+  when the backend is unreachable), plus testimonials, case-study and insights blocks on service pages. Every
+  page uses its published `/api/service-meta` record for metadata and JSON-LD when there is one.
+- **Website-owned routes**: `GET /api/all-slugs`, `POST /api/revalidate` (header `x-revalidate-secret`, body
+  `{ paths, tags }`), `/sitemap.xml`, and CMS redirects in `src/proxy.server.ts`.
+- Files named `*.server.ts` (proxy, revalidate) need a Node server, so `npm run build:static` leaves them out.
+- **Contact forms** (the `#talk` form and the inner pages' form) post to `/api/contact` with phone, country
+  code and optional attachments (10 MB each). Shared checks and payload: `components/forms/contact.ts`.
+- **Case studies** come only from the backend (listing at `/case-study`, detail pages, service-page grid,
+  homepage cards, footer and sitemap). There is no static copy: sections hide when the backend has none.
+
 ## Inner pages
 
 The 15 inner pages are ported from staging as-is: the same markup and the same template styles,

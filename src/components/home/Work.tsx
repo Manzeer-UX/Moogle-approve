@@ -1,30 +1,51 @@
-import { CASES, CLIENTS } from "@/lib/content";
+import { MediaFallback } from "@/components/ui/MediaFallback";
+import { listCaseStudyHighlights, optional } from "@/lib/api/server";
+import { mediaUrl } from "@/lib/api/media";
+import { CLIENTS } from "@/lib/content";
+import { pageHref } from "@/lib/routes";
 
-export function Work() {
+/** "Work we've delivered": the latest case studies from the backend (no static cards). */
+export async function Work() {
+  const cases = await optional(listCaseStudyHighlights(3), [], "homepage case studies");
+
   return (
     <section className="band work" id="work">
       <div className="in">
         <div className="eyebrow">Work we&apos;ve delivered</div>
         <h2>Proof, not promises</h2>
-        <div className="cases">
-          {CASES.map((c, i) => (
-            <article className="case" key={c.industry}>
-              <div className={`cv c${i + 1}`}>
-                <span className="ind">{c.industry}</span>
-                <span className="phl">Sample &#183; replace</span>
-              </div>
-              <div className="cb">
-                <small>[Client name]</small>
-                <h3>[Project title]</h3>
-                <p>[One line on the challenge and what we built]</p>
-                <div className="res">
-                  <b>{c.result}</b>
-                  <span>[Headline result]</span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        {cases.length > 0 && (
+          <div className="cases">
+            {cases.map((c, i) => {
+              const href = pageHref(`case-study/${c.slug}`);
+              const img = mediaUrl(c.image);
+              return (
+                <article className="case" key={c.slug}>
+                  <div className={`cv c${(i % 3) + 1}`} data-media>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- backend media, no image optimiser in static exports */}
+                    {img && <img src={img} alt={c.imageAlt ?? ""} width={640} height={280} loading="lazy" decoding="async" />}
+                    {c.industry && <span className="ind">{c.industry}</span>}
+                  </div>
+                  <div className="cb">
+                    {c.category && <small>{c.category}</small>}
+                    <h3>
+                      <a href={href}>{c.title}</a>
+                    </h3>
+                    {c.summary && <p>{c.summary}</p>}
+                    {c.result && (
+                      <div className="res">
+                        <b>{c.result.value}</b>
+                        <span>{c.result.label}</span>
+                      </div>
+                    )}
+                    <a className="case-more" href={href} aria-hidden="true" tabIndex={-1}>
+                      Read case study &#8594;
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
         <div className="trust">
           <div className="names">
             {CLIENTS.map((n) => (
@@ -34,6 +55,7 @@ export function Work() {
           <small>Replace names with logos once each client approves.</small>
         </div>
       </div>
+      <MediaFallback />
     </section>
   );
 }

@@ -1,0 +1,110 @@
+/*
+ * The #talk contact section (<Talk>: .cta / .two / .fl / .sub / .done), copied from home.css for
+ * pages that don't load the homepage stylesheet (sitemap, service pages).
+ */
+.cta {
+  background: linear-gradient(140deg, var(--night) 30%, #3a2018);
+  color: #fff;
+  border-radius: 28px;
+  padding: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  left: -200px;
+  bottom: -300px;
+  background: rgba(232, 97, 60, 0.28);
+  filter: blur(80px);
+}
+.cta > * {
+  position: relative;
+}
+.cta h2 {
+  color: #fff;
+}
+.cta .lede {
+  color: var(--night-ink);
+}
+.cta .eyebrow {
+  color: #e9b9a2;
+}
+.cta form {
+  display: grid;
+  gap: 14px;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.fl label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--night-ink);
+  margin-bottom: 6px;
+}
+.fl input,
+.fl select,
+.fl textarea {
+  display: block;
+  width: 100%;
+  background: var(--night-2);
+  border: 1px solid var(--night-line);
+  border-radius: 11px;
+  padding: 13px 14px;
+  color: #fff;
+  font-size: 15px;
+}
+.fl textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.fl ::placeholder {
+  color: #8c8590;
+}
+.fl select option {
+  color: #fff;
+  background-color: var(--night-2);
+}
+.sub {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sub small {
+  color: #a39ca8;
+  font-size: 13px;
+}
+.done {
+  background: rgba(95, 224, 173, 0.12);
+  border: 1px solid rgba(95, 224, 173, 0.4);
+  color: #bff3de;
+  border-radius: 12px;
+  padding: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 1080px) {
+  .cta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cta {
+    padding: 32px 20px;
+    border-radius: 22px;
+  }
+}

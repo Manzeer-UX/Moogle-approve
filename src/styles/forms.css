@@ -1,0 +1,85 @@
+/*
+ * Light card forms that talk to the backend (components/forms): consultation request and
+ * newsletter signup. The dark #talk form keeps its own styles in talk.css.
+ */
+.cform {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.cform h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.cform-f label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.cform input,
+.cform select,
+.cform textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.cform textarea {
+  resize: vertical;
+}
+.cform input:focus,
+.cform select:focus,
+.cform textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.cform [aria-invalid="true"] {
+  border-color: #b3261e;
+}
+.cform-phone {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 8px;
+}
+.cform .btn {
+  justify-content: center;
+  margin-top: 4px;
+  cursor: pointer;
+}
+.cform .btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.cform-err {
+  display: block;
+  margin: 6px 0 0;
+  color: #b3261e;
+  font-size: 13.5px;
+}
+.cform-news {
+  box-shadow: none;
+  background: var(--surface);
+}
+.cform-done {
+  gap: 6px;
+}
+.cform-done b {
+  font-size: 18px;
+}
+.cform-done p {
+  margin: 0;
+  color: var(--ink-2);
+}

@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/ui/CmsImage";
 import { mediaUrl } from "@/lib/api/media";
 import type { BlogSummary } from "@/lib/api/types";
 import { pageHref } from "@/lib/routes";
@@ -23,8 +24,15 @@ export function BlogCard({ post }: { post: BlogSummary }) {
     <li>
       <a className="blog-card" href={blogHref(post.slug)}>
         <span className="blog-card-img" data-media>
-          {/* eslint-disable-next-line @next/next/no-img-element -- backend media, no image optimiser in static exports */}
-          {img && <img src={img} alt={post.featuredImageAlt?.trim() ?? ""} width={640} height={360} loading="lazy" decoding="async" />}
+          {img && (
+            <CmsImage
+              src={img}
+              alt={post.featuredImageAlt?.trim() ?? ""}
+              width={640}
+              height={360}
+              sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 400px"
+            />
+          )}
         </span>
         <span className="blog-card-b">
           {tag && <span className="svc-tag">{tag}</span>}

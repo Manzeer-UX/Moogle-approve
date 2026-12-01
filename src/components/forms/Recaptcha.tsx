@@ -65,21 +65,45 @@ export const Recaptcha = forwardRef<
   }));
 
   useEffect(() => {
+    const el = box.current;
+    if (!el) return;
     let live = true;
-    loadRecaptcha()
-      .then((g) => {
-        if (!live || !box.current || widget.current !== null) return;
-        widget.current = g.render(box.current, {
-          sitekey: RECAPTCHA_SITE_KEY,
-          theme,
-          callback: (token: string) => change.current(token),
-          "expired-callback": () => change.current(null),
-          "error-callback": () => change.current(null),
-        });
-      })
-      .catch(() => change.current(null));
+    let started = false;
+
+    // Google's script is ~350 KB, so it is fetched only when the visitor is about to need it:
+    // the checkbox comes near the screen, or they start filling in the form.
+    const start = () => {
+      if (started) return;
+      started = true;
+      io?.disconnect();
+      form?.removeEventListener("focusin", start);
+      loadRecaptcha()
+        .then((g) => {
+          if (!live || widget.current !== null) return;
+          widget.current = g.render(el, {
+            sitekey: RECAPTCHA_SITE_KEY,
+            theme,
+            callback: (token: string) => change.current(token),
+            "expired-callback": () => change.current(null),
+            "error-callback": () => change.current(null),
+          });
+        })
+        .catch(() => change.current(null));
+    };
+
+    const form = el.closest("form");
+    form?.addEventListener("focusin", start);
+    const io =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && start(), { rootMargin: "600px 0px" })
+        : null;
+    if (io) io.observe(el);
+    else start();
+
     return () => {
       live = false;
+      io?.disconnect();
+      form?.removeEventListener("focusin", start);
     };
   }, [theme]);
 

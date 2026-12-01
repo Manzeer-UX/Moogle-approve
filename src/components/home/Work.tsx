@@ -1,3 +1,4 @@
+import { CmsImage } from "@/components/ui/CmsImage";
 import { MediaFallback } from "@/components/ui/MediaFallback";
 import { listCaseStudyHighlights, optional } from "@/lib/api/server";
 import { mediaUrl } from "@/lib/api/media";
@@ -21,8 +22,9 @@ export async function Work() {
               return (
                 <article className="case" key={c.slug}>
                   <div className={`cv c${(i % 3) + 1}`} data-media>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- backend media, no image optimiser in static exports */}
-                    {img && <img src={img} alt={c.imageAlt ?? ""} width={640} height={280} loading="lazy" decoding="async" />}
+                    {img && (
+                      <CmsImage src={img} alt={c.imageAlt ?? ""} width={640} height={280} sizes="(max-width: 1080px) 100vw, 400px" />
+                    )}
                     {c.industry && <span className="ind">{c.industry}</span>}
                   </div>
                   <div className="cb">

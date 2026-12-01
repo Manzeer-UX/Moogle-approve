@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CmsImage } from "@/components/ui/CmsImage";
 import { CASE_CATEGORIES, type CaseCard } from "@/lib/case-studies";
 import { pageHref } from "@/lib/routes";
 
@@ -28,8 +29,13 @@ export function CaseStudies({ items, showAll = true }: { items: CaseCard[]; show
           <li key={c.slug ?? c.title} className={c.image ? "has-img" : undefined}>
             {c.image && (
               <span className="svc-case-img" data-media>
-                {/* eslint-disable-next-line @next/next/no-img-element -- backend media, no image optimiser in static exports */}
-                <img src={c.image} alt={c.imageAlt ?? ""} width={640} height={360} loading="lazy" decoding="async" />
+                <CmsImage
+                  src={c.image}
+                  alt={c.imageAlt ?? ""}
+                  width={640}
+                  height={360}
+                  sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 400px"
+                />
               </span>
             )}
             {c.category && <span className="svc-tag">{c.category}</span>}

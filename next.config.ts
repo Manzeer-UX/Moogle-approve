@@ -52,6 +52,13 @@ const nextConfig: NextConfig = {
   pageExtensions: isStaticExport ? ["tsx", "ts"] : ["tsx", "ts", "server.ts"],
   // Client code builds links and API URLs with the base path too.
   env: { NEXT_PUBLIC_BASE_PATH: basePath ?? "", NEXT_PUBLIC_STATIC_EXPORT: isStaticExport ? "1" : "" },
+  images: {
+    // CMS uploads are resized and served as WebP by next/image (see components/ui/CmsImage).
+    // A static export has no server to do that, so images are served as uploaded there.
+    unoptimized: isStaticExport,
+    // A 1280 step so 2x screens showing a ~600px card don't jump straight to the 1920 file.
+    deviceSizes: [640, 750, 828, 1080, 1280, 1920, 2048, 3840],
+  },
   experimental: {
     // Inline the (small) stylesheet into the HTML: removes the only render-blocking request.
     inlineCss: true,

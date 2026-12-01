@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Talk } from "@/components/home/Talk";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CmsImage } from "@/components/ui/CmsImage";
 import { routeJsonLd, routeMetadata } from "@/lib/api/server";
 import { CASE_STUDIES_INTRO, type Insight } from "@/lib/case-studies";
 import { CONTACT_HREF, pageHref, withBase } from "@/lib/routes";
@@ -356,8 +357,14 @@ export async function ServicePage({ data }: { data: ServicePageData }) {
           </div>
           {data.hero.image && (
             <div className="svc-hero-img">
-              {/* eslint-disable-next-line @next/next/no-img-element -- backend media, no image optimiser in static exports */}
-              <img src={data.hero.image} alt={data.hero.imageAlt ?? ""} width={720} height={540} fetchPriority="high" decoding="async" />
+              <CmsImage
+                src={data.hero.image}
+                alt={data.hero.imageAlt ?? ""}
+                width={720}
+                height={540}
+                sizes="(max-width: 1080px) 100vw, 620px"
+                preload
+              />
             </div>
           )}
           {!data.hero.image && data.glance !== false && highlights.length > 0 && cardsBlock?.kind === "cards" && (

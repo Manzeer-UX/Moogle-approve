@@ -6,6 +6,7 @@ import { ConsultationForm } from "@/components/forms/ConsultationForm";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { Talk } from "@/components/home/Talk";
 import { JsonLd, toJsonLd } from "@/components/seo/JsonLd";
+import { CmsImage } from "@/components/ui/CmsImage";
 import { absoluteMediaUrl, mediaUrl } from "@/lib/api/media";
 import { SITE_URL } from "@/lib/api/config";
 import {
@@ -158,8 +159,7 @@ export default async function BlogPostPage({ params }: Props) {
           <article className="blog-col">
             {hero && (
               <figure className="blog-figure" data-media>
-                {/* eslint-disable-next-line @next/next/no-img-element -- backend media, no image optimiser in static exports */}
-                <img src={hero} alt={heroAlt} width={1200} height={630} fetchPriority="high" />
+                <CmsImage src={hero} alt={heroAlt} width={1200} height={630} sizes="(max-width: 1080px) 100vw, 860px" preload />
               </figure>
             )}
             <BlogSummary title={title} />
@@ -186,8 +186,7 @@ export default async function BlogPostPage({ params }: Props) {
               <aside className="blog-author" aria-label="About the author">
                 <span className="blog-author-av" data-media aria-hidden="true">
                   {initials(authorName)}
-                  {/* eslint-disable-next-line @next/next/no-img-element -- backend media */}
-                  {avatar && <img src={avatar} alt="" width={72} height={72} loading="lazy" decoding="async" />}
+                  {avatar && <CmsImage src={avatar} alt="" width={72} height={72} />}
                 </span>
                 <div>
                   <span>Written by</span>

@@ -16,13 +16,13 @@ export const INNER_PAGES: Record<string, InnerPageMeta> = {
   "where-to-start": {
     "slug": "where-to-start",
     "title": "Where Should We Start With AI",
-    "description": "Share an idea, a challenge or just a goal. In 4 weeks we turn it into a working proof of concept, tested with your users, and a business case your leadership…",
+    "description": "Share an idea, a challenge, or a business goal. Through our AI implementation services, we turn it into a working proof of concept in 4 weeks, tested with your team…",
     "family": "challenge"
   },
   "ai-pilot-to-production": {
     "slug": "ai-pilot-to-production",
     "title": "Take Your AI Pilot to Production",
-    "description": "Share your pilot. We review it first, then share a detailed, evaluated plan for taking it live: integrations, guardrails, testing, monitoring and cost control.",
+    "description": "Share your pilot. Through our AI implementation services and AI implementation consulting, we review what you have built and share a clear, evaluated plan to go live…",
     "family": "challenge"
   },
   "ai-ready-data": {
@@ -40,7 +40,7 @@ export const INNER_PAGES: Record<string, InnerPageMeta> = {
   "ai-value": {
     "slug": "ai-value",
     "title": "Show the Value of Your AI Spend",
-    "description": "Share what you run today. In [2&#8211;3] weeks we show what every AI system costs and what it returns, then cut waste without hurting quality, tracked in PRISM…",
+    "description": "Share what you run today. In 2–3 weeks, we map what every AI system costs and what it returns, then cut infrastructure and token waste without hurting output…",
     "family": "challenge"
   },
   "ai-implementation-services": {

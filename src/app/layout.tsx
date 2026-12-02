@@ -4,6 +4,8 @@ import { ConsentManager } from "@/components/consent/ConsentManager";
 import { LogoSprite } from "@/components/layout/Logo";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { TawkChat } from "@/components/layout/TawkChat";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SITE_URL } from "@/lib/api/config";
 import "./globals.css";
 
@@ -58,6 +60,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         {/* Each page renders its own <main id="main"> and <SiteFooter> (the same footer everywhere). */}
         {children}
+        <WhatsAppButton />
+        <TawkChat />
         <ScrollReveal />
         <ConsentManager />
       </body>

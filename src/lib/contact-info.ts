@@ -6,6 +6,8 @@ import type { FlagCode } from "@/components/ui/Flag";
  */
 export const CONTACT_EMAIL = "info@mooglelabs.com";
 export const CONTACT_PHONE = "+1(209) 201-0654";
+/** The floating WhatsApp button's chat link (same number as mooglelabs.com). */
+export const WHATSAPP_URL = "https://api.whatsapp.com/send?phone=917717300312";
 
 export const OFFICES: { country: string; flag: FlagCode; lines: string[] }[] = [
   { country: "USA", flag: "us", lines: ["5858 Horton Street, Suite 101, Emeryville, CA 94608"] },

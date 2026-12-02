@@ -21,8 +21,8 @@ export default function HomePage() {
         <Lifecycle />
         <Why />
         <OperatingModel />
-        <Talk />
         <Faq />
+        <Talk />
       </main>
       <SiteFooter />
     </>

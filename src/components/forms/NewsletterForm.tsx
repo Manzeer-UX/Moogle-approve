@@ -7,8 +7,17 @@ import { isEmail } from "./validation";
 
 type Status = { kind: "idle" | "sending" } | { kind: "done"; message: string } | { kind: "error"; message: string };
 
-/** Newsletter signup (POST /api/subscribe). */
-export function NewsletterForm({ sourceType = "blog" }: { sourceType?: "blog" | "news" | "thought_leadership" }) {
+/**
+ * Newsletter signup (POST /api/subscribe). `compact` is the footer's version: placeholders instead
+ * of labels and heading, and no card styling.
+ */
+export function NewsletterForm({
+  sourceType = "blog",
+  compact = false,
+}: {
+  sourceType?: "blog" | "news" | "thought_leadership";
+  compact?: boolean;
+}) {
   const id = useId();
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
@@ -32,6 +41,27 @@ export function NewsletterForm({ sourceType = "blog" }: { sourceType?: "blog" | 
       setStatus({ kind: "error", message });
     }
   };
+
+  if (compact) {
+    return status.kind === "done" ? (
+      <p className="nl-done" role="status">
+        {status.message}
+      </p>
+    ) : (
+      <form className="nl-form" noValidate onSubmit={onSubmit} aria-label="Subscribe to our newsletter">
+        <input name="name" placeholder="Name" aria-label="Name" autoComplete="name" />
+        <input name="email" type="email" placeholder="Email address" aria-label="Email address" autoComplete="email" required />
+        <button type="submit" disabled={status.kind === "sending"}>
+          {status.kind === "sending" ? "Subscribing…" : "Subscribe"}
+        </button>
+        {status.kind === "error" && (
+          <p className="nl-err" role="alert">
+            {status.message}
+          </p>
+        )}
+      </form>
+    );
+  }
 
   if (status.kind === "done") {
     return (

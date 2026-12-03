@@ -16,6 +16,51 @@ const page: ServicePageData = {
     lede: "We help American businesses innovate, automate, and scale using enterprise-grade AI powered solutions.",
     button: "Get Your Free AI Consultation",
   },
+  flow: {
+    title: "Enterprise AI · USA",
+    label: "AI and ML development for U.S. businesses: your use cases, data and systems are used to innovate with custom models, LLMs and agents, automate with RPA and AI process automation, and scale on secure data and AI infrastructure",
+    input: {
+      tag: "START",
+      chips: [
+        "Use cases",
+        "Data",
+        "Systems"
+      ],
+      note: "U.S. operations"
+    },
+    steps: {
+      title: "AI & ML, end to end",
+      note: "enterprise-grade",
+      rows: [
+        {
+          tag: "Innovate",
+          text: "Custom models, LLMs and agents"
+        },
+        {
+          tag: "Automate",
+          text: "RPA and AI process automation"
+        },
+        {
+          tag: "Scale",
+          text: "Secure data and AI infrastructure"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "up",
+        title: "Faster operations",
+        text: "Manual work automated"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Ready to scale",
+        text: "Governed and compliant"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "checklist",

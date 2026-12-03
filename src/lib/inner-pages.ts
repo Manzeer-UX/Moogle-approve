@@ -97,8 +97,8 @@ export const INNER_PAGES: Record<string, InnerPageMeta> = {
     "description": "We use AI to design tests, generate test data, keep automation working when apps change, and find defects earlier, so releases speed up without quality…",
     "family": "solution"
   },
-  "blockchain-web3-solutions": {
-    "slug": "blockchain-web3-solutions",
+  "blockchain-services": {
+    "slug": "blockchain-services",
     "title": "Blockchain, Web3 & Decentralized AI Solutions",
     "description": "As an enterprise Web3 & blockchain development company, we help builders find where decentralization creates real value, design the right chain and token architecture, engineer custom blockchain solutions and dApps, and run them securely at scale with one partner accountable from Discover to Scale.",
     "family": "solution"

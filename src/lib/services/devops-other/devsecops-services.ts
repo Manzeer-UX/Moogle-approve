@@ -16,6 +16,51 @@ const page: ServicePageData = {
     lede: "DevSecOps as a Service emphasizes collective responsibility for app security, blending developers with IT operations. Accelerates secure software delivery with MoogleLabs prioritizing efficiency and safety.",
     button: "Let’s Thrive Together",
   },
+  flow: {
+    title: "DevSecOps · secure delivery",
+    label: "DevSecOps: every commit, container and dependency is scanned with SAST, tested with DAST and monitored with alerts and logs, so software ships faster and secure by default",
+    input: {
+      tag: "CODE",
+      chips: [
+        "Commits",
+        "Containers",
+        "Dependencies"
+      ],
+      note: "every change"
+    },
+    steps: {
+      title: "Secure pipeline",
+      note: "SAST · DAST · SBOM",
+      rows: [
+        {
+          tag: "Scan",
+          text: "SAST and dependency checks"
+        },
+        {
+          tag: "Test",
+          text: "DAST on running apps"
+        },
+        {
+          tag: "Monitor",
+          text: "Alerts, logs and threats"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "shield",
+        title: "Secure by default",
+        text: "Fixed before release"
+      },
+      {
+        tone: "sf",
+        icon: "up",
+        title: "Faster delivery",
+        text: "Security without slowdowns"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

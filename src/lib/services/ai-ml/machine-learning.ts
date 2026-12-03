@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Decoding Yesterday’s Patterns to Foster Tomorow's Possibilities",
     button: "Let’s Connect",
   },
+  flow: {
+    title: "ML pipeline · patterns to predictions",
+    label: "Machine learning: past sales, customer, operations and sensor data is prepared, a custom model is built and validated, then deployed and monitored on AWS, Google Cloud or Azure, decoding yesterday's patterns into predictions and automation",
+    input: {
+      tag: "HISTORY",
+      chips: [
+        "Sales",
+        "Customers",
+        "Operations",
+        "Sensors"
+      ],
+      note: "past data"
+    },
+    steps: {
+      title: "Custom ML model",
+      note: "AWS · Google Cloud · Azure",
+      rows: [
+        {
+          tag: "Prepare",
+          text: "Data cleaned, features built"
+        },
+        {
+          tag: "Train",
+          text: "Model built and validated"
+        },
+        {
+          tag: "Deploy",
+          text: "Integrated and monitored"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "growth",
+        title: "Predictions",
+        text: "Data-driven decisions"
+      },
+      {
+        tone: "sf",
+        icon: "up",
+        title: "Operations automated",
+        text: "Less manual effort"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "cards",

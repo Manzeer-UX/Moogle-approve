@@ -17,6 +17,51 @@ const page: ServicePageData = {
     lede: "Harness the unrivaled expertise and profound technical knowledge of MoogleLabs to tackle your most complex technological hurdles and gain the competitive edge required to thrive in the blockchain arena.",
     button: "Connect with Our Blockchain Consultants",
   },
+  flow: {
+    title: "Blockchain consulting · vision to reality",
+    label: "Blockchain consulting: an idea in finance, digital identity or supply chain goes through strategy workshops and training, a rapid proof of concept, then development and audit, giving a clear path and a competitive edge",
+    input: {
+      tag: "YOUR IDEA",
+      chips: [
+        "Finance",
+        "Identity",
+        "Supply chain"
+      ],
+      note: "complex hurdles"
+    },
+    steps: {
+      title: "Consulting",
+      note: "workshop to launch",
+      rows: [
+        {
+          tag: "Workshop",
+          text: "Strategy and training"
+        },
+        {
+          tag: "PoC",
+          text: "Rapid proof of concept"
+        },
+        {
+          tag: "Build",
+          text: "Developed and audited"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Clear path",
+        text: "Right chain, right design"
+      },
+      {
+        tone: "sf",
+        icon: "up",
+        title: "Competitive edge",
+        text: "Ahead in the blockchain arena"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

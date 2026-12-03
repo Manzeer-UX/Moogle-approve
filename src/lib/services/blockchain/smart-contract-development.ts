@@ -17,6 +17,52 @@ const page: ServicePageData = {
     lede: "Bringing You The Most Secure Smart Contracts Containing The Power Of Advanced Blockchain Technologies.",
     button: "Get Your Free Demo Today",
   },
+  flow: {
+    title: "Smart contract · secure by design",
+    label: "Smart contract development: payments, royalties, votes and assets are turned into contracts that are architected, developed and tested, then audited and optimized, running securely and transparently on-chain",
+    input: {
+      tag: "TERMS",
+      chips: [
+        "Payments",
+        "Royalties",
+        "Votes",
+        "Assets"
+      ],
+      note: "agreements"
+    },
+    steps: {
+      title: "Smart contract",
+      note: "architecture to audit",
+      rows: [
+        {
+          tag: "Design",
+          text: "Architecture planned"
+        },
+        {
+          tag: "Code",
+          text: "Developed and tested"
+        },
+        {
+          tag: "Audit",
+          text: "Audited and gas-optimized"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "shield",
+        title: "Secure and immutable",
+        text: "Runs exactly as written"
+      },
+      {
+        tone: "sf",
+        icon: "check",
+        title: "Transparent",
+        text: "Every action on-chain"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

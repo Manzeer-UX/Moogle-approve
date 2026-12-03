@@ -17,6 +17,53 @@ const page: ServicePageData = {
     lede: "Bringing you the next-level computer vision solutions & services complementing business user experience and productivity.",
     button: "Let’s Plan A Call",
   },
+  flow: {
+    title: "Vision pipeline · live feed",
+    label: "Computer vision: images, video, camera and edge device feeds are labeled and prepared, a model detects, tracks and classifies objects, and results flow into your systems, giving real-time insight and higher productivity",
+    input: {
+      tag: "INPUT",
+      chips: [
+        "Images",
+        "Video",
+        "Cameras",
+        "Edge devices"
+      ],
+      note: "raw frames",
+      raw: true
+    },
+    steps: {
+      title: "Computer vision model",
+      note: "trained on your data",
+      rows: [
+        {
+          tag: "Prepare",
+          text: "Images labeled and augmented"
+        },
+        {
+          tag: "Detect",
+          text: "Objects found, tracked, classified"
+        },
+        {
+          tag: "Connect",
+          text: "Results sent to your systems"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Real-time insight",
+        text: "Every frame analysed"
+      },
+      {
+        tone: "sf",
+        icon: "up",
+        title: "Higher productivity",
+        text: "Manual checks automated"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

@@ -27,7 +27,7 @@ async function portfolioLinks(): Promise<FooterLink[]> {
 
 /**
  * Site footer, the same on every page, laid out like the mooglelabs.com footer: logo and tagline;
- * Services, Industries, Portfolio, Knowledge and Let's Talk (contact, newsletter, social); the office
+ * Solutions, Industries, Portfolio, Knowledge and Let's Talk (contact, newsletter, social); the office
  * addresses (shared with /contact-us); then copyright, cookie settings and the branding partner.
  * Only pages this app has built are linked (see lib/footer-sitemap).
  */

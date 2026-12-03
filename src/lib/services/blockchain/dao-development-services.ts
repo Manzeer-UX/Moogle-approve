@@ -17,6 +17,51 @@ const page: ServicePageData = {
     lede: "Create an organization for the people, by the people, and from the people.",
     button: "Schedule Consultation",
   },
+  flow: {
+    title: "DAO · run by its members",
+    label: "DAO development: founders, token holders and the community get a governance token, vote on proposals on-chain and have smart contracts carry out the result, an organization for the people with rules in open code",
+    input: {
+      tag: "MEMBERS",
+      chips: [
+        "Founders",
+        "Holders",
+        "Community"
+      ],
+      note: "the people"
+    },
+    steps: {
+      title: "DAO platform",
+      note: "open source · on-chain",
+      rows: [
+        {
+          tag: "Token",
+          text: "Governance token issued"
+        },
+        {
+          tag: "Vote",
+          text: "Proposals voted on-chain"
+        },
+        {
+          tag: "Execute",
+          text: "Smart contracts carry it out"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Democratic",
+        text: "Every member has a say"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Transparent",
+        text: "Rules in open code"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

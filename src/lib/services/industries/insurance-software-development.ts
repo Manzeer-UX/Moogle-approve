@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Empowering insurance entities across the globe with custom insurance software solutions that take your business to new heights .",
     button: "Let's Plan A Call",
   },
+  flow: {
+    title: "Insurance · policy to claim",
+    label: "Insurance software: applications, claims, IoT data and documents are risk-scored with AI, claims are checked and settled and suspicious cases are flagged, giving faster claims and less fraud",
+    input: {
+      tag: "INPUTS",
+      chips: [
+        "Applications",
+        "Claims",
+        "IoT data",
+        "Documents"
+      ],
+      note: "high volume"
+    },
+    steps: {
+      title: "Insurance platform",
+      note: "AI · big data",
+      rows: [
+        {
+          tag: "Risk",
+          text: "Risk scored with AI"
+        },
+        {
+          tag: "Claims",
+          text: "Claims checked and settled"
+        },
+        {
+          tag: "Fraud",
+          text: "Suspicious cases flagged"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Faster claims",
+        text: "Happier policyholders"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Less fraud",
+        text: "Risk caught early"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "cards",

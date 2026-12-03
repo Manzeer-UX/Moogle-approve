@@ -16,7 +16,7 @@ export function Why() {
         </p>
         <SpotlightGroup className="why-grid" cardSelector=".wy">
           {DIFFERENTIATORS.map((d) => (
-            <div className={d.dark ? "wy dark" : "wy"} key={d.title}>
+            <div className="wy" key={d.title}>
               <span className={`t t-${d.tone}`}>
                 <Icon name={d.icon} />
               </span>

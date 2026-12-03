@@ -13,7 +13,6 @@ export const SERVICE_SLUGS = [
   "app-integration-services",
   "rapid-prototyping-and-mvp-development",
   // Services → Blockchain
-  "blockchain-services",
   "web3-development-services",
   "crypto-wallet-development-solution",
   "dapp-development-services",

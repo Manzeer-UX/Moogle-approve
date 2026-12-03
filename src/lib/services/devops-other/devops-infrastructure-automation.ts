@@ -16,6 +16,51 @@ const page: ServicePageData = {
     lede: "Rapid infrastructure setups and deployments within cloud, on-prem, or hybrid environments.",
     button: "Connect Now",
   },
+  flow: {
+    title: "Infra automation · any environment",
+    label: "DevOps infrastructure automation: cloud, on-premises and hybrid environments are defined as code, set up automatically and deployed through pipelines, for rapid, consistent deployments",
+    input: {
+      tag: "TARGET",
+      chips: [
+        "Cloud",
+        "On-prem",
+        "Hybrid"
+      ],
+      note: "any environment"
+    },
+    steps: {
+      title: "Automated pipeline",
+      note: "infrastructure as code",
+      rows: [
+        {
+          tag: "Code",
+          text: "Infrastructure defined as code"
+        },
+        {
+          tag: "Setup",
+          text: "Environments built automatically"
+        },
+        {
+          tag: "Deploy",
+          text: "Releases shipped by pipeline"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "up",
+        title: "Rapid deployments",
+        text: "Ship faster, fewer errors"
+      },
+      {
+        tone: "sf",
+        icon: "check",
+        title: "Consistent setups",
+        text: "Same config everywhere"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

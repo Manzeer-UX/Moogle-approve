@@ -16,6 +16,51 @@ const page: ServicePageData = {
     lede: "A MoogleLabs powers your EdTech apps with AI/ML, breaking learning barriers and inspiring lifelong growth.",
     button: "Let's Collaborate",
   },
+  flow: {
+    title: "EdTech · AI-powered learning",
+    label: "EdTech app development: students, teachers and schools get virtual classrooms and content, AI-powered assessments and learning analytics, breaking learning barriers and supporting lifelong growth",
+    input: {
+      tag: "LEARNERS",
+      chips: [
+        "Students",
+        "Teachers",
+        "Schools"
+      ],
+      note: "anywhere"
+    },
+    steps: {
+      title: "EdTech platform",
+      note: "AI/ML",
+      rows: [
+        {
+          tag: "Learn",
+          text: "Virtual classrooms and content"
+        },
+        {
+          tag: "Assess",
+          text: "AI-powered assessments"
+        },
+        {
+          tag: "Analyze",
+          text: "Learning analytics for teachers"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "user",
+        title: "No learning barriers",
+        text: "Learn anywhere, any pace"
+      },
+      {
+        tone: "sf",
+        icon: "growth",
+        title: "Lifelong growth",
+        text: "Progress tracked over time"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Bringing together artificial intelligence, blockchain, connectivity, decentralization, and ubiquity for trustless and distributed access to web 3.0 services",
     button: "Get A Free Consultation",
   },
+  flow: {
+    title: "Web3 platform · trustless access",
+    label: "Web3 development: a marketplace, social platform, game or store is built with smart contracts, wallets and native payments and launched as a decentralized app, giving trustless, distributed access",
+    input: {
+      tag: "BUILD",
+      chips: [
+        "Marketplace",
+        "Social",
+        "Game",
+        "Store"
+      ],
+      note: "your platform"
+    },
+    steps: {
+      title: "Web3 stack",
+      note: "AI · blockchain",
+      rows: [
+        {
+          tag: "Contract",
+          text: "Smart contracts written"
+        },
+        {
+          tag: "Wallet",
+          text: "Wallets and native payments"
+        },
+        {
+          tag: "dApp",
+          text: "Decentralized app launched"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "shield",
+        title: "Trustless",
+        text: "No middleman needed"
+      },
+      {
+        tone: "sf",
+        icon: "user",
+        title: "User-owned",
+        text: "Distributed access"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

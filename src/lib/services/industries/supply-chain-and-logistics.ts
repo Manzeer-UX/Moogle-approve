@@ -16,6 +16,53 @@ const page: ServicePageData = {
     lede: "MoogleLabs leverages IoT for real-time monitoring, Big Data for game-changing insights, and AR/VR for immersive training and operations.",
     button: "Let's Connect",
   },
+  flow: {
+    title: "Supply chain · real-time",
+    label: "Supply chain and logistics: warehouses, fleets, suppliers and orders are tracked live with IoT, analysed with big data and supported by AR/VR training, giving full traceability and fewer delays",
+    input: {
+      tag: "OPERATIONS",
+      chips: [
+        "Warehouses",
+        "Fleet",
+        "Suppliers",
+        "Orders"
+      ],
+      note: "disconnected",
+      raw: true
+    },
+    steps: {
+      title: "Connected supply chain",
+      note: "IoT · big data · AR/VR",
+      rows: [
+        {
+          tag: "IoT",
+          text: "Fleet and stock tracked live"
+        },
+        {
+          tag: "Data",
+          text: "Big data insights on demand"
+        },
+        {
+          tag: "AR/VR",
+          text: "Immersive training and ops"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Full traceability",
+        text: "Every shipment visible"
+      },
+      {
+        tone: "sf",
+        icon: "up",
+        title: "Fewer delays",
+        text: "Fewer errors, faster ops"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

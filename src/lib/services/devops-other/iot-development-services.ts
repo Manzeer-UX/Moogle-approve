@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Enabling people around the globe to experience a connected world through top-notch IoT development services",
     button: "Get Consultation",
   },
+  flow: {
+    title: "IoT · connected world",
+    label: "IoT development: sensors, wearables, machines and vehicles get hardware and firmware, stream data to edge and cloud and feed dashboards and ML insights, giving real-time visibility and smarter operations",
+    input: {
+      tag: "DEVICES",
+      chips: [
+        "Sensors",
+        "Wearables",
+        "Machines",
+        "Vehicles"
+      ],
+      note: "in the field"
+    },
+    steps: {
+      title: "IoT platform",
+      note: "edge · cloud · ML",
+      rows: [
+        {
+          tag: "Hardware",
+          text: "Hardware and firmware built"
+        },
+        {
+          tag: "Stream",
+          text: "Data sent to edge and cloud"
+        },
+        {
+          tag: "Analyze",
+          text: "Dashboards and ML insights"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Real-time visibility",
+        text: "Every device, live"
+      },
+      {
+        tone: "sf",
+        icon: "up",
+        title: "Smarter operations",
+        text: "Act on live data"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

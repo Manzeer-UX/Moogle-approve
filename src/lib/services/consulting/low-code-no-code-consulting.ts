@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Empower your teams, reduce time-to-market, and transform operations with MoogleLabs' low code no code consulting services - your strategic partner in scalable, secure, and future-ready LCNC adoption.",
     button: "Request a Consultation Now",
   },
+  flow: {
+    title: "LCNC adoption · strategic",
+    label: "Low code no code consulting: an IT backlog, manual processes and scattered platforms get an LCNC strategy, the right platform and governance, so teams are empowered and time-to-market drops",
+    input: {
+      tag: "TODAY",
+      chips: [
+        "IT backlog",
+        "Manual processes",
+        "Many platforms"
+      ],
+      note: "slow delivery",
+      raw: true
+    },
+    steps: {
+      title: "LCNC consulting",
+      note: "platform-neutral",
+      rows: [
+        {
+          tag: "Strategy",
+          text: "Use cases and roadmap set"
+        },
+        {
+          tag: "Platform",
+          text: "Right LCNC platform chosen"
+        },
+        {
+          tag: "Govern",
+          text: "Security and governance in place"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "user",
+        title: "Teams empowered",
+        text: "Business builds safely"
+      },
+      {
+        tone: "sf",
+        icon: "up",
+        title: "Faster to market",
+        text: "Operations transformed"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

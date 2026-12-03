@@ -16,6 +16,53 @@ const page: ServicePageData = {
     lede: "Hire MoogleLabs Natural Language Processing Services and Solutions to experience elite services capable of meeting your dynamic business needs effectively.",
     button: "Get Started",
   },
+  flow: {
+    title: "NLP · text to insight",
+    label: "Natural language processing: unstructured emails, documents, chats and calls are parsed, entities, intent and sentiment are understood, and the results become summaries, answers and routing, turning unstructured data into valuable insights",
+    input: {
+      tag: "UNSTRUCTURED",
+      chips: [
+        "Emails",
+        "Documents",
+        "Chats",
+        "Calls"
+      ],
+      note: "raw text",
+      raw: true
+    },
+    steps: {
+      title: "Language understanding",
+      note: "NLP · ML · neural nets",
+      rows: [
+        {
+          tag: "Read",
+          text: "Text, speech and scans parsed"
+        },
+        {
+          tag: "Intent",
+          text: "Entities, intent and sentiment"
+        },
+        {
+          tag: "Act",
+          text: "Summaries, answers, routing"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Valuable insights",
+        text: "Structured and searchable"
+      },
+      {
+        tone: "sf",
+        icon: "up",
+        title: "Higher productivity",
+        text: "Documents processed automatically"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "cards",

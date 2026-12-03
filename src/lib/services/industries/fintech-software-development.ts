@@ -16,6 +16,51 @@ const page: ServicePageData = {
     lede: "Leveraging technologies like AI, ML, and a diverse array of cutting-edge tools, we craft modern, exceptionally efficient, and engaging FinTech solutions for your business.",
     button: "Let's Collaborate",
   },
+  flow: {
+    title: "Fintech · AI-powered finance",
+    label: "Fintech development: borrowers, merchants and investors are served by AI credit assessment, payments and digital wallets, and end-to-end loan management, for engaging, secure and compliant finance",
+    input: {
+      tag: "USERS",
+      chips: [
+        "Borrowers",
+        "Merchants",
+        "Investors"
+      ],
+      note: "your customers"
+    },
+    steps: {
+      title: "Fintech platform",
+      note: "AI · ML",
+      rows: [
+        {
+          tag: "Credit",
+          text: "Credit assessed with AI"
+        },
+        {
+          tag: "Pay",
+          text: "Payments and digital wallets"
+        },
+        {
+          tag: "Lend",
+          text: "Loans managed end to end"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "up",
+        title: "Engaging experience",
+        text: "Fast, simple finance"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Secure and compliant",
+        text: "Built for regulation"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

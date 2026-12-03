@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "MoogleLabs’ healthcare IT solutions automate operations, enhance decision-making, and spark innovation for patient-centric care.",
     button: "Work With Us",
   },
+  flow: {
+    title: "Healthcare AI · patient-centric",
+    label: "Healthcare software with AI: EHR, lab, imaging and device data is secured while operations are automated, AI supports clinical decisions and patients are served on any device, for better, compliant patient care",
+    input: {
+      tag: "CARE DATA",
+      chips: [
+        "EHR",
+        "Labs",
+        "Imaging",
+        "Devices"
+      ],
+      note: "secure"
+    },
+    steps: {
+      title: "Healthcare software",
+      note: "secure · compliant",
+      rows: [
+        {
+          tag: "Automate",
+          text: "Admin and operations automated"
+        },
+        {
+          tag: "Insight",
+          text: "AI supports clinical decisions"
+        },
+        {
+          tag: "Engage",
+          text: "Patients served on any device"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "user",
+        title: "Better patient care",
+        text: "Faster, informed decisions"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Secure and compliant",
+        text: "Health data protected"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

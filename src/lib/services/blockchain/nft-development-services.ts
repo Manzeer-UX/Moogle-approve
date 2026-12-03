@@ -17,6 +17,52 @@ const page: ServicePageData = {
     lede: "Collaborate with us and leverage our NFT services to turn art into a source of income.",
     button: "Schedule Consultation",
   },
+  flow: {
+    title: "NFT · earn from digital assets",
+    label: "NFT development: art, music, video and collectibles are minted as NFTs, listed on a marketplace and earn royalties on resale, turning digital assets into income with ownership recorded on the blockchain",
+    input: {
+      tag: "YOUR WORK",
+      chips: [
+        "Art",
+        "Music",
+        "Video",
+        "Collectibles"
+      ],
+      note: "digital assets"
+    },
+    steps: {
+      title: "NFT platform",
+      note: "ERC-1155 · TRC-721",
+      rows: [
+        {
+          tag: "Mint",
+          text: "Assets minted as NFTs"
+        },
+        {
+          tag: "List",
+          text: "Listed on a marketplace"
+        },
+        {
+          tag: "Royalty",
+          text: "Earnings on every resale"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "growth",
+        title: "New income",
+        text: "Earn from your art"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Proven ownership",
+        text: "Recorded on the blockchain"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

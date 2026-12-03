@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Experience the best of custom software development for manufacturing, driving efficient production planning and remote asset management.",
     button: "Get Free Consultation Today",
   },
+  flow: {
+    title: "Manufacturing · smart operations",
+    label: "Manufacturing software: machines, orders, inventory and sensors feed production planning and reporting, order and inventory management and predictive maintenance, for efficient production and remote asset management",
+    input: {
+      tag: "FLOOR",
+      chips: [
+        "Machines",
+        "Orders",
+        "Inventory",
+        "Sensors"
+      ],
+      note: "plant data"
+    },
+    steps: {
+      title: "Manufacturing software",
+      note: "AI · IoT · ERP",
+      rows: [
+        {
+          tag: "Plan",
+          text: "Production planned and reported"
+        },
+        {
+          tag: "Stock",
+          text: "Orders and inventory managed"
+        },
+        {
+          tag: "Predict",
+          text: "Maintenance predicted early"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "up",
+        title: "Efficient production",
+        text: "Less waste, on schedule"
+      },
+      {
+        tone: "sf",
+        icon: "check",
+        title: "Remote asset control",
+        text: "Monitor from anywhere"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

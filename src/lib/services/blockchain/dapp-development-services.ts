@@ -16,6 +16,51 @@ const page: ServicePageData = {
     lede: "Harness the capabilities of blockchain for dApp development & enjoy long-term benefits.",
     button: "Schedule Consultation",
   },
+  flow: {
+    title: "dApp · secure and stable",
+    label: "dApp development: a gaming, exchange or marketplace idea gets smart contracts, a Web3 interface and testnet testing before mainnet, giving a secure, stable dApp that can be upgraded and ported",
+    input: {
+      tag: "USE CASE",
+      chips: [
+        "Gaming",
+        "Exchange",
+        "Marketplace"
+      ],
+      note: "your idea"
+    },
+    steps: {
+      title: "dApp build",
+      note: "Truffle · Geth · Remix",
+      rows: [
+        {
+          tag: "Contract",
+          text: "Smart contracts coded"
+        },
+        {
+          tag: "UI",
+          text: "Web3 interface designed"
+        },
+        {
+          tag: "Test",
+          text: "Testnet first, then mainnet"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "shield",
+        title: "Secure and stable",
+        text: "Tested before launch"
+      },
+      {
+        tone: "sf",
+        icon: "growth",
+        title: "Long-term benefits",
+        text: "Upgrade and port as you grow"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

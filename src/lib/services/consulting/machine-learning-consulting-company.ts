@@ -16,6 +16,51 @@ const page: ServicePageData = {
     lede: "Delivering machine learning consulting solutions to clients across different business landscapes complementing automation and productivity.",
     button: "Get Your Free Consultation",
   },
+  flow: {
+    title: "ML consulting · production-ready",
+    label: "Machine learning consulting: your processes, data and products are reviewed, models are engineered and validated, and deployed through CI/CD to cloud or on-premises, bringing automation and productivity",
+    input: {
+      tag: "BUSINESS",
+      chips: [
+        "Processes",
+        "Data",
+        "Products"
+      ],
+      note: "your landscape"
+    },
+    steps: {
+      title: "ML consulting",
+      note: "build · test · deploy",
+      rows: [
+        {
+          tag: "Assess",
+          text: "Use cases and data reviewed"
+        },
+        {
+          tag: "Build",
+          text: "Models engineered and validated"
+        },
+        {
+          tag: "Deploy",
+          text: "CI/CD to cloud or on-prem"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "up",
+        title: "More automation",
+        text: "Manual work reduced"
+      },
+      {
+        tone: "sf",
+        icon: "growth",
+        title: "Higher productivity",
+        text: "Production-ready ML"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "cards",

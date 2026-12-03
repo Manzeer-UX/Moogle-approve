@@ -1,7 +1,10 @@
-import { InnerPage, innerMetadata } from "@/components/inner/InnerPage";
+import { permanentRedirect } from "next/navigation";
 
-export const generateMetadata = () => innerMetadata("blockchain-web3-solutions");
-
+/**
+ * Old URL of the Web3 & Decentralized AI page, renamed to /blockchain-services.
+ * Kept as a permanent redirect so existing links and search results still land on the page,
+ * and so a server that still has the old page file gets this one in its place.
+ */
 export default function Page() {
-  return <InnerPage slug="blockchain-web3-solutions" />;
+  permanentRedirect("/blockchain-services");
 }

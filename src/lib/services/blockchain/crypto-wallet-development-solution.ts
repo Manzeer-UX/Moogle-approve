@@ -17,6 +17,53 @@ const page: ServicePageData = {
     lede: "Managing your cryptocurrencies, NFTs, and other crypto assets doesn’t get easier than this.",
     button: "Let's Talk!",
   },
+  flow: {
+    title: "Crypto wallet · all assets, one place",
+    label: "Crypto wallet development: Bitcoin, Ethereum, tokens and NFTs are managed in one wallet on mobile, desktop or web, with encrypted keys, balances and history, and simple payments",
+    input: {
+      tag: "ASSETS",
+      chips: [
+        "Bitcoin",
+        "Ethereum",
+        "Tokens",
+        "NFTs"
+      ],
+      note: "scattered",
+      raw: true
+    },
+    steps: {
+      title: "Your wallet",
+      note: "mobile · desktop · web",
+      rows: [
+        {
+          tag: "Secure",
+          text: "Keys encrypted and protected"
+        },
+        {
+          tag: "Manage",
+          text: "Balances, NFTs and history"
+        },
+        {
+          tag: "Pay",
+          text: "Send and receive payments"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Easy payments",
+        text: "Transactions simplified"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Secure custody",
+        text: "Assets under your control"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

@@ -16,6 +16,51 @@ const page: ServicePageData = {
     lede: "Step into the Future of Finance with MoogleLabs’ Next-Gen DeFi Development Solutions",
     button: "Book Your Free Consultation Now",
   },
+  flow: {
+    title: "DeFi · next-gen finance",
+    label: "DeFi development: crypto, stablecoins and real-world assets are engineered into tokens, traded through DEX, lending and staking, with smart contracts audited before launch, giving open, secure finance",
+    input: {
+      tag: "ASSETS",
+      chips: [
+        "Crypto",
+        "Stablecoins",
+        "Real-world assets"
+      ],
+      note: "on-chain"
+    },
+    steps: {
+      title: "DeFi protocol",
+      note: "audited contracts",
+      rows: [
+        {
+          tag: "Token",
+          text: "Tokens engineered"
+        },
+        {
+          tag: "Trade",
+          text: "DEX, lending and staking"
+        },
+        {
+          tag: "Audit",
+          text: "Contracts audited pre-launch"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "up",
+        title: "Open finance",
+        text: "No bank in the middle"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Secure by design",
+        text: "Tested and audited"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

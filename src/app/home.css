@@ -1369,22 +1369,65 @@ section.band.hero {
   color: var(--ink-3);
   font-weight: 700;
 }
-.wy.dark {
+/* No card is highlighted by default: the hovered card switches to the dark treatment (with the warm spotlight) */
+.wy {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+.wy p,
+.wy .d,
+.wy .d small,
+.wy .t {
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+.wy:hover {
   background: var(--night);
   border-color: var(--night);
   color: #fff;
 }
-.wy.dark::before {
+.wy:hover::before {
   background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 169, 59, 0.2), transparent 65%);
 }
-.wy.dark p {
+.wy:hover p {
   color: var(--night-ink);
 }
-.wy.dark .d {
+.wy:hover .d {
   border-top-color: var(--night-line);
 }
-.wy.dark .d small {
+.wy:hover .d small {
   color: #e9b9a2;
+}
+/* icon tiles sit on the dark card while hovered: lighter tints of the brand colours keep the icons readable */
+.wy:hover .t {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.wy:hover .t-b {
+  color: #f0805e;
+}
+.wy:hover .t-g {
+  color: #5cc796;
+}
+.wy:hover .t-v {
+  color: #c27ec6;
+}
+.wy:hover .t-o {
+  color: #f2a93b;
+}
+/* the "d" tone was made for a dark card: readable orange on the light card, original colours when hovered */
+.wy .t-d {
+  color: var(--orange);
+}
+.wy:hover .t-d {
+  background-color: rgba(240, 138, 53, 0.16);
+  color: #f6b48f;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wy,
+  .wy p,
+  .wy .d,
+  .wy .d small,
+  .wy .t {
+    transition: none;
+  }
 }
 .t-b {
   background: var(--accent-soft);

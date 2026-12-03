@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Move to an all new space of internet with effective decentralization on our web2 to web3 migration solutions",
     button: "Request A Quick Consultation",
   },
+  flow: {
+    title: "Web2 → Web3 migration",
+    label: "Web3 migration: a centralized Web2 app, database, payments and logins move to Web3 with wallet logins and payments, decentralized data storage and a migrated codebase and infrastructure",
+    input: {
+      tag: "WEB2",
+      chips: [
+        "App",
+        "Database",
+        "Payments",
+        "Logins"
+      ],
+      note: "centralized"
+    },
+    steps: {
+      title: "Migration",
+      note: "step by step",
+      rows: [
+        {
+          tag: "Wallet",
+          text: "Wallet logins and payments"
+        },
+        {
+          tag: "Data",
+          text: "Moved to decentralized storage"
+        },
+        {
+          tag: "Infra",
+          text: "Codebase and infra migrated"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Live on Web3",
+        text: "Decentralized and trustless"
+      },
+      {
+        tone: "sf",
+        icon: "user",
+        title: "Users in control",
+        text: "They own their data"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

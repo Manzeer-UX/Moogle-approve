@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Activate Customer Interactions to Improve Brand Image & Customer Experience.",
     button: "Begin Your Journey Today",
   },
+  flow: {
+    title: "Sentiment · live monitor",
+    label: "Sentiment analysis: reviews, social media, support chats and surveys are scored for emotion and tone, linked to products and services, and spikes are flagged as they happen, improving customer experience and protecting brand image",
+    input: {
+      tag: "VOICES",
+      chips: [
+        "Reviews",
+        "Social",
+        "Support",
+        "Surveys"
+      ],
+      note: "multilingual"
+    },
+    steps: {
+      title: "Sentiment engine",
+      note: "real time",
+      rows: [
+        {
+          tag: "Score",
+          text: "Emotion and tone detected"
+        },
+        {
+          tag: "Aspect",
+          text: "Linked to product and service"
+        },
+        {
+          tag: "Alert",
+          text: "Spikes flagged as they happen"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "up",
+        title: "Better experience",
+        text: "Fix what customers feel"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Brand protected",
+        text: "Issues caught early"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

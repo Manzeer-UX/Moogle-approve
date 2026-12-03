@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Transform how infrastructure works with DePIN (Decentralized Physical Infrastructure Networks) services, delivering decentralized, scalable, and secure networks.",
     button: "Request your FREE Consultation Today",
   },
+  flow: {
+    title: "DePIN · community-run infrastructure",
+    label: "DePIN development: sensors, hotspots, storage and energy hardware join a decentralized network, providers earn token rewards and consumers use the service, giving infrastructure that is scalable, secure and resilient",
+    input: {
+      tag: "HARDWARE",
+      chips: [
+        "Sensors",
+        "Hotspots",
+        "Storage",
+        "Energy"
+      ],
+      note: "physical"
+    },
+    steps: {
+      title: "DePIN network",
+      note: "blockchain · tokens",
+      rows: [
+        {
+          tag: "Connect",
+          text: "Devices join the network"
+        },
+        {
+          tag: "Reward",
+          text: "Providers earn tokens"
+        },
+        {
+          tag: "Serve",
+          text: "Consumers use the service"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "growth",
+        title: "Scalable network",
+        text: "Grows with every provider"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Secure and resilient",
+        text: "No single point of failure"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

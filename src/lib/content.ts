@@ -103,7 +103,7 @@ export const SOLUTION_GROUPS: SolutionGroup[] = [
     items: [
       { title: "AI Security & Governance", blurb: "Secure, compliant, controllable AI", slug: "ai-security-governance", icon: "shield" },
       { title: "AI Testing", blurb: "Test AI systems before launch", slug: "ai-testing-services", icon: "flask" },
-      { title: "Web3 & Decentralized AI", blurb: "Blockchain, Web3 and decentralized AI", slug: "blockchain-web3-solutions", icon: "blocks" },
+      { title: "Web3 & Decentralized AI", blurb: "Blockchain, Web3 and decentralized AI", slug: "blockchain-services", icon: "blocks" },
     ],
   },
 ];
@@ -205,7 +205,7 @@ export const CAPABILITIES: Capability[] = [
       {
         title: "Web3 & Decentralized AI",
         text: "Combine distributed ledgers with artificial intelligence to ensure cryptographic data provenance, secure compute sharing, and verifiable model execution.",
-        slug: "blockchain-web3-solutions",
+        slug: "blockchain-services",
         icon: "blocks",
       },
     ],
@@ -379,7 +379,6 @@ export interface Differentiator {
   title: string;
   text: string;
   short: string;
-  dark?: boolean;
 }
 
 export const DIFFERENTIATORS: Differentiator[] = [
@@ -393,7 +392,6 @@ export const DIFFERENTIATORS: Differentiator[] = [
   {
     icon: "rocket",
     tone: "d",
-    dark: true,
     title: "PoC-to-production ownership",
     text: "We bridge the gap between experimental prototypes and dependable, mission-critical systems.",
     short: "We stay through the hard part",

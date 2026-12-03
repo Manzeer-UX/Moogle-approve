@@ -3,6 +3,7 @@
 // left out (AI & ML, DevOps, Privacy Policy, Cookie Policy) rather than sent off-site.
 import { isSitePath, pageHref } from "./routes";
 import { CONTACT_EMAIL, CONTACT_PHONE } from "./contact-info";
+import { ALL_SOLUTIONS } from "./content";
 
 export type FooterLink = { label: string; href: string };
 export type FooterColumn = { title: string; links: FooterLink[] };
@@ -14,16 +15,16 @@ export const PORTFOLIO_COLUMN = "Portfolio";
 const built = (pairs: [string, string][]): FooterLink[] =>
   pairs.filter(([, slug]) => isSitePath(slug)).map(([label, slug]) => ({ label, href: pageHref(slug) }));
 
+/** Solutions left out of the footer (by slug); they stay in the header menu. */
+const FOOTER_HIDDEN_SOLUTIONS = new Set(["enterprise-workflow-automation", "blockchain-services"]);
+
 export const SITEMAP_COLUMNS: FooterColumn[] = [
   {
-    title: "Services",
-    links: built([
-      ["LC/NC Development", "low-code-no-code-development"],
-      ["Blockchain", "blockchain-services"],
-      // mooglelabs.com links /data-analytics; this app's data engineering page is the one below.
-      ["Data Engineering", "data-engineering-services"],
-      ["AI Application Testing", "ai-testing-services"],
-    ]),
+    // The header's Solutions menu, in its order, minus the pages kept out of the footer.
+    title: "Solutions",
+    links: built(
+      ALL_SOLUTIONS.filter((s) => !FOOTER_HIDDEN_SOLUTIONS.has(s.slug)).map((s) => [s.title, s.slug]),
+    ),
   },
   {
     title: "Industries",

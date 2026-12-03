@@ -36,6 +36,52 @@ const page: ServicePageData = {
     lede: "An enterprise AI orchestration partner that connects models, workflows, systems, employees, governance, and business outcomes.",
     button: "Schedule A Meeting",
   },
+  flow: {
+    title: "GCC · enterprise AI orchestration",
+    label: "Global capability center: models, workflows, systems and employees are connected through a GCC in Mohali that is built, operated with governance and transferred when ready, tying AI to business outcomes at lower operating cost",
+    input: {
+      tag: "CONNECTS",
+      chips: [
+        "Models",
+        "Workflows",
+        "Systems",
+        "Employees"
+      ],
+      note: "Mohali, India"
+    },
+    steps: {
+      title: "Your GCC",
+      note: "BOT · captive · hybrid",
+      rows: [
+        {
+          tag: "Build",
+          text: "Team and setup in Mohali"
+        },
+        {
+          tag: "Operate",
+          text: "AI delivery with governance"
+        },
+        {
+          tag: "Transfer",
+          text: "Handed over when ready"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "growth",
+        title: "Business outcomes",
+        text: "AI tied to real results"
+      },
+      {
+        tone: "sf",
+        icon: "check",
+        title: "30–50% lower costs",
+        text: "Lower attrition, ready talent"
+      }
+    ]
+  },
   glance: false,
   blocks: [
     {

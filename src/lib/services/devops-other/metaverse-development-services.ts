@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Are you ready to capitalize on the latest technology with innovative metaverse development services? Partner with MoogleLabs & unlock the full potential of metaverse solutions.",
     button: "Schedule a Free Consultation",
   },
+  flow: {
+    title: "Metaverse · your 3D world",
+    label: "Metaverse development: a brand space, game, event or store becomes 3D spaces, avatars and interactions with NFTs and payments integrated, an immersive world that can earn new revenue",
+    input: {
+      tag: "VISION",
+      chips: [
+        "Brand space",
+        "Game",
+        "Events",
+        "Store"
+      ],
+      note: "your idea"
+    },
+    steps: {
+      title: "Metaverse build",
+      note: "3D · avatars · NFTs",
+      rows: [
+        {
+          tag: "Space",
+          text: "3D spaces designed"
+        },
+        {
+          tag: "Avatar",
+          text: "Avatars and interactions"
+        },
+        {
+          tag: "NFT",
+          text: "NFTs and payments added"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "user",
+        title: "Immersive experience",
+        text: "Users meet, play and buy"
+      },
+      {
+        tone: "sf",
+        icon: "growth",
+        title: "New revenue",
+        text: "Rent, sell and trade"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

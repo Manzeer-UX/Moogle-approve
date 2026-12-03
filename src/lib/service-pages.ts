@@ -44,6 +44,52 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
       lede: "Build scalable applications rapidly at lower cost, accelerating time-to-market. and simplifying development",
       button: "Get a Free Consultation",
     },
+    flow: {
+      title: "LC/NC build · idea to app",
+      label: "Low-code/no-code development: a web app, mobile app, internal tool or MVP is designed, connected to APIs and databases and launched on a low-code platform, reaching market faster at lower cost",
+      input: {
+        tag: "IDEA",
+        chips: [
+          "Web app",
+          "Mobile app",
+          "Internal tool",
+          "MVP"
+        ],
+        note: "business need"
+      },
+      steps: {
+        title: "Low-code platform",
+        note: "Bubble.io · APIs",
+        rows: [
+          {
+            tag: "Design",
+            text: "Screens and data model built"
+          },
+          {
+            tag: "Connect",
+            text: "APIs and databases integrated"
+          },
+          {
+            tag: "Launch",
+            text: "Scales without infra worries"
+          }
+        ]
+      },
+      ends: [
+        {
+          tone: "ok",
+          icon: "up",
+          title: "Faster to market",
+          text: "Ship and iterate quickly"
+        },
+        {
+          tone: "sf",
+          icon: "check",
+          title: "Lower cost",
+          text: "Less custom code to maintain"
+        }
+      ]
+    },
     blocks: [
       {
         kind: "cards",
@@ -222,6 +268,53 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
       accent: "Low-Code/No-Code Design Services",
       lede: "Drive faster innovation and process automation through scalable, secure, and business-aligned no-code/low-code solutions tailored for modern enterprises.",
       button: "Discuss Your Idea with Us",
+    },
+    flow: {
+      title: "LC/NC design · business-aligned",
+      label: "Low-code/no-code design: manual approvals, forms, reports and handoffs are redesigned with user-friendly screens, automated workflows and a configured, integrated backend, for faster innovation that is secure and scalable",
+      input: {
+        tag: "PROCESS",
+        chips: [
+          "Approvals",
+          "Forms",
+          "Reports",
+          "Handoffs"
+        ],
+        note: "manual today",
+        raw: true
+      },
+      steps: {
+        title: "Low-code design",
+        note: "UI/UX · workflows",
+        rows: [
+          {
+            tag: "UX",
+            text: "Screens designed for users"
+          },
+          {
+            tag: "Flow",
+            text: "Workflows automated end to end"
+          },
+          {
+            tag: "Backend",
+            text: "Configured and integrated"
+          }
+        ]
+      },
+      ends: [
+        {
+          tone: "ok",
+          icon: "up",
+          title: "Faster innovation",
+          text: "Ideas live sooner"
+        },
+        {
+          tone: "sf",
+          icon: "shield",
+          title: "Secure and scalable",
+          text: "Built for the enterprise"
+        }
+      ]
     },
     blocks: [
       {
@@ -406,6 +499,53 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
       lede: "Update even the undocumented enterprise-grade legacy applications without business operations disruption!",
       button: "Avail Our App Modernization Consultation Today",
     },
+    flow: {
+      title: "Modernization · no disruption",
+      label: "Application modernization: undocumented legacy mainframes, monoliths, old interfaces and on-prem apps are assessed, refactored into cloud microservices and migrated safely, without disrupting the business",
+      input: {
+        tag: "LEGACY",
+        chips: [
+          "Mainframe",
+          "Monolith",
+          "Old UI",
+          "On-prem"
+        ],
+        note: "undocumented",
+        raw: true
+      },
+      steps: {
+        title: "Modernized step by step",
+        note: "cloud · microservices",
+        rows: [
+          {
+            tag: "Assess",
+            text: "Code and dependencies mapped"
+          },
+          {
+            tag: "Refactor",
+            text: "Split into cloud microservices"
+          },
+          {
+            tag: "Migrate",
+            text: "Data and users moved safely"
+          }
+        ]
+      },
+      ends: [
+        {
+          tone: "ok",
+          icon: "check",
+          title: "No disruption",
+          text: "Business keeps running"
+        },
+        {
+          tone: "sf",
+          icon: "shield",
+          title: "Modern and secure",
+          text: "Lower upkeep, easy to evolve"
+        }
+      ]
+    },
     blocks: [
       {
         kind: "cards",
@@ -589,6 +729,54 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
       accent: "Integration Services",
       lede: "Integrate applications, automate workflows, and accelerate decision-making with our expert Enterprise Application Integration Services.",
       button: "Schedule a Free Consultation Now",
+    },
+    flow: {
+      title: "Integration · apps in sync",
+      label: "Enterprise application integration: disconnected ERP, CRM, HR, finance and legacy apps are linked through APIs, workflows run across them and every sync is tested and monitored, giving one source of truth and faster decisions",
+      input: {
+        tag: "YOUR APPS",
+        chips: [
+          "ERP",
+          "CRM",
+          "HR",
+          "Finance",
+          "Legacy"
+        ],
+        note: "disconnected",
+        raw: true
+      },
+      steps: {
+        title: "Enterprise integration",
+        note: "API · middleware",
+        rows: [
+          {
+            tag: "Connect",
+            text: "Apps linked through APIs"
+          },
+          {
+            tag: "Automate",
+            text: "Workflows run across systems"
+          },
+          {
+            tag: "Monitor",
+            text: "Every sync tested and watched"
+          }
+        ]
+      },
+      ends: [
+        {
+          tone: "ok",
+          icon: "check",
+          title: "One source of truth",
+          text: "Data in sync everywhere"
+        },
+        {
+          tone: "sf",
+          icon: "growth",
+          title: "Faster decisions",
+          text: "Live data, less manual work"
+        }
+      ]
     },
     blocks: [
       {
@@ -837,6 +1025,52 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
       accent: "Development Services",
       lede: "Transform Your Ideas Into Market-Ready Products with Speed and Precision.",
       button: "Request your FREE Consultation Today",
+    },
+    flow: {
+      title: "MVP · idea to market",
+      label: "Rapid prototyping and MVP development: an idea's problem, users and features are validated, prototyped and built into a tested MVP, giving a market-ready product and feedback to scale from",
+      input: {
+        tag: "IDEA",
+        chips: [
+          "Problem",
+          "Users",
+          "Features"
+        ],
+        note: "unvalidated",
+        raw: true
+      },
+      steps: {
+        title: "Rapid build",
+        note: "prototype · MVP · iterate",
+        rows: [
+          {
+            tag: "Validate",
+            text: "Idea and scope defined"
+          },
+          {
+            tag: "Design",
+            text: "Clickable UI/UX prototype"
+          },
+          {
+            tag: "Build",
+            text: "MVP developed and tested"
+          }
+        ]
+      },
+      ends: [
+        {
+          tone: "ok",
+          icon: "up",
+          title: "Market-ready MVP",
+          text: "Launched to real users"
+        },
+        {
+          tone: "sf",
+          icon: "growth",
+          title: "Learn and scale",
+          text: "Feedback drives next steps"
+        }
+      ]
     },
     blocks: [
       {

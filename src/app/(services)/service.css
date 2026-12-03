@@ -914,6 +914,104 @@ section.band.svc-banner-s:has(+ section.svc-soft, + section.svc-dark) {
   text-align: left;
 }
 
+/* banner extras: eyebrow above the title, small print under the button */
+.svc-banner .eyebrow {
+  margin-bottom: 12px;
+  color: #f6b48f;
+}
+.svc-banner-a {
+  flex: none;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 360px;
+}
+.svc-banner-a small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--night-ink);
+}
+
+/* hero without a side column (no image, no glance card) */
+.svc-hero.svc-hero-wide .in {
+  grid-template-columns: minmax(0, 1fr);
+}
+.svc-hero-wide h1 {
+  max-width: 22ch;
+}
+.svc-hero-wide .lede {
+  max-width: 72ch;
+}
+.svc-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  margin: 22px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.svc-strip span + span::before {
+  content: "·";
+  margin: 0 10px;
+}
+
+/* facts strip: four short proof points */
+.svc-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+/* a heading-less strip right under the hero reads as part of it */
+section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child) {
+  padding-top: 0;
+}
+.svc-head + .svc-facts {
+  margin-top: 40px;
+}
+.svc-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+.svc-facts b {
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.svc-fact-sep {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.svc-facts small {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.svc-facts p {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.svc-intro .lede b {
+  color: var(--ink);
+}
+
 /* ---------- FAQ ---------- */
 .svc-faq {
   display: grid;
@@ -998,7 +1096,8 @@ section.band.svc-banner-s:has(+ section.svc-soft, + section.svc-dark) {
   .svc-cases,
   .svc-insights,
   .svc-links,
-  .svc-quotes {
+  .svc-quotes,
+  .svc-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1010,7 +1109,8 @@ section.band.svc-banner-s:has(+ section.svc-soft, + section.svc-dark) {
   .svc-cases,
   .svc-insights,
   .svc-links,
-  .svc-quotes {
+  .svc-quotes,
+  .svc-facts {
     grid-template-columns: minmax(0, 1fr);
   }
   .svc-quote {

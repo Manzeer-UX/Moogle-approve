@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/Icon";
 import { ALL_SOLUTIONS, CHALLENGES, SOLUTION_GROUPS } from "@/lib/content";
 import { CONTACT_PAGE, pageHref, withBase } from "@/lib/routes";
-import { COMPANY_PAGES as NAV_LINKS } from "@/lib/site-nav";
+import { ABOUT_PAGES, HEADER_LINKS as NAV_LINKS } from "@/lib/site-nav";
 import { Logo } from "./Logo";
 import { BurgerButton, Drawer, HeaderBar, MegaItem, NavProvider } from "./nav-client";
 
@@ -69,6 +69,15 @@ export function SiteHeader() {
                 <a href={pageHref(l.slug)}>{l.label}</a>
               </li>
             ))}
+            <MegaItem id="about" label="About" drop>
+              <div className="sx-drop-in">
+                {ABOUT_PAGES.map((p) => (
+                  <a href={withBase(`/${p.slug}`)} key={p.slug}>
+                    {p.label}
+                  </a>
+                ))}
+              </div>
+            </MegaItem>
           </ul>
           <a className="sx-cta" href={pageHref(CONTACT_PAGE)}>
             Contact Us &#8594;
@@ -105,6 +114,16 @@ export function SiteHeader() {
             {l.label}
           </a>
         ))}
+        <details>
+          <summary>About</summary>
+          <div className="sx-dl">
+            {ABOUT_PAGES.map((p) => (
+              <a href={withBase(`/${p.slug}`)} key={p.slug}>
+                {p.label}
+              </a>
+            ))}
+          </div>
+        </details>
         <a className="sx-cta" href={pageHref(CONTACT_PAGE)}>
           Contact Us &#8594;
         </a>

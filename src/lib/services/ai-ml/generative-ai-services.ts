@@ -16,6 +16,51 @@ const page: ServicePageData = {
     lede: "Generative AI Development Company with Unparalleled Technical Expertise",
     button: "Let’s Get Started",
   },
+  flow: {
+    title: "Generative AI · in production",
+    label: "Generative AI: your documents, data and brand assets feed a chosen and fine-tuned large language model, grounded in your data with RAG and integrated into your apps, producing on-brand content securely and ethically",
+    input: {
+      tag: "SOURCES",
+      chips: [
+        "Documents",
+        "Data",
+        "Brand assets"
+      ],
+      note: "private"
+    },
+    steps: {
+      title: "Generative AI stack",
+      note: "GPT · Claude · Gemini · LLaMA",
+      rows: [
+        {
+          tag: "LLM",
+          text: "Model chosen and fine-tuned"
+        },
+        {
+          tag: "RAG",
+          text: "Grounded in your own data"
+        },
+        {
+          tag: "Deploy",
+          text: "Integrated into your apps"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "On-brand content",
+        text: "Text, images and code"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Secure and ethical",
+        text: "Your data stays private"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/about-us */
+/** Testimonials ported verbatim from https://www.mooglelabs.com/about-us; page copy from the About Us document (below). */
 import type { ServicePageData } from "@/lib/service-types";
 
 const testimonials: { role: string; text: string; author?: string }[] = [
@@ -87,198 +87,199 @@ const testimonials: { role: string; text: string; author?: string }[] = [
 ];
 
 
+/**
+ * Copy from the "MoogleLabs Webpage About Us" document (2026-12), in its section order. Sections 6
+ * and 7 of the document are screenshots of the existing "Our Commitment To Excellence",
+ * "Our Clients And Partners" and "What Our Clients Say?" sections, which are kept.
+ */
 const page: ServicePageData = {
   slug: "about-us",
   meta: {
     title: "About MoogleLabs – AI & Innovation Leaders",
     description:
-      "Learn about MoogleLabs, a tech innovator in AI, ML, blockchain & data science driving digital transformation with future-ready solutions and expert teams.",
+      "As an artificial intelligence solution provider and AI/ML development company, MoogleLabs turns experiments into governed operations…",
   },
   group: "Knowledge",
   crumb: "About Us",
   hero: {
-    eyebrow: "Dive Into A More Capable",
-    title: "Ecosystem With",
-    accent: "AI/ML Services & More",
-    lede: "We Are The Innovators of Today Who Reflect On The Tech Future Of Tomorrow!",
-    button: "Let's Talk",
+    eyebrow: "ABOUT MOOGLELABS | ENTERPRISE AI COMPANY",
+    title: "Most AI Never Leaves the Lab.",
+    accent: "We Engineer AI That Runs Your Business.",
+    lede: "As an artificial intelligence solution provider and AI/ML development company, MoogleLabs turns experiments into governed operations. Through ai implementation consulting, data engineering services, and enterprise ai agent solutions, we build the intelligence layer enterprises scale reliably.",
+    button: "Book a 30-Minute Discovery Call",
+    strip: ["AWS, Azure & Google Cloud", "Model-Neutral", "100% IP Ownership"],
   },
+  flow: {
+    title: "MoogleLabs · lab to operations",
+    label: "MoogleLabs: AI pilots, prototypes and ideas stuck in the lab are turned into governed operations through AI implementation consulting, data engineering and enterprise AI agents, with full IP ownership on AWS, Azure or Google Cloud",
+    input: {
+      tag: "IN THE LAB",
+      chips: [
+        "Pilots",
+        "Prototypes",
+        "Ideas"
+      ],
+      note: "experiments",
+      raw: true
+    },
+    steps: {
+      title: "We engineer",
+      note: "model-neutral · any cloud",
+      rows: [
+        {
+          tag: "Consult",
+          text: "AI implementation planned"
+        },
+        {
+          tag: "Data",
+          text: "Data engineered and governed"
+        },
+        {
+          tag: "Agents",
+          text: "Enterprise AI agents deployed"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Runs your business",
+        text: "Governed AI in production"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "100% IP ownership",
+        text: "On AWS, Azure or Google Cloud"
+      }
+    ]
+  },
+  glance: false,
   blocks: [
+    // Section 2: Credibility Strip
     {
-      kind: "intro",
-      eyebrow: "Overview",
-      title: "Engineering Intelligent Operating Layers for Modern Enterprises",
-      paras: [
-        "We are a specialist artificial intelligence engineering company focused on building intelligent operating layers for modern enterprises.",
-        "Our work sits between human decision-makers and machine intelligence, designing AI systems that automate workflows, augment human judgment, and transform fragmented processes into self-learning digital operations.",
-        "Beyond services, we develop proprietary AI platforms and tools that accelerate enterprise AI adoption and deployment at scale.",
-        "Our mission: To move organizations from AI experimentation to production-grade intelligent operations.",
+      kind: "facts",
+      title: "",
+      items: [
+        {
+          title: "2020 · Built for Production AI",
+          text: "Conceptualized in 2020, launched in 2022 as a dedicated AI engineering unit.",
+        },
+        {
+          title: "200+ · AI & Data Builders",
+          text: "Engineers, data scientists, and architects across MoogleLabs and Moogle GCC.",
+        },
+        {
+          title: "25+ Years · Delivery Heritage",
+          text: "Enterprise engineering discipline and multi-decade delivery maturity.",
+        },
+        {
+          title: "Mississauga, ON · North American Hub",
+          text: "55 Village Centre Place, Suite 307, Mississauga, ON L4Z 1V9.",
+        },
       ],
     },
+    // Section 3: Why We Exist
     {
       kind: "intro",
       tone: "soft",
-      title: "Our Vision: Building the Intelligence Layer for Every AI-Driven Enterprises",
+      eyebrow: "OUR STORY",
+      title: "Built to Close the Gap Between AI Hype and Enterprise Reality.",
       paras: [
-        "As enterprises evolve from software-driven systems to AI-native organizations, the defining infrastructure will be the intelligence layer connecting people, data, and machine reasoning.",
-        "We build that layer.",
+        "Traditional IT outsourcers treat AI as a side experiment, while standalone AI shops often lack the systems engineering rigor for live enterprise traffic. Founded in 2020 and launched in 2022 as a dedicated artificial intelligence services company, MoogleLabs quickly scaled to 45+ specialists. Today, we help businesses replace manual bottlenecks with secure, accountable AI operations.",
+        "**Our Mission:** Move organizations past endless experimentation into secure, production-grade AI operations.",
+        "**Our Vision:** Build the intelligence layer connecting people, proprietary data, and governed machine reasoning.",
       ],
     },
+    // Section 4: Our Evolution
     {
       kind: "steps",
-      title: "History Of MoogleLabs",
+      eyebrow: "OUR JOURNEY",
+      title: "Six Years of Compounding Deep-Tech Execution",
       items: [
         {
-          title: "In 2020",
-          text: "This year, MoogleLabs was an idea. The abundance of traditional IT companies in the market, and the will to stand out of the crowd, encouraged us to consider future technologies. From the initial stage, we envisioned an organization that would develop and incorporate new technologies as they arrived. During this period, we conceptualized establishing an Innovative and energetic environment that can produce quality outputs for our clients looking for consulting, technology, outsourcing, modernization, DevOps, Data Sciences, applied AI, cybersecurity, and next-generation digital services. Thus, we thought of MoogleLabs.",
+          title: "2020 · Conception",
+          text: "Conceptualized as a dedicated partner for applied AI, data science, and engineering.",
         },
         {
-          title: "In 2021",
-          text: "Pioneered by the three tech-geeks with 15-25 years of experience in consulting, technology, outsourcing, modernization, DevOps, Data Sciences, applied AI, cybersecurity, and next-generation digital services, MoogleLabs processes started to take shape in the second year. In this stage, we created the overall plan for the organization, including the road map, a complete analysis of the market, and our complete pitch to the market. It was the time of the pandemic, which did hamper the process, but we stayed focused on creating the perfect plan for an exceptional launch.",
+          title: "2021 · Formulation",
+          text: "Finalized the technical roadmap and delivery operating model.",
         },
         {
-          title: "In 2022",
-          text: "In 2022, we officially launched MoogleLabs as an organization and have already worked on several projects. We grew our team, created a discovery mindset to build a research unit, and grew together with our product offerings expansion. By mid-year, we tripled in size to really put some muscle behind expanding our features. Some of the projects we have worked on include the Employee Attrition Prediction Model, the Screen Damage detection model, and managed cloud infrastructure for a number of clients, allowing them a faster go-to-market time. We are now established as a unit with 45+ team members, currently in exploring mode, working on things not a lot of people do, and looking for collaborations as Partnerships for DevOps, Data Analytics, and Blockchain to add to our innovation ecosystem. Recently, we have added Web 3.0 migration and Metaverse services to our portfolio.",
+          title: "2022 · Launch & Rapid Growth",
+          text: "Launched officially, scaled to 45+ specialists within months, and shipped early ML models for attrition prediction, screen damage detection, and managed cloud.",
         },
         {
-          title: "In 2023",
-          text: "MoogleLabs achieved significant milestones in 2023, expanding our team and solidifying our role as an innovation leader. We focused on delivering high-impact solutions, including the AI-powered road safety tool SleepBleep, a suite of computer vision applications like Mobile Screen Damage Detection, and an advanced Face Attendance System. On the blockchain front, we pioneered the Perpetual Exchange initiative on the Hedera HashGraph network. Through active participation in global webinars and industry events, we strengthened our presence in the tech domain while maintaining a vibrant culture of town halls and client collaborations, setting a strong foundation for future growth.",
+          title: "2023 · Applied AI & Web3",
+          text: "Delivered computer vision systems including SleepBleep driver safety alerts and face attendance, alongside Perpetual Exchange on Hedera HashGraph.",
         },
         {
-          title: "In 2024",
-          text: "In 2024, MoogleLabs pivoted toward deep-tech integration and scaling our Generative AI and Web3 ecosystems. We focused on refining our Managed Cloud Infrastructure to offer unparalleled go-to-market speed for global enterprises. This year was marked by a strategic expansion into Metaverse services, helping clients navigate immersive digital environments. By doubling down on MLOps and cybersecurity, we ensured that our AI deployments were not only innovative but resilient and secure. Our team continued to grow in expertise, fostering a research-first mindset that transformed complex technological challenges into streamlined, next-generation digital services for an evolving market.",
+          title: "2024 · Generative AI & Cloud",
+          text: "Scaled enterprise GenAI, MLOps, cybersecurity, and multi-cloud delivery.",
         },
         {
-          title: "In 2025",
-          text: "By 2025, MoogleLabs evolved its strategic positioning toward building intelligent, governed AI-native software ecosystems powered by our proprietary ISLC™ (Intelligent Software Lifecycle Control) framework. This structured architecture enables systems to generate, validate, and continuously adapt throughout the software lifecycle. We integrated this lifecycle intelligence with advanced Agentic AI systems, automated security governance, and enterprise Web3 decentralized infrastructures. By converging data engineering, blockchain, and DevOps into this unified framework, we successfully transitioned enterprises from traditional delivery models to highly scalable, autonomous workflows capable of continuous learning, operational intelligence, and secure, governed AI execution.",
+          title: "2025–2026 · Autonomous Enterprise AI",
+          text: "Expanded to 200+ AI and data specialists delivering production agents, data foundations, and scalable AI operations.",
         },
       ],
     },
+    // Section 5: How We Work
     {
       kind: "cards",
       tone: "soft",
-      eyebrow: "Services",
-      title: "Technology Excellence",
+      eyebrow: "OUR CULTURE",
+      title: "We Think. We Care. We Deliver.",
       items: [
         {
-          title: "AI Development Solutions",
-          text: "Architecting end-to-end AI systems that transform bold ideas into intelligent, production-ready realities.",
+          title: "Every Client Gets an Advocate",
+          text: "We pair direct communication with a dedicated client advocate and measure success by live uptime, cycle-time reduction, and ROI.",
         },
         {
-          title: "Generative AI Solutions",
-          text: "Creating content, code, and experiences that didn't exist yesterday, powered by the models shaping tomorrow.",
+          title: "Extreme Ownership, Open Voices",
+          text: "Diverse teams across continents empowered to challenge assumptions, take initiative, and own outcomes end to end.",
         },
         {
-          title: "Agentic AI Development",
-          text: "Building autonomous AI agents that think, plan, and act, so your business never stops moving forward.",
-        },
-        {
-          title: "Machine Learning Services",
-          text: "Harnessing data-driven insights for smarter, automated decision-making that scales with your ambitions.",
-        },
-        {
-          title: "Low-Code No-Code Development",
-          text: "Accelerating digital innovation with rapid, visual-first development that turns ideas into live products.",
-        },
-        {
-          title: "Blockchain Services",
-          text: "Building decentralized systems with trust, transparency, and the resilience to redefine how business gets done.",
-        },
-        {
-          title: "DevOps Services",
-          text: "Streamlining development and operations for agile, continuous delivery at the speed your business demands.",
-        },
-        {
-          title: "Data Engineering",
-          text: "Transforming raw, siloed data into structured intelligence pipelines that power decisions worth making.",
-        },
-        {
-          title: "AI Consulting Services",
-          text: "Cutting through the AI noise with expert guidance that aligns cutting-edge technology to your real business goals.",
-        },
-        {
-          title: "AI Application Testing",
-          text: "Validating AI systems with rigorous testing frameworks that ensure your models perform as brilliantly in production as they do on paper.",
-        },
-        {
-          title: "GDPR and HIPAA Compliance",
-          text: "Safeguarding your business and your customers with compliance solutions that turn regulatory complexity into a competitive advantage.",
+          title: "Privacy & Ethics Built In",
+          text: "From synthetic training sets to zero-trust architectures, responsible data minimization and explainability are engineered from commit one.",
         },
       ],
     },
-    {
-      kind: "cards",
-      title: "Our Value",
-      paras: [
-        "MoogleLabs serves as a digital partner for your business, delivering customer centric and intelligent experiences that are aesthetically pleasing too.",
-      ],
-      items: [
-        {
-          title: "Happy People",
-          text: "We’ve built a diverse and inclusive environment with talented pool from all perspectives, cultures, races, backgrounds, religions, genders, abilities, orientations, and ages to help them 10x their lives.",
-        },
-        {
-          title: "Unstoppable Team",
-          text: "We foster a culture of knowledge sharing and mutual support, where team members leverage each other's strengths to achieve exceptional results. Through open communication and a shared vision, we operate as a cohesive unit, consistently exceeding expectations.",
-        },
-        {
-          title: "Growth Mindset",
-          text: "MoogleLabs adventure works on growth based on both personal and professional front. We believe in widening boundaries both for ourselves and customers. We seek problems as challenges and obstacles as opportunities to learn.",
-        },
-        {
-          title: "Extreme Ownership",
-          text: "Freedom of initiative and carrying the best motivation level drive continuous improvement of our platform and expedites the customers' success. Let's stretch the boundaries together by being a part of the team.",
-        },
-      ],
-      button: "Let’s Connect",
-    },
+    // Section 5: Forward Thinkers
     {
       kind: "cards",
       tone: "dark",
-      eyebrow: "Why MoogleLabs",
-      title: "Pioneering Innovation,Empowering Tomorrow",
+      title: "Pioneering Innovation, Empowering Tomorrow",
       paras: [
-        "At MoogleLabs, we don't just keep pace with technology; we redefine it. What sets us apart is our unwavering commitment to pushing boundaries, creating solutions that not only adapt to the future but shape it.",
+        "At MoogleLabs, we don't just keep pace with technology; we shape what comes next. We build practical, reliable AI and engineering solutions that help ambitious businesses move faster and scale with confidence.",
       ],
       items: [
         {
-          title: "Innovators At Heart",
-          text: "We breathe innovation. From AI and blockchain to the metaverse and Web 3.0, we lead the charge in emerging technologies, pioneering solutions that anticipate and respond to evolving industry needs.",
+          title: "Built for Real-World Impact",
+          text: "We focus on solving meaningful business problems with AI and modern engineering rather than chasing trends for the sake of it.",
         },
         {
-          title: "Purpose-Driven Technology",
-          text: "We believe in technology with a purpose. As an AI ML company, our solutions aren't just cutting-edge; they're designed to empower businesses and individuals, enabling them to thrive.",
+          title: "Connected Systems Thinking",
+          text: "Every solution is designed to fit cleanly into your existing workflows, data, and architecture so teams can adopt it without friction.",
         },
         {
-          title: "Holistic Approach",
-          text: "We understand that technology doesn't exist in isolation. Our experts delve deep, considering the broader impact and integration of our solutions within your ecosystem, ensuring seamless operation",
+          title: "Security & Governance Early",
+          text: "Data protection, access control, and responsible engineering practices are built into our work from the start, not bolted on later.",
         },
         {
-          title: "Security By Design",
-          text: "Security is not an afterthought; it's woven into the very fabric of our solutions. From crypto wallets to blockchain networks, we provide robust security measures, safeguarding your digital assets.",
+          title: "Ready to Scale",
+          text: "We architect systems and workflows that grow with your workload, user volume, and evolving business goals.",
         },
         {
-          title: "Community-Driven Innovation",
-          text: "We are one of the leading machine learning development companies which shapes our belief in the power of collaboration. Our projects are all about building communities and fostering inclusivity.",
-        },
-        {
-          title: "Adaptability & Scalability",
-          text: "In a rapidly changing digital landscape, flexibility is key. Our solutions are designed to grow with you, adapting to new challenges and scaling seamlessly to meet increasing demands.",
-        },
-        {
-          title: "Ethical Framework",
-          text: "We take pride in our ethical approach to technology. Our solutions prioritize transparency, fairness, and accountability, ensuring that they not only drive progress but do so responsibly.",
-        },
-        {
-          title: "Client-Centric Philosophy",
-          text: "Your success is our success. We work hand-in-hand with our clients, understanding their unique needs, and delivering tailored solutions that drive tangible, lasting results.",
+          title: "Clear Accountability & Partnership",
+          text: "You work directly with an engaged team that owns outcomes, communicates clearly, and stays focused on measurable results.",
         },
       ],
       button: "Hire AI Developers Now",
     },
+    // Section 6: Badges (the document's screenshot of this section)
     {
       kind: "checklist",
-      eyebrow: "Recognition",
       title: "Our Commitment To Excellence",
       paras: [
         "Being an AI development company, our foremost objective is to enhance the value of every project we embark upon. By doing so, we guarantee that our clients not only outshine the competition but also attain a level of excellence that sets them apart.",
@@ -305,6 +306,7 @@ const page: ServicePageData = {
         { title: "Top Rated 2026" },
       ],
     },
+    // Section 7 (the document's screenshot): clients and partners, then testimonials
     {
       kind: "chips",
       tone: "soft",
@@ -315,44 +317,24 @@ const page: ServicePageData = {
       kind: "quotes",
       // Live testimonials from the backend; these ported ones show if it is unavailable.
       source: "testimonials",
-      tone: "soft",
-      eyebrow: "Testimonial",
       title: "What Our Clients Say?",
       paras: [
         "When you are working on anything like blockchain services, AI/ML solutions, Metaverse services, or anything that holds the potential to transform the world, winning confidence is not easy.",
       ],
       items: testimonials,
     },
-    {
-      kind: "cards",
-      title: "Our Culture",
-      paras: [
-        "We don't settle for less! If our MoogleLabs team has the potential to bring out the real-time solution for the businesses, we provide them with much tranquility and ease at the workplace.",
-      ],
-      items: [
-        {
-          title: "We Think. We Care. We Deliver",
-          text: "Alone we cannot change the world, but with certain things, we can craft the future and work for business outcomes. We believe in the success of our clients, the accomplishments of our team, and the value we provide for the industry. We follow transparency, compassion, and collaboration.",
-        },
-        {
-          title: "Speaking Up",
-          text: "We encourage our team to present their views freely and without any hesitation. Our right attitude fuels up the constructive approach towards our businesses. We have allowed every individual in our team to think and act like an owner. We strive to CREATE a difference.",
-        },
-        {
-          title: "Being good to each other",
-          text: "We are open, honest, and sincere not only towards our ideas but while building a team, clients, and communities. We support each other and stay good with each other.",
-        },
-      ],
-    },
+    // Section 8: Conversion
     {
       kind: "banner",
-      title: "Got A Killer Product Idea?",
-      text: "Bring it to life now with no more delay!",
-      button: "Meet Us for Digital Coffee",
+      eyebrow: "START WITH CLARITY",
+      title: "Ready to Put Production-Grade AI to Work?",
+      text: "Bring us your toughest operational bottleneck, fragmented data stack, or stalled pilot. Spend 30 focused minutes with a senior MoogleLabs AI architect to map feasibility, security posture, and your fastest path to ROI.",
+      button: "Schedule a Technical Discovery Call",
+      note: "Direct access to senior AI architects · Zero obligation · Mutual NDA available on request",
     },
-    { kind: "cases", tone: "soft" },
   ],
   faq: [],
+  insights: false,
 };
 
 export default page;

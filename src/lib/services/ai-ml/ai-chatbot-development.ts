@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "MoogleLabs has several decades of combined experience working with emerging technologies to offer our clients the best chatbot development services for improved business functions. Our better than ever AI chatbot development solutions enable businesses to offer personalized experiences and instant support to their customers 24x7.",
     button: "Contact Chatbot Experts",
   },
+  flow: {
+    title: "Customer chat · 24x7",
+    label: "AI chatbot: customers write in on your website, WhatsApp, social media or by voice; the chatbot understands their intent, replies with a personalized answer from your data and acts in your CRM or ERP, so they get instant support 24x7 and complex cases go to your team",
+    input: {
+      tag: "CHANNELS",
+      chips: [
+        "Website",
+        "WhatsApp",
+        "Social",
+        "Voice"
+      ],
+      note: "multilingual"
+    },
+    steps: {
+      title: "AI chatbot",
+      note: "GPT-powered",
+      rows: [
+        {
+          tag: "Intent",
+          text: "Understands what the customer needs"
+        },
+        {
+          tag: "Answer",
+          text: "Personalized reply from your data"
+        },
+        {
+          tag: "Act",
+          text: "Updates CRM/ERP, books, orders"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Instant support",
+        text: "Answered 24x7, no waiting"
+      },
+      {
+        tone: "sf",
+        icon: "user",
+        title: "Human handoff",
+        text: "Complex cases go to your team"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "cards",

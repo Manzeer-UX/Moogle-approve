@@ -125,7 +125,8 @@ export function HeaderBar({ children }: { children: ReactNode }) {
 /* Mega menu item: trigger button + its panel (hover, click, keyboard) */
 /* ------------------------------------------------------------------ */
 
-export function MegaItem({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+/** A header menu item with a panel: the full-width mega panel, or with `drop` a small dropdown under the item. */
+export function MegaItem({ id, label, drop = false, children }: { id: string; label: string; drop?: boolean; children: ReactNode }) {
   const { openMenu, open, closeSoon, closeAll, keepOpen } = useNav();
   const isOpen = openMenu === id;
   const panelId = `sx-m-${id}`;
@@ -141,7 +142,7 @@ export function MegaItem({ id, label, children }: { id: string; label: string; c
   const isMouse = (e: PointerEvent<HTMLElement>) => e.pointerType === "mouse";
 
   return (
-    <li onBlur={onBlur}>
+    <li onBlur={onBlur} className={drop ? "sx-has-drop" : undefined}>
       <button
         type="button"
         aria-expanded={isOpen}
@@ -156,7 +157,7 @@ export function MegaItem({ id, label, children }: { id: string; label: string; c
         </svg>
       </button>
       <div
-        className={isOpen ? "sx-mega sx-open" : "sx-mega"}
+        className={`sx-mega${drop ? " sx-drop" : ""}${isOpen ? " sx-open" : ""}`}
         id={panelId}
         onPointerEnter={(e) => isMouse(e) && keepOpen()}
         onPointerLeave={(e) => isMouse(e) && closeSoon()}

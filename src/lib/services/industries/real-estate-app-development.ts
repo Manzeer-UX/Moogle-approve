@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Discover a new era in real estate with MoogleLabs’ AI/ML solutions, streamlining property management and finance with cutting-edge automation.",
     button: "Connect Now",
   },
+  flow: {
+    title: "Real estate · AI-powered",
+    label: "Real estate software: listings, tenants, leases and payments are handled by AI-powered search, property management platforms and automated rent and finance, for faster deals and streamlined management",
+    input: {
+      tag: "PORTFOLIO",
+      chips: [
+        "Listings",
+        "Tenants",
+        "Leases",
+        "Payments"
+      ],
+      note: "properties"
+    },
+    steps: {
+      title: "Real estate platform",
+      note: "AI · ML · blockchain",
+      rows: [
+        {
+          tag: "Search",
+          text: "AI matches buyers to listings"
+        },
+        {
+          tag: "Manage",
+          text: "Properties and tenants managed"
+        },
+        {
+          tag: "Finance",
+          text: "Rent and payments automated"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "up",
+        title: "Faster deals",
+        text: "Right property, sooner"
+      },
+      {
+        tone: "sf",
+        icon: "check",
+        title: "Streamlined management",
+        text: "Less admin, more automation"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

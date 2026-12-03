@@ -17,6 +17,52 @@ const page: ServicePageData = {
     lede: "Explore the potential of entering the dimension of virtual reality with Metaverse consulting company – MoogleLabs. We will assist you in efficiently embracing the future with our services.",
     button: "Connect Now",
   },
+  flow: {
+    title: "Metaverse consulting · plan to launch",
+    label: "Metaverse consulting: a vision for a virtual marketplace, training, GameFi or events is explored, planned with the right platform and roadmap, and built with avatars, spaces and marketplaces",
+    input: {
+      tag: "VISION",
+      chips: [
+        "Marketplace",
+        "Training",
+        "GameFi",
+        "Events"
+      ],
+      note: "your goal"
+    },
+    steps: {
+      title: "Consulting",
+      note: "strategy to build",
+      rows: [
+        {
+          tag: "Explore",
+          text: "Opportunities and use cases"
+        },
+        {
+          tag: "Plan",
+          text: "Platform and roadmap chosen"
+        },
+        {
+          tag: "Build",
+          text: "Avatars, spaces, marketplaces"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Clear roadmap",
+        text: "Know what to build"
+      },
+      {
+        tone: "sf",
+        icon: "user",
+        title: "Future-ready",
+        text: "Engage users in virtual worlds"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

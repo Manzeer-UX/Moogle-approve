@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Making Your Business Decisions Better",
     button: "Begin Your Journey",
   },
+  flow: {
+    title: "Forecast · what happens next",
+    label: "Predictive analytics: sales, customer, inventory and machine data is used to learn patterns, predict churn, demand and risk, and keep models monitored, so business decisions get better and risks are seen early",
+    input: {
+      tag: "DATA",
+      chips: [
+        "Sales",
+        "Customers",
+        "Inventory",
+        "Machines"
+      ],
+      note: "history"
+    },
+    steps: {
+      title: "Predictive models",
+      note: "Databricks · Snowflake · MLflow",
+      rows: [
+        {
+          tag: "Learn",
+          text: "Patterns found in past data"
+        },
+        {
+          tag: "Predict",
+          text: "Churn, demand and risk scored"
+        },
+        {
+          tag: "Monitor",
+          text: "Models checked and retrained"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "growth",
+        title: "Better decisions",
+        text: "Act before it happens"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Lower risk",
+        text: "Churn and downtime foreseen"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

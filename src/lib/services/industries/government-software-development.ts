@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Purpose-built AI and software solutions that modernize operations, improve citizen relationships, automate inefficiencies, and restore public trust.",
     button: "Book a Free GovTech Consultation",
   },
+  flow: {
+    title: "GovTech · public sector AI",
+    label: "Government AI solutions: legacy systems, data silos and paperwork are modernized, documents are processed by AI and citizens are helped around the clock, improving citizen service and restoring public trust",
+    input: {
+      tag: "TODAY",
+      chips: [
+        "Legacy systems",
+        "Data silos",
+        "Paperwork"
+      ],
+      note: "slowing you down",
+      raw: true
+    },
+    steps: {
+      title: "Government AI",
+      note: "secure · compliant",
+      rows: [
+        {
+          tag: "Upgrade",
+          text: "Legacy systems modernized"
+        },
+        {
+          tag: "Automate",
+          text: "Documents processed by AI"
+        },
+        {
+          tag: "Serve",
+          text: "Citizens helped 24x7"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "user",
+        title: "Better citizen service",
+        text: "Faster, simpler help"
+      },
+      {
+        tone: "sf",
+        icon: "shield",
+        title: "Public trust restored",
+        text: "Secure and transparent"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

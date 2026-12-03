@@ -41,8 +41,29 @@ export type Block =
   | (Section & { kind: "links"; items: { title: string; text?: string; tag?: string; meta?: string; slug?: string }[] })
   /** The shared, filterable "Case Studies" block (lib/case-studies.ts), placed where the live page has it. */
   | { kind: "cases"; tone?: Tone }
-  /** Dark call-to-action strip. */
-  | { kind: "banner"; title: string; text?: string; button?: string };
+  /**
+   * A strip of short facts. Each title is "<value> · <label>" (e.g. "2020 · Built for Production
+   * AI"); the value is shown large. `title` may be "" for a strip without a heading.
+   */
+  | (Section & { kind: "facts"; items: Item[] })
+  /** Dark call-to-action strip; `note` is a line of small print under it. */
+  | { kind: "banner"; eyebrow?: string; title: string; text?: string; button?: string; note?: string };
+
+/** Icons a flow graphic's endings can use (see components/ui/FlowGraphic.tsx). */
+export type FlowIcon = "check" | "up" | "growth" | "shield" | "user" | "alert";
+
+/**
+ * The hero's flow graphic, written from the page's own copy: an input row (`tag` + `chips`),
+ * a box of three steps, then two endings. `tone` colours an ending: "ok" green, "sf" orange,
+ * "wn" amber (an exception). `raw` tilts the chips (messy, unprocessed input).
+ */
+export type HeroFlow = {
+  title: string;
+  label: string;
+  input: { tag: string; chips: string[]; note?: string; raw?: boolean };
+  steps: { title: string; note?: string; rows: { tag: string; text: string; value?: string }[] };
+  ends: { tone: "ok" | "sf" | "wn"; icon: FlowIcon; title: string; text: string }[];
+};
 
 export interface ServicePageData {
   slug: string;
@@ -54,7 +75,10 @@ export interface ServicePageData {
   crumb: string;
   /** `accent` (orange gradient) follows `title`; `title + " " + accent` is the live H1. */
   /** `image` (a usable URL) fills the hero's right column instead of the "at a glance" card. */
-  hero: { eyebrow?: string; title: string; accent: string; lede?: string; button?: string; image?: string; imageAlt?: string };
+  /** `strip` is a row of short proof points under the button. */
+  hero: { eyebrow?: string; title: string; accent: string; lede?: string; button?: string; strip?: string[]; image?: string; imageAlt?: string };
+  /** Flow graphic for the hero's right column; it replaces the "at a glance" card. */
+  flow?: HeroFlow;
   /** Show the hero's "at a glance" card (default true; it lists the first cards block). */
   glance?: boolean;
   blocks: Block[];

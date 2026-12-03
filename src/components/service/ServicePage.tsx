@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Talk } from "@/components/home/Talk";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CmsImage } from "@/components/ui/CmsImage";
+import { FlowGraphic } from "@/components/ui/FlowGraphic";
 import { routeJsonLd, routeMetadata } from "@/lib/api/server";
 import { CASE_STUDIES_INTRO, type Insight } from "@/lib/case-studies";
 import { CONTACT_HREF, pageHref, withBase } from "@/lib/routes";
@@ -26,7 +27,19 @@ function Check() {
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
+/** A paragraph that may open with a bold label: "**Our Mission:** Move organizations …". */
+function Rich({ text }: { text: string }) {
+  const end = text.startsWith("**") ? text.indexOf("**", 2) : -1;
+  if (end < 0) return <>{text}</>;
+  return (
+    <>
+      <b>{text.slice(2, end)}</b> {text.slice(end + 2).trim()}
+    </>
+  );
+}
+
 function Head({ eyebrow, title, paras }: { eyebrow?: string; title: string; paras?: string[] }) {
+  if (!eyebrow && !title && !paras?.length) return null;
   return (
     <div className="svc-head">
       {eyebrow && <div className="eyebrow">{eyebrow}</div>}
@@ -119,13 +132,19 @@ function BlockView({ block, id, live }: { block: Block; id: string; live: LiveDa
         <div className="in">
           <div className="svc-banner">
             <div>
+              {block.eyebrow && <div className="eyebrow">{block.eyebrow}</div>}
               <h2>{block.title}</h2>
               {block.text && <p>{block.text}</p>}
             </div>
-            {block.button && (
-              <a className="btn" href={CONTACT_HREF}>
-                {block.button} &#8594;
-              </a>
+            {(block.button || block.note) && (
+              <div className="svc-banner-a">
+                {block.button && (
+                  <a className="btn" href={CONTACT_HREF}>
+                    {block.button} &#8594;
+                  </a>
+                )}
+                {block.note && <small>{block.note}</small>}
+              </div>
             )}
           </div>
         </div>
@@ -176,7 +195,7 @@ function BlockView({ block, id, live }: { block: Block; id: string; live: LiveDa
           <div>
             {block.paras?.map((p) => (
               <p className="lede" key={p}>
-                {p}
+                <Rich text={p} />
               </p>
             ))}
             {block.listLabel && <div className="svc-label">{block.listLabel}</div>}
@@ -207,6 +226,27 @@ function BlockView({ block, id, live }: { block: Block; id: string; live: LiveDa
             <Cards items={block.items} />
             {block.footnote && <p className="lede svc-foot">{block.footnote}</p>}
           </>
+        )}
+        {block.kind === "facts" && (
+          <ul className="svc-facts">
+            {block.items.map((it) => {
+              const cut = it.title.indexOf(" · ");
+              return (
+                <li key={it.title}>
+                  {cut < 0 ? (
+                    <b>{it.title}</b>
+                  ) : (
+                    <>
+                      <b>{it.title.slice(0, cut)}</b>
+                      <span className="svc-fact-sep"> · </span>
+                      <small>{it.title.slice(cut + 3)}</small>
+                    </>
+                  )}
+                  {it.text && <p>{it.text}</p>}
+                </li>
+              );
+            })}
+          </ul>
         )}
         {block.kind === "steps" && (
           <ol className="svc-steps">
@@ -326,11 +366,14 @@ export async function ServicePage({ data }: { data: ServicePageData }) {
   const firstCards = data.blocks.findIndex((b) => b.kind === "cards");
   const cardsBlock = data.blocks[firstCards];
   const highlights = cardsBlock?.kind === "cards" ? cardsBlock.items.slice(0, 5).map((i) => i.title) : [];
+  const flow = data.hero.image ? undefined : data.flow;
+  const showGlance =
+    !data.hero.image && !flow && data.glance !== false && highlights.length > 0 && cardsBlock?.kind === "cards";
 
   return (
     <>
       <JsonLd json={jsonLd} />
-      <section className="band svc-hero" id="top">
+      <section className={`band svc-hero${showGlance || flow || data.hero.image ? "" : " svc-hero-wide"}`} id="top">
         <div className="in">
           <div>
             <nav className="crumb" aria-label="Breadcrumb">
@@ -354,6 +397,13 @@ export async function ServicePage({ data }: { data: ServicePageData }) {
                 </a>
               </div>
             )}
+            {data.hero.strip && (
+              <p className="svc-strip">
+                {data.hero.strip.map((s) => (
+                  <span key={s}>{s}</span>
+                ))}
+              </p>
+            )}
           </div>
           {data.hero.image && (
             <div className="svc-hero-img">
@@ -367,7 +417,8 @@ export async function ServicePage({ data }: { data: ServicePageData }) {
               />
             </div>
           )}
-          {!data.hero.image && data.glance !== false && highlights.length > 0 && cardsBlock?.kind === "cards" && (
+          {flow && <FlowGraphic flow={flow} />}
+          {showGlance && cardsBlock?.kind === "cards" && (
             <aside className="svc-glance" aria-label={`${data.crumb} at a glance`}>
               <div className="svc-glance-h">
                 <span className="svc-dots" aria-hidden="true">

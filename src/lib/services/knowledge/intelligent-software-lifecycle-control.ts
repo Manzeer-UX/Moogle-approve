@@ -17,6 +17,52 @@ const page: ServicePageData = {
     lede: "Most development frameworks stop at delivery. ISLC™ controls what happens before, during, and after with an intelligent governance architecture that ensures your AI systems are built right, run reliably, and adapt continuously.",
     button: "See How It Works",
   },
+  flow: {
+    title: "ISLC™ · governed AI lifecycle",
+    label: "ISLC framework: models, agents, data and workflows are governed before, during and after delivery, so AI systems are built right, run reliably and adapt continuously",
+    input: {
+      tag: "AI SYSTEM",
+      chips: [
+        "Models",
+        "Agents",
+        "Data",
+        "Workflows"
+      ],
+      note: "every stage"
+    },
+    steps: {
+      title: "Lifecycle control",
+      note: "before · during · after",
+      rows: [
+        {
+          tag: "Before",
+          text: "Built right, governed by design"
+        },
+        {
+          tag: "During",
+          text: "Runs reliably, watched live"
+        },
+        {
+          tag: "After",
+          text: "Adapts continuously over time"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "shield",
+        title: "Governed AI",
+        text: "Controls at every stage"
+      },
+      {
+        tone: "sf",
+        icon: "growth",
+        title: "Keeps improving",
+        text: "Adapts as things change"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "chips",

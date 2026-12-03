@@ -8,10 +8,14 @@ export const COMPANY_PAGES = [
   { label: "About", slug: "about-us" },
 ] as const;
 
-/** Footer-only wording for a Solutions link (by slug), where it differs from the header menu. */
-export const FOOTER_SOLUTION_LABELS: Record<string, string> = {
-  "enterprise-ai-solutions": "Enterprise Intelligence",
-};
+/** The header's About dropdown. "our-partners" has no page yet, so its link 404s until one is built. */
+export const ABOUT_PAGES = [
+  { label: "About Us", slug: "about-us" },
+  { label: "Our Partners", slug: "our-partners" },
+] as const;
+
+/** Header links after Solutions and Challenges; About moves into its own dropdown. */
+export const HEADER_LINKS = COMPANY_PAGES.filter((p) => p.slug !== "about-us");
 
 /** The footer's Company column: the pages above plus Contact Us. */
 export const FOOTER_COMPANY = [...COMPANY_PAGES, { label: "Contact Us", slug: "contact-us" }] as const;

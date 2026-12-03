@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Delivering Scalable, AI-Powered Solutions for Global Construction Enterprises.",
     button: "Schedule Consultation Today",
   },
+  flow: {
+    title: "Construction · project control",
+    label: "Construction software: bids, schedules, equipment and budgets across many sites are handled by cost estimation, crew and equipment scheduling and inspection tracking, keeping projects on track at global scale",
+    input: {
+      tag: "PROJECT",
+      chips: [
+        "Bids",
+        "Schedules",
+        "Equipment",
+        "Budgets"
+      ],
+      note: "many sites"
+    },
+    steps: {
+      title: "Construction suite",
+      note: "AI · BIM · ERP",
+      rows: [
+        {
+          tag: "Estimate",
+          text: "Costs and bids prepared"
+        },
+        {
+          tag: "Schedule",
+          text: "Crews and equipment planned"
+        },
+        {
+          tag: "Inspect",
+          text: "Site inspections tracked"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Projects on track",
+        text: "Live view of every site"
+      },
+      {
+        tone: "sf",
+        icon: "growth",
+        title: "Scales globally",
+        text: "One suite for every project"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

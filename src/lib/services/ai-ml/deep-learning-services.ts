@@ -16,6 +16,53 @@ const page: ServicePageData = {
     lede: "Use the power of deep learning solutions to turn complex data into real business opportunities.",
     button: "Request your FREE Consultation Today",
   },
+  flow: {
+    title: "Deep learning · data to decisions",
+    label: "Deep learning: complex images, video, speech, text and time series data train neural networks that are tuned and deployed on AWS, Azure or the cloud, finding patterns people miss and turning them into new business opportunities",
+    input: {
+      tag: "COMPLEX DATA",
+      chips: [
+        "Images",
+        "Video",
+        "Speech",
+        "Text"
+      ],
+      note: "unstructured",
+      raw: true
+    },
+    steps: {
+      title: "Neural networks",
+      note: "CNN · RNN",
+      rows: [
+        {
+          tag: "Train",
+          text: "Models built on your data"
+        },
+        {
+          tag: "Tune",
+          text: "Optimised for accuracy and speed"
+        },
+        {
+          tag: "Deploy",
+          text: "Running on AWS, Azure or cloud"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "check",
+        title: "Insights found",
+        text: "Patterns people miss"
+      },
+      {
+        tone: "sf",
+        icon: "growth",
+        title: "New opportunities",
+        text: "Automation and growth"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

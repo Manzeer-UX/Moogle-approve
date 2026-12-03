@@ -16,6 +16,52 @@ const page: ServicePageData = {
     lede: "Leverage our DevOps consulting services to significantly speed up and optimize your work processes by utilizing the best automation, development, and implementation methods as per your requirements. Our hands-on experience in assisting the development and operations teams collaborate makes us the perfect partner for your success.",
     button: "Book Your Consultation Today",
   },
+  flow: {
+    title: "DevOps consulting · faster delivery",
+    label: "DevOps consulting: development, operations and security teams working apart have their processes reviewed, CI/CD and infrastructure automated, and operations run and improved, for faster releases and teams in sync",
+    input: {
+      tag: "TEAMS",
+      chips: [
+        "Development",
+        "Operations",
+        "Security"
+      ],
+      note: "working apart",
+      raw: true
+    },
+    steps: {
+      title: "DevOps consulting",
+      note: "assess · implement · manage",
+      rows: [
+        {
+          tag: "Assess",
+          text: "Processes and tools reviewed"
+        },
+        {
+          tag: "Automate",
+          text: "CI/CD and infra automated"
+        },
+        {
+          tag: "Manage",
+          text: "Run and improved by experts"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "up",
+        title: "Faster releases",
+        text: "Shipped more often"
+      },
+      {
+        tone: "sf",
+        icon: "user",
+        title: "Teams in sync",
+        text: "Dev and ops collaborate"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

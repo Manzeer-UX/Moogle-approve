@@ -16,6 +16,51 @@ const page: ServicePageData = {
     lede: "Delivering innovative AI solutions to boost efficiency, productivity, and growth!",
     button: "Contact Us Today for a Free Consultation",
   },
+  flow: {
+    title: "AI delivery · Canada",
+    label: "AI development in Canada: your goals for efficiency, productivity and growth go through AI strategy, AI technology consulting and AI development and engineering, so work is automated and growth is unlocked",
+    input: {
+      tag: "YOUR GOALS",
+      chips: [
+        "Efficiency",
+        "Productivity",
+        "Growth"
+      ],
+      note: "free consultation"
+    },
+    steps: {
+      title: "Redefining automation",
+      note: "end to end",
+      rows: [
+        {
+          tag: "Strategy",
+          text: "AI use cases and roadmap mapped"
+        },
+        {
+          tag: "Consult",
+          text: "Right models and tech chosen"
+        },
+        {
+          tag: "Build",
+          text: "AI developed, tested, deployed"
+        }
+      ]
+    },
+    ends: [
+      {
+        tone: "ok",
+        icon: "up",
+        title: "Efficiency up",
+        text: "Work automated with AI"
+      },
+      {
+        tone: "sf",
+        icon: "growth",
+        title: "Growth unlocked",
+        text: "Scaled and supported"
+      }
+    ]
+  },
   blocks: [
     {
       kind: "intro",

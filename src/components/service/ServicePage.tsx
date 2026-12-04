@@ -7,6 +7,8 @@ import { routeJsonLd, routeMetadata } from "@/lib/api/server";
 import { CASE_STUDIES_INTRO, type Insight } from "@/lib/case-studies";
 import { CONTACT_HREF, pageHref, withBase } from "@/lib/routes";
 import { CaseStudies } from "./CaseStudies";
+import { TabbedCards } from "./TabbedCards";
+import { TechChips } from "./TechChips";
 import { loadLiveData, type LiveData } from "./live-data";
 import { SERVICE_PAGES, type Block, type Item, type ServicePageData } from "@/lib/service-pages";
 import type { ServiceSlug } from "@/lib/service-slugs";
@@ -44,11 +46,15 @@ function Head({ eyebrow, title, paras }: { eyebrow?: string; title: string; para
     <div className="svc-head">
       {eyebrow && <div className="eyebrow">{eyebrow}</div>}
       {title && <h2>{title}</h2>}
-      {paras?.map((p) => (
-        <p className="lede" key={p}>
-          {p}
-        </p>
-      ))}
+      {paras?.length ? (
+        <div className="svc-head-p">
+          {paras.map((p) => (
+            <p className="lede" key={p}>
+              {p}
+            </p>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -99,12 +105,12 @@ function Points({ points }: { points?: string[] }) {
   );
 }
 
-function Cards({ items }: { items: Item[] }) {
+function Cards({ items, compact }: { items: Item[]; compact?: boolean }) {
   return (
-    <ul className={`svc-cards${items.length === 4 ? " c2" : ""}`}>
+    <ul className={`svc-cards${items.length === 4 ? " c2" : ""}${compact ? " compact" : ""}`}>
       {items.map((it, i) => (
         <li key={`${i}-${it.title}`}>
-          <span className="svc-n">{num(i)}</span>
+          {!compact && <span className="svc-n">{num(i)}</span>}
           <h3>{it.title}</h3>
           {it.text && <p>{it.text}</p>}
           <Points points={it.points} />
@@ -187,6 +193,29 @@ function BlockView({ block, id, live }: { block: Block; id: string; live: LiveDa
     );
   }
 
+  if (block.kind === "tabs") {
+    return (
+      <section className={`band svc-sec svc-tabbed${tone}`} id={id}>
+        <div className="in">
+          <div className={`svc-intro${block.paras?.length ? "" : " solo"}`}>
+            <Head eyebrow={block.eyebrow} title={block.title} />
+            {block.paras?.length ? (
+              <div>
+                {block.paras.map((p) => (
+                  <p className="lede" key={p}>
+                    <Rich text={p} />
+                  </p>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <TabbedCards tabs={block.tabs} />
+          <SectionButton label={block.button} />
+        </div>
+      </section>
+    );
+  }
+
   if (block.kind === "intro") {
     return (
       <section className={`band svc-sec${tone}`} id={id}>
@@ -223,7 +252,7 @@ function BlockView({ block, id, live }: { block: Block; id: string; live: LiveDa
         {block.kind === "cards" && (
           <>
             {block.label && <div className="svc-label">{block.label}</div>}
-            <Cards items={block.items} />
+            <Cards items={block.items} compact={block.compact} />
             {block.footnote && <p className="lede svc-foot">{block.footnote}</p>}
           </>
         )}
@@ -333,6 +362,7 @@ function BlockView({ block, id, live }: { block: Block; id: string; live: LiveDa
                   <h3>{it.title}</h3>
                   {it.text && <p>{it.text}</p>}
                   {it.meta && <small>{it.meta}</small>}
+                  <TechChips tech={it.tech} />
                   {it.slug && <i aria-hidden="true">&#8594;</i>}
                 </>
               );

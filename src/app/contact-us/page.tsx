@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/home/ContactForm";
+import { Flag } from "@/components/ui/Flag";
 import { CONTACT_EMAIL, CONTACT_PHONE, OFFICES } from "@/lib/contact-info";
 import "@/styles/talk.css";
 import "./contact.css";
@@ -24,12 +25,6 @@ const STEPS = [
 
 const EMAIL = CONTACT_EMAIL;
 const PHONE = CONTACT_PHONE;
-
-const Pin = () => (
-  <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
-  </svg>
-);
 
 export default function ContactPage() {
   return (
@@ -83,9 +78,7 @@ export default function ContactPage() {
           <div className="ct-grid">
             {OFFICES.map((o) => (
               <div className="ct-office" key={o.country}>
-                <span className="t">
-                  <Pin />
-                </span>
+                <Flag code={o.flag} className="ct-flag" />
                 <b>{o.country}</b>
                 {o.lines.map((l) => (
                   <p key={l}>{l}</p>

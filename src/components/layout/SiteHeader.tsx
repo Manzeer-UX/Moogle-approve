@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/Icon";
 import { ALL_SOLUTIONS, CHALLENGES, SOLUTION_GROUPS } from "@/lib/content";
 import { CONTACT_PAGE, pageHref, withBase } from "@/lib/routes";
-import { ABOUT_PAGES, HEADER_LINKS as NAV_LINKS } from "@/lib/site-nav";
+import { ABOUT_PAGES, HEADER_LINKS as NAV_LINKS, SUCCESS_PAGES } from "@/lib/site-nav";
 import { Logo } from "./Logo";
 import { BurgerButton, Drawer, HeaderBar, MegaItem, NavProvider } from "./nav-client";
 
@@ -64,6 +64,15 @@ export function SiteHeader() {
                 </a>
               </div>
             </MegaItem>
+            <MegaItem id="success" label="Success Stories" drop>
+              <div className="sx-drop-in">
+                {SUCCESS_PAGES.map((p) => (
+                  <a href={withBase(`/${p.slug}`)} key={p.slug}>
+                    {p.label}
+                  </a>
+                ))}
+              </div>
+            </MegaItem>
             {NAV_LINKS.map((l) => (
               <li key={l.slug}>
                 <a href={pageHref(l.slug)}>{l.label}</a>
@@ -105,6 +114,16 @@ export function SiteHeader() {
               <a href={pageHref(c.slug)} key={c.id}>
                 {c.question}
                 <small>{c.label}</small>
+              </a>
+            ))}
+          </div>
+        </details>
+        <details>
+          <summary>Success Stories</summary>
+          <div className="sx-dl">
+            {SUCCESS_PAGES.map((p) => (
+              <a href={withBase(`/${p.slug}`)} key={p.slug}>
+                {p.label}
               </a>
             ))}
           </div>

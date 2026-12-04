@@ -8,9 +8,15 @@
   grid-template-columns: 112px minmax(0, 1fr);
   gap: 8px;
 }
-.fl-phone select {
-  display: block;
-  width: 100%;
+/* country picker: the closed box shows "IN +91" (span); the native list underneath, laid over it
+   and transparent, offers every country as "India +91", as on mooglelabs.com */
+.fl-cc {
+  position: relative;
+}
+.fl-cc span {
+  display: flex;
+  align-items: center;
+  height: 100%;
   padding: 13px 28px 13px 12px;
   border: 1px solid var(--night-line);
   border-radius: 11px;
@@ -20,35 +26,95 @@
   background-size: 5px 5px;
   background-repeat: no-repeat;
   color: #fff;
-  font: inherit;
   font-size: 15px;
-  appearance: none;
+  white-space: nowrap;
 }
-.fl-phone select option {
+.fl .fl-cc select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 15px;
+}
+.fl-cc select option {
   color: #fff;
   background-color: var(--night-2);
 }
-.fl input[type="file"] {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px dashed var(--night-line);
-  border-radius: 11px;
-  background: transparent;
-  color: var(--night-ink);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
+.fl-cc:has(select:focus-visible) span {
+  outline: 2px solid #e9b9a2;
+  outline-offset: 2px;
 }
-.fl input[type="file"]::file-selector-button {
-  margin-right: 12px;
-  padding: 6px 12px;
-  border: 0;
+/* attachment: a dashed drop box; the file input itself is hidden but still focusable */
+.fl label.fl-drop {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 18px 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  color: var(--night-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.fl label.fl-drop:hover,
+.fl label.fl-drop.over {
+  border-color: #e9b9a2;
+  background: rgba(255, 255, 255, 0.04);
+}
+.fl-drop-ic,
+.fl-drop-icw svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fl-drop-icw {
+  display: flex;
+}
+.fl-drop b {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 4px 10px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+}
+.fl label.fl-drop small {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #8c8590;
+}
+.fl-drop em {
+  font-style: normal;
+  font-size: 13.5px;
+  color: #fff;
+}
+.fl .fl-drop-in {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.fl:has(.fl-drop-in:focus-visible) .fl-drop {
+  outline: 2px solid #e9b9a2;
+  outline-offset: 2px;
+}
+.fl:has(.fl-drop-in[aria-invalid="true"]) .fl-drop {
+  border-color: #ff8a7a;
 }
 .fl label small {
   font-weight: 500;

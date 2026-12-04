@@ -39,6 +39,7 @@ export async function loadLiveData(page: ServicePageData): Promise<LiveData> {
       text: c.shortDescription?.trim() ?? "",
       category: c.category,
       slug: `case-study/${c.slug}`,
+      tech: c.chips,
     })),
     insights: orFallback(
       posts?.map((p) => ({ title: p.title.trim(), date: blogDate(p) ?? "", slug: `blog/${encodeURIComponent(p.slug)}` })) ?? null,

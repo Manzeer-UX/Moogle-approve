@@ -13,6 +13,7 @@ import { KNOWLEDGE_PAGES } from "./services/knowledge";
 import { CONSULTING_PAGES } from "./services/consulting";
 import { AI_ML_PAGES } from "./services/ai-ml";
 import { DEVOPS_OTHER_PAGES } from "./services/devops-other";
+import { TESTING_AUDIT_PAGES } from "./services/testing-audit";
 
 export type { Block, Item, ServicePageData, Stat, Tone } from "./service-types";
 
@@ -1319,4 +1320,5 @@ export const SERVICE_PAGES = {
   ...CONSULTING_PAGES,
   ...AI_ML_PAGES,
   ...DEVOPS_OTHER_PAGES,
+  ...TESTING_AUDIT_PAGES,
 } as Record<ServiceSlug, ServicePageData>;

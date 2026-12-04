@@ -16,8 +16,17 @@ type Section = { tone?: Tone; eyebrow?: string; title: string; paras?: string[];
 export type Block =
   /** Heading on the left, copy (and optional stat tiles) on the right. `paras` may be empty. */
   | (Section & { kind: "intro"; listLabel?: string; stats?: Stat[] })
-  /** Grid of numbered cards; `label` sits above the grid, `footnote` below it. */
-  | (Section & { kind: "cards"; label?: string; items: Item[]; footnote?: string })
+  /**
+   * Grid of numbered cards; `label` sits above the grid, `footnote` below it. `compact`: short
+   * cards (a title and a few points, e.g. facts or tools) without the number badge, as many a
+   * row as fit.
+   */
+  | (Section & { kind: "cards"; label?: string; items: Item[]; footnote?: string; compact?: boolean })
+  /**
+   * Categories of cards behind tabs: the heading and `paras` on top, then a tab bar above the
+   * active category's cards. Every category stays in the HTML (the inactive ones hidden).
+   */
+  | (Section & { kind: "tabs"; tabs: { label: string; items: Item[] }[] })
   /** Numbered steps (a process). */
   | (Section & { kind: "steps"; items: Item[] })
   /** Two-column list with check marks. */
@@ -38,7 +47,11 @@ export type Block =
    * never an external URL). Used for "Similar Case study" and the blog post list. `tag` is a small
    * label above the title (category, date), `meta` a line under the text (e.g. tech used).
    */
-  | (Section & { kind: "links"; items: { title: string; text?: string; tag?: string; meta?: string; slug?: string }[] })
+  | (Section & {
+      kind: "links";
+      /** `tech`: a case study's tech stack, shown as chips. */
+      items: { title: string; text?: string; tag?: string; meta?: string; slug?: string; tech?: string[] }[];
+    })
   /** The shared, filterable "Case Studies" block (lib/case-studies.ts), placed where the live page has it. */
   | { kind: "cases"; tone?: Tone }
   /**

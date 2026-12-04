@@ -44,6 +44,12 @@ export const SERVICE_SLUGS = [
   "metaverse-consulting-company",
   "devops-consulting-company",
   "low-code-no-code-consulting",
+  // Services → Testing And Audit ("ai-testing-services" is an inner page, lib/inner-pages.ts)
+  "blockchain-audit",
+  "infrastructure-audit",
+  "low-code-no-code-audit-services",
+  "low-code-no-code-testing-services",
+  "gdpr-and-hipaa-compliance",
   // Industries
   "healthcare-software-development",
   "insurance-software-development",

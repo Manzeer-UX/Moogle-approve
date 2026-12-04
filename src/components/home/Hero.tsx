@@ -3,6 +3,7 @@ import { SplitText } from "@/components/ui/SplitText";
 import { CHALLENGES, CLIENTS } from "@/lib/content";
 import { pageHref } from "@/lib/routes";
 import { ChallengePicker } from "./ChallengePicker";
+import { ClientMark } from "./ClientMark";
 import { HeroGlobe } from "./HeroGlobe";
 
 export function Hero() {
@@ -48,13 +49,11 @@ export function Hero() {
           <span>Trusted by teams at</span>
           <div className="names">
             <div className="marq">
-              {CLIENTS.map((n) => (
-                <span key={n}>{n}</span>
+              {CLIENTS.map((c) => (
+                <ClientMark key={c.name} client={c} />
               ))}
-              {CLIENTS.map((n) => (
-                <span key={`${n}-dup`} aria-hidden="true">
-                  {n}
-                </span>
+              {CLIENTS.map((c) => (
+                <ClientMark key={`${c.name}-dup`} client={c} hidden />
               ))}
             </div>
           </div>

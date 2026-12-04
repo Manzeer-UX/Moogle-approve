@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CmsImage } from "@/components/ui/CmsImage";
 import { CASE_CATEGORIES, type CaseCard } from "@/lib/case-studies";
 import { pageHref } from "@/lib/routes";
+import { TechChips } from "./TechChips";
 
 /**
  * Case study cards (from the backend) with the live site's All / AI/ML / DevOps / Blockchain
@@ -41,6 +42,7 @@ export function CaseStudies({ items, showAll = true }: { items: CaseCard[]; show
             {c.category && <span className="svc-tag">{c.category}</span>}
             <h3>{c.slug ? <a href={pageHref(c.slug)}>{c.title}</a> : c.title}</h3>
             <p>{c.text}</p>
+            <TechChips tech={c.tech} />
             {c.slug && (
               <a className="svc-more" href={pageHref(c.slug)} aria-hidden="true" tabIndex={-1}>
                 Read case study &#8594;

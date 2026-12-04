@@ -21,6 +21,7 @@ export default async function CaseStudyIndexPage() {
     slug: `case-study/${c.slug}`,
     image: mediaUrl(c.featuredImage),
     imageAlt: c.featuredImageAlt?.trim() || c.title.trim(),
+    tech: c.chips,
   }));
 
   return (

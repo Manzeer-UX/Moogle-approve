@@ -7,7 +7,16 @@
 /** Filter tabs, in this order; categories the backend adds later are appended. */
 export const CASE_CATEGORIES: string[] = ["AI/ML", "DevOps", "Blockchain"];
 
-export type CaseCard = { title: string; text: string; category?: string; slug?: string; image?: string; imageAlt?: string };
+export type CaseCard = {
+  title: string;
+  text: string;
+  category?: string;
+  slug?: string;
+  image?: string;
+  imageAlt?: string;
+  /** Tech stack chips (the backend's `chips`). */
+  tech?: string[];
+};
 export type Insight = { title: string; date: string; slug?: string };
 
 export const CASE_STUDIES_INTRO = {

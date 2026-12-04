@@ -119,11 +119,12 @@ export interface CaseStudySummary {
   featuredImage?: string;
   featuredImageAlt?: string;
   publishDate?: string;
+  /** The tech stack ("Python", "OpenCV", ...), shown as chips on the case study cards. */
+  chips?: string[];
 }
 
 export interface CaseStudy extends CaseStudySummary, SeoFields {
   description?: string;
-  chips?: string[];
   enableSchema?: boolean;
   heroBannerImage?: string;
   heroHeading?: string;

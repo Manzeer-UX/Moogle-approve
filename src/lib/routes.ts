@@ -10,7 +10,7 @@ import { PORTED_PATHS } from "./service-slugs";
  */
 export const LEGACY_SITE = "https://stgps.appsndevs.com/BEL/mooglelabs_v1/";
 
-const PORTED = new Set<string>([...Object.keys(INNER_PAGES), ...PORTED_PATHS, "blog", "case-study", "sitemap", "contact-us"]);
+const PORTED = new Set<string>([...Object.keys(INNER_PAGES), ...PORTED_PATHS, "blog", "case-study", "testimonial", "sitemap", "contact-us"]);
 
 /** Blog posts and case studies come from the backend, so any slug under these is a page here. */
 const CMS_PATH = /^(blog|case-study)\/[^/]+$/;

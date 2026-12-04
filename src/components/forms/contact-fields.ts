@@ -1,0 +1,85 @@
+import { DEFAULT_COUNTRY, DIAL_CODES, dialLabel } from "./dial-codes";
+
+/**
+ * The contact form's fields, labels and placeholders, the same as the mooglelabs.com form:
+ * Name *, Email *, Phone Number * (with a country picker), Company Name, Message and one
+ * attachment. Used by the React forms (components/home/ContactForm.tsx) and, as HTML, by the
+ * inner pages' #f form (components/inner/InnerPage.tsx). Field ids: nm, em, cc, ph, co, idea, att.
+ */
+export const FIELDS = {
+  name: { label: "Name *", placeholder: "Enter your full name" },
+  email: { label: "Email *", placeholder: "Enter your email address" },
+  phone: { label: "Phone Number *", placeholder: "Enter your phone number" },
+  company: { label: "Company Name", placeholder: "Enter your company name" },
+  message: { label: "Message", placeholder: "Tell us about your project or inquiry..." },
+  attachments: {
+    drop: "Drag & drop files here or",
+    browse: "browse files",
+    hint: "Support for PDF, DOCX, images, PPT, and all file types • Max 10MB per file • Up to 1 file",
+  },
+} as const;
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+/** The <option>s of the country picker: "India +91", as on mooglelabs.com. */
+export const countryOptionsHtml = (selected = DEFAULT_COUNTRY) =>
+  DIAL_CODES.map(
+    (d) => `<option value="${d.iso}"${d.iso === selected ? " selected" : ""}>${esc(d.name)} ${d.dial}</option>`,
+  ).join("");
+
+export const UPLOAD_ICON =
+  '<svg class="fl-drop-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M5 15v4h14v-4"/></svg>';
+
+/** The fields as HTML, for the inner pages' #f form (everything above its submit button). */
+export function contactFieldsHtml() {
+  const f = FIELDS;
+  return `<div class="two">
+      <div class="fl"><label for="nm">${f.name.label}</label><input id="nm" placeholder="${f.name.placeholder}" autocomplete="name"></div>
+      <div class="fl"><label for="em">${f.email.label}</label><input id="em" type="email" placeholder="${f.email.placeholder}" autocomplete="email"></div>
+    </div>
+    <div class="two">
+      <div class="fl"><label for="ph">${f.phone.label}</label><div class="fl-phone"><div class="fl-cc"><span aria-hidden="true">${dialLabel(DEFAULT_COUNTRY)}</span><select id="cc" aria-label="Country code">${countryOptionsHtml()}</select></div><input id="ph" type="tel" placeholder="${f.phone.placeholder}" autocomplete="tel-national"></div></div>
+      <div class="fl"><label for="co">${f.company.label}</label><input id="co" placeholder="${f.company.placeholder}" autocomplete="organization"></div>
+    </div>
+    <div class="fl"><label for="idea">${f.message.label}</label><textarea id="idea" placeholder="${esc(f.message.placeholder)}"></textarea></div>
+    <div class="fl"><label class="fl-drop" for="att">${UPLOAD_ICON}<span>${esc(f.attachments.drop)} <b>${f.attachments.browse}</b></span><small>${esc(f.attachments.hint)}</small><em hidden></em></label><input id="att" class="fl-drop-in" type="file"></div>`;
+}
+
+/** Keeps the closed country picker's label ("IN +91") in step with its value. */
+export function syncCountryLabel(select: HTMLSelectElement | null) {
+  const label = select?.previousElementSibling;
+  if (select && label) label.textContent = dialLabel(select.value);
+}
+
+/**
+ * Drag and drop onto the attachment box: the dropped file (one, as on mooglelabs.com) goes into
+ * the file input, and the box shows its name.
+ */
+export function wireDropZone(box: HTMLElement, input: HTMLInputElement, signal: AbortSignal) {
+  const name = box.querySelector("em");
+  const show = () => {
+    const file = input.files?.[0];
+    if (!name) return;
+    name.textContent = file ? file.name : "";
+    name.hidden = !file;
+  };
+  const on = <K extends keyof HTMLElementEventMap>(type: K, fn: (e: HTMLElementEventMap[K]) => void) =>
+    box.addEventListener(type, fn, { signal });
+  on("dragover", (e) => {
+    e.preventDefault();
+    box.classList.add("over");
+  });
+  on("dragleave", () => box.classList.remove("over"));
+  on("drop", (e) => {
+    e.preventDefault();
+    box.classList.remove("over");
+    const file = e.dataTransfer?.files[0];
+    if (!file) return;
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    input.files = dt.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  input.addEventListener("change", show, { signal });
+  input.form?.addEventListener("reset", () => setTimeout(show), { signal });
+}

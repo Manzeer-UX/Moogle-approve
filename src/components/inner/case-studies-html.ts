@@ -10,7 +10,7 @@ const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** An optimised <img> for a CMS image, same as <CmsImage> renders it. */
-function imgTag(src: string, alt: string): string {
+export function imgTag(src: string, alt: string): string {
   const local = src.startsWith("/") && !src.startsWith("//");
   const { props } = getImageProps({
     src,
@@ -47,6 +47,9 @@ export async function caseStudiesHtml(): Promise<string> {
       c.category ? `<small>${esc(c.category)}</small>` : "",
       `<h4><a href="${href}">${esc(c.title)}</a></h4>`,
       c.summary ? `<p>${esc(c.summary)}</p>` : "",
+      c.tech.length
+        ? `<ul class="case-tech" aria-label="Tech stack">${c.tech.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
+        : "",
       c.result ? `<div class="res"><b>${esc(c.result.value)}</b><span>${esc(c.result.label)}</span></div>` : "",
       `<a class="case-more" href="${href}" aria-hidden="true" tabindex="-1">Read case study &#8594;</a>`,
       `</div></article>`,

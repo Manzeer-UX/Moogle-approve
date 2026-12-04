@@ -76,143 +76,135 @@ const page: ServicePageData = {
         { title: "Leading industries: Healthcare, Finance, Manufacturing" },
       ],
     },
-    // "Our AI/ML Service Offerings" is a tabbed section on the live page: one cards block per tab,
-    // titled with the tab label.
+    // "Our AI/ML Service Offerings": a tabbed section on the live page, one tab per category.
+    // The live mobile accordion labels the last tab "Emerging AI/ML Technologies MoogleLabs’ Excel In".
     {
-      kind: "intro",
+      kind: "tabs",
       tone: "dark",
       title: "Our AI/ML Service Offerings",
       paras: [
         "As a key player in the artificial intelligence industry, we have delivered concrete business outcomes. Discover our consistently growing smart AI services to learn how we help turn your vision to reality.",
       ],
-    },
-    {
-      kind: "cards",
-      tone: "dark",
-      title: "AI Consulting & Strategy",
-      items: [
+      tabs: [
         {
-          title: "AI Consulting Services",
-          text: "Upgrade your business strategy with our end-to-end AI consulting services. We help enterprises identify high-impact use cases, build a secure tech stack, and deploy transformative AI solutions. From roadmap creation to implementation, our goal is to drive efficiency, scalability, and sustainable growth.",
+          label: "AI Consulting & Strategy",
+          items: [
+            {
+              title: "AI Consulting Services",
+              text: "Upgrade your business strategy with our end-to-end AI consulting services. We help enterprises identify high-impact use cases, build a secure tech stack, and deploy transformative AI solutions. From roadmap creation to implementation, our goal is to drive efficiency, scalability, and sustainable growth.",
+            },
+            {
+              title: "AI Integration",
+              text: "Ensure flawless collaboration between your custom AI systems and existing enterprise tools. Our AI integration services focus on reliability, security, and zero workflow disruption, enabling faster adoption and smooth transitions.",
+            },
+            {
+              title: "AI-as-a-Service (AIaaS)",
+              text: "Accelerate AI adoption without heavy infrastructure investments. Our AIaaS offerings integrate easily with existing systems, allowing you to scale AI capabilities flexibly and cost-effectively through cloud-based delivery.",
+            },
+            {
+              title: "PoC and MVP Development",
+              text: "Validate your vision quickly with Proof of Concept (PoC) and Minimum Viable Product (MVP) development. We help you assess feasibility, gather real-world feedback, and scale confidently with production-ready AI solutions.",
+            },
+            {
+              title: "AI Governance & Compliance Consulting",
+              text: "Leverage our consulting services to establish a well-connected, end-to-end process for responsible AI, including integrating governance, managing associated risks, and facilitating collaboration across relevant stakeholders.",
+            },
+          ],
         },
         {
-          title: "AI Integration",
-          text: "Ensure flawless collaboration between your custom AI systems and existing enterprise tools. Our AI integration services focus on reliability, security, and zero workflow disruption, enabling faster adoption and smooth transitions.",
+          label: "AI Product & Model Development",
+          items: [
+            {
+              title: "Generative AI",
+              text: "Unlock the power of generative technologies with our expertise in GPT‑4, DALL‑E, Midjourney, RAG, and Multimodal LLMs. Leverage them to enhance creativity, automate workflows, and power business innovation, across design, marketing, and data-driven operations.",
+            },
+            {
+              title: "Tailored LLMs for Enterprises",
+              text: "Empower your organization with custom-trained LLMs optimized for internal data and workflows. Using Retrieval-Augmented Generation (RAG) and continuous learning pipelines, we ensure your enterprise AI remains current, secure, and performance-focused.",
+            },
+            {
+              title: "Custom AI Development",
+              text: "Our AI engineers design tailor-made AI solutions that fit your unique requirements. Whether it’s an AI-driven application, a recommendation engine, or NLP-powered software. Using frameworks like TensorFlow, PyTorch, and Scikit-learn, we deliver enterprise-grade performance and integration.",
+            },
+            {
+              title: "Computer Vision",
+              text: "Bring visual intelligence into your operations with our computer vision services. Using OpenCV, TensorFlow, and Cloud Vision APIs, we develop image and video recognition models that enhance operational accuracy and power innovative business applications.",
+            },
+            {
+              title: "Natural Language Processing (NLP)",
+              text: "Make sense of unstructured text through cutting-edge NLP. From entity recognition and sentiment analysis to statistical and linguistic modeling, we enable smarter automation and better decision-making across your business ecosystem.",
+            },
+            {
+              title: "AI Audio Intelligence",
+              text: "Enhance experiences with AI-powered audio intelligence, from sound recognition and voice cloning to speech enhancement and classification. Our solutions serve applications in entertainment, accessibility, and enterprise communication with high-quality audio processing.",
+            },
+            {
+              title: "Edge AI Development",
+              text: "Bring AI closer to where data is generated. Our Edge AI development solutions use TensorFlow Lite and ONNX for low-latency, real-time processing on local devices, ideal for IoT, manufacturing, and smart system applications.",
+            },
+            {
+              title: "Predictive Analysis",
+              text: "Make proactive business decisions with predictive modeling powered by frameworks like Prophet and IBM Granite. From demand forecasting to fraud detection, our predictive analytics solutions give your team actionable insights for smarter strategy.",
+            },
+            {
+              title: "AI Agent & Copilot Development",
+              text: "Boost productivity with AI Agents and Copilots designed to automate workflows, assist with decision-making, and optimize operations. Built on platforms like Cursor, Replit, and Bubble.io, these intelligent copilots integrate seamlessly into daily business processes.",
+            },
+            {
+              title: "AI Solutions for Mobile Apps",
+              text: "Future-proof your mobile applications by embedding AI into their core. We design AI-powered mobile solutions that personalize experiences, automate responses, and provide top-tier security while maintaining a sleek user experience.",
+            },
+            {
+              title: "Enterprise AI Development",
+              text: "Strengthen your organization’s AI backbone with scalable, enterprise-level solutions. We design and deploy domain-specific AI systems that enhance operations, streamline decision-making, and accelerate digital transformation across departments.",
+            },
+          ],
         },
         {
-          title: "AI-as-a-Service (AIaaS)",
-          text: "Accelerate AI adoption without heavy infrastructure investments. Our AIaaS offerings integrate easily with existing systems, allowing you to scale AI capabilities flexibly and cost-effectively through cloud-based delivery.",
+          label: "Intelligent Automation & Optimization",
+          items: [
+            {
+              title: "Robotic Process Automation (RPA)",
+              text: "Eliminate repetitive tasks and manual errors with AI-powered process automation. Using platforms like UiPath, we build scalable RPA systems that free up your workforce for strategic, value-adding activities.",
+            },
+            {
+              title: "AI-Driven Process Automation",
+              text: "Combine RPA and AI to take automation further. We integrate intelligent automation into workflows for smarter, context-aware task handling that improves speed, accuracy, and operational agility.",
+            },
+            {
+              title: "AIOps",
+              text: "Transform IT operations with AIOps that intelligently monitor, predict, and automate system processes. Our solutions ensure proactive issue resolution, reduced downtime, and optimized infrastructure management through AI-driven insights.",
+            },
+            {
+              title: "Smart AI Assistants & Chatbots",
+              text: "Transform customer engagement with intelligent chatbots and voice assistants featuring advanced intent detection, emotional tone recognition, and seamless voice/text integration. We build cross-platform conversational AI that enriches user experience and adds measurable business value.",
+            },
+            {
+              title: "Prompt Engineering",
+              text: "Maximize the impact of your AI models with effective prompt design. Our prompt engineering services fine-tune inputs for LLMs and multimodal models, enhancing precision, efficiency, and overall model performance.",
+            },
+          ],
         },
         {
-          title: "PoC and MVP Development",
-          text: "Validate your vision quickly with Proof of Concept (PoC) and Minimum Viable Product (MVP) development. We help you assess feasibility, gather real-world feedback, and scale confidently with production-ready AI solutions.",
-        },
-        {
-          title: "AI Governance & Compliance Consulting",
-          text: "Leverage our consulting services to establish a well-connected, end-to-end process for responsible AI, including integrating governance, managing associated risks, and facilitating collaboration across relevant stakeholders.",
-        },
-      ],
-    },
-    {
-      kind: "cards",
-      tone: "dark",
-      title: "AI Product & Model Development",
-      items: [
-        {
-          title: "Generative AI",
-          text: "Unlock the power of generative technologies with our expertise in GPT‑4, DALL‑E, Midjourney, RAG, and Multimodal LLMs. Leverage them to enhance creativity, automate workflows, and power business innovation, across design, marketing, and data-driven operations.",
-        },
-        {
-          title: "Tailored LLMs for Enterprises",
-          text: "Empower your organization with custom-trained LLMs optimized for internal data and workflows. Using Retrieval-Augmented Generation (RAG) and continuous learning pipelines, we ensure your enterprise AI remains current, secure, and performance-focused.",
-        },
-        {
-          title: "Custom AI Development",
-          text: "Our AI engineers design tailor-made AI solutions that fit your unique requirements. Whether it’s an AI-driven application, a recommendation engine, or NLP-powered software. Using frameworks like TensorFlow, PyTorch, and Scikit-learn, we deliver enterprise-grade performance and integration.",
-        },
-        {
-          title: "Computer Vision",
-          text: "Bring visual intelligence into your operations with our computer vision services. Using OpenCV, TensorFlow, and Cloud Vision APIs, we develop image and video recognition models that enhance operational accuracy and power innovative business applications.",
-        },
-        {
-          title: "Natural Language Processing (NLP)",
-          text: "Make sense of unstructured text through cutting-edge NLP. From entity recognition and sentiment analysis to statistical and linguistic modeling, we enable smarter automation and better decision-making across your business ecosystem.",
-        },
-        {
-          title: "AI Audio Intelligence",
-          text: "Enhance experiences with AI-powered audio intelligence, from sound recognition and voice cloning to speech enhancement and classification. Our solutions serve applications in entertainment, accessibility, and enterprise communication with high-quality audio processing.",
-        },
-        {
-          title: "Edge AI Development",
-          text: "Bring AI closer to where data is generated. Our Edge AI development solutions use TensorFlow Lite and ONNX for low-latency, real-time processing on local devices, ideal for IoT, manufacturing, and smart system applications.",
-        },
-        {
-          title: "Predictive Analysis",
-          text: "Make proactive business decisions with predictive modeling powered by frameworks like Prophet and IBM Granite. From demand forecasting to fraud detection, our predictive analytics solutions give your team actionable insights for smarter strategy.",
-        },
-        {
-          title: "AI Agent & Copilot Development",
-          text: "Boost productivity with AI Agents and Copilots designed to automate workflows, assist with decision-making, and optimize operations. Built on platforms like Cursor, Replit, and Bubble.io, these intelligent copilots integrate seamlessly into daily business processes.",
-        },
-        {
-          title: "AI Solutions for Mobile Apps",
-          text: "Future-proof your mobile applications by embedding AI into their core. We design AI-powered mobile solutions that personalize experiences, automate responses, and provide top-tier security while maintaining a sleek user experience.",
-        },
-        {
-          title: "Enterprise AI Development",
-          text: "Strengthen your organization’s AI backbone with scalable, enterprise-level solutions. We design and deploy domain-specific AI systems that enhance operations, streamline decision-making, and accelerate digital transformation across departments.",
-        },
-      ],
-    },
-    {
-      kind: "cards",
-      tone: "dark",
-      title: "Intelligent Automation & Optimization",
-      items: [
-        {
-          title: "Robotic Process Automation (RPA)",
-          text: "Eliminate repetitive tasks and manual errors with AI-powered process automation. Using platforms like UiPath, we build scalable RPA systems that free up your workforce for strategic, value-adding activities.",
-        },
-        {
-          title: "AI-Driven Process Automation",
-          text: "Combine RPA and AI to take automation further. We integrate intelligent automation into workflows for smarter, context-aware task handling that improves speed, accuracy, and operational agility.",
-        },
-        {
-          title: "AIOps",
-          text: "Transform IT operations with AIOps that intelligently monitor, predict, and automate system processes. Our solutions ensure proactive issue resolution, reduced downtime, and optimized infrastructure management through AI-driven insights.",
-        },
-        {
-          title: "Smart AI Assistants & Chatbots",
-          text: "Transform customer engagement with intelligent chatbots and voice assistants featuring advanced intent detection, emotional tone recognition, and seamless voice/text integration. We build cross-platform conversational AI that enriches user experience and adds measurable business value.",
-        },
-        {
-          title: "Prompt Engineering",
-          text: "Maximize the impact of your AI models with effective prompt design. Our prompt engineering services fine-tune inputs for LLMs and multimodal models, enhancing precision, efficiency, and overall model performance.",
-        },
-      ],
-    },
-    {
-      kind: "cards",
-      tone: "dark",
-      // Desktop tab label; the live mobile accordion labels this tab
-      // "Emerging AI/ML Technologies MoogleLabs’ Excel In".
-      title: "Data Infrastructure & AI Enablement",
-      items: [
-        {
-          title: "Data Engineering",
-          text: "Empower your AI systems with clean, structured, and reliable data pipelines. Our data engineering services support semantic search, vector databases, and efficient data orchestration, providing a robust foundation for analytics and machine learning.",
-        },
-        {
-          title: "AI Security",
-          text: "Safeguard your operations using advanced AI security frameworks that incorporate real-time threat detection and facial recognition. Our experts ensure strong protection through custom models developed with TensorFlow and PyTorch to maintain privacy and trust.",
-        },
-        {
-          title: "Recommendation Engines",
-          text: "Deliver personalized recommendations that improve engagement and drive conversions. Our team builds precision-focused recommendation systems, leveraging advanced analytics and ML algorithms to boost customer satisfaction and revenue growth.",
-        },
-        {
-          title: "Fine-Tuning LLMs",
-          text: "Get more precise results from your language models with our fine-tuning services. We adapt existing LLMs and multimodal models to your proprietary datasets, ensuring they deliver contextually accurate and domain-relevant responses.",
+          label: "Data Infrastructure & AI Enablement",
+          items: [
+            {
+              title: "Data Engineering",
+              text: "Empower your AI systems with clean, structured, and reliable data pipelines. Our data engineering services support semantic search, vector databases, and efficient data orchestration, providing a robust foundation for analytics and machine learning.",
+            },
+            {
+              title: "AI Security",
+              text: "Safeguard your operations using advanced AI security frameworks that incorporate real-time threat detection and facial recognition. Our experts ensure strong protection through custom models developed with TensorFlow and PyTorch to maintain privacy and trust.",
+            },
+            {
+              title: "Recommendation Engines",
+              text: "Deliver personalized recommendations that improve engagement and drive conversions. Our team builds precision-focused recommendation systems, leveraging advanced analytics and ML algorithms to boost customer satisfaction and revenue growth.",
+            },
+            {
+              title: "Fine-Tuning LLMs",
+              text: "Get more precise results from your language models with our fine-tuning services. We adapt existing LLMs and multimodal models to your proprietary datasets, ensuring they deliver contextually accurate and domain-relevant responses.",
+            },
+          ],
         },
       ],
     },

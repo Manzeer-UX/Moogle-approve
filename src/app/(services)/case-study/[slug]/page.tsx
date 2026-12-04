@@ -39,7 +39,10 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <JsonLd json={cs.enableSchema ? safeJsonLd(cs.schemaMarkup) : null} />
-      <ServicePage data={caseStudyPage(cs, others)} />
+      {/* .svc-case: the tighter, balanced case study layout (app/(services)/service.css). */}
+      <div className="svc-case">
+        <ServicePage data={caseStudyPage(cs, others)} />
+      </div>
     </>
   );
 }

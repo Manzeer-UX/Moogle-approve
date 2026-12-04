@@ -39,7 +39,7 @@ export function caseStudyPage(cs: CaseStudy, similar: CaseStudySummary[] = []): 
     { title: "Core Functionality", points: texts(cs.coreFunctionality) },
   ].filter((f) => f.points.length);
   const about = paragraphs([...(cs.aboutParagraphs ?? []), cs.description]);
-  if (facts.length) blocks.push({ kind: "cards", eyebrow: "Overview", title: "About", paras: about, items: facts });
+  if (facts.length) blocks.push({ kind: "cards", eyebrow: "Overview", title: "About", paras: about, items: facts, compact: true });
   else if (about.length) blocks.push({ kind: "intro", eyebrow: "Overview", title: "About", paras: about });
 
   const results = cards(cs.resultsCards);
@@ -64,7 +64,7 @@ export function caseStudyPage(cs: CaseStudy, similar: CaseStudySummary[] = []): 
   }
 
   const stack = [...tools(cs.ourToolsBigcard1?.cards), ...tools(cs.ourToolsBigcard2?.cards)];
-  if (stack.length) blocks.push({ kind: "cards", tone: "soft", eyebrow: "Tools", title: "Our Tools", items: stack });
+  if (stack.length) blocks.push({ kind: "cards", tone: "soft", eyebrow: "Tools", title: "Our Tools", items: stack, compact: true });
 
   const [head, ...rows] = (cs.beforeAfterTable ?? []).map((r) => r.map(text));
   if (head?.length && rows.length) {
@@ -99,6 +99,7 @@ export function caseStudyPage(cs: CaseStudy, similar: CaseStudySummary[] = []): 
         text: text(s.shortDescription) || undefined,
         tag: s.category,
         slug: `case-study/${s.slug}`,
+        tech: s.chips,
       })),
     });
   }

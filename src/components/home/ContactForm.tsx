@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { DEFAULT_COUNTRY, DIAL_CODES, findCountry } from "@/components/forms/dial-codes";
+import { FIELDS, UPLOAD_ICON, wireDropZone } from "@/components/forms/contact-fields";
+import { DEFAULT_COUNTRY, DIAL_CODES, dialLabel, findCountry } from "@/components/forms/dial-codes";
 import { Recaptcha, type RecaptchaHandle } from "@/components/forms/Recaptcha";
 import { sendContact, validateContact, type ContactErrors, type ContactFields } from "@/components/forms/contact";
 import { failureMessage, keepPhoneChars } from "@/components/forms/validation";
@@ -10,42 +11,23 @@ import "@/styles/contact-form.css";
 
 type Status = { kind: "idle" | "sending" | "sent" } | { kind: "error"; message: string };
 
-const NOT_SURE = "Not sure yet";
-
-/** Field labels and button text. "talk" is the #talk section; "contact" is the /contact-us page. */
+/**
+ * Button text per form. "talk" is the #talk section; "contact" is the /contact-us page. The
+ * fields themselves are the same in both, as on mooglelabs.com (forms/contact-fields.ts).
+ */
 const COPY = {
   talk: {
-    message: "What’s happening today?",
-    messagePlaceholder: "A few lines about your goal, your pilot, your data or your AI costs.",
-    name: "Your name",
-    email: "Work email",
-    phone: "Phone",
-    company: "Company",
-    attachments: "(optional, up to 10 MB each)",
     submit: "Schedule a Technical Discovery Call",
     note: "Direct access to senior engineering leads · Zero obligation",
   },
   contact: {
-    message: "Message",
-    messagePlaceholder: "Write us a few words about your project.",
-    name: "Name *",
-    email: "Email *",
-    phone: "Phone Number *",
-    company: "Company Name",
-    attachments: "(PDF, DOCX, images, PPT and all file types · max 10 MB per file · up to 1 file)",
     submit: "Send Message",
     note: "We reply within one business day · NDA available on request",
   },
 } as const;
 
-/** The #talk contact form: sends to the backend (POST /api/contact) and confirms on success. */
-export function ContactForm({
-  challenges = [],
-  variant = "talk",
-}: {
-  challenges?: string[];
-  variant?: keyof typeof COPY;
-}) {
+/** The contact form: sends to the backend (POST /api/contact) and confirms on success. */
+export function ContactForm({ variant = "talk" }: { variant?: keyof typeof COPY }) {
   const copy = COPY[variant];
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -53,6 +35,16 @@ export function ContactForm({
   // The /contact-us form is protected by reCAPTCHA Enterprise (invisible, score-based).
   const withCaptcha = variant === "contact";
   const captchaRef = useRef<RecaptchaHandle>(null);
+  const dropRef = useRef<HTMLLabelElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  // Files can be dropped onto the attachment box.
+  useEffect(() => {
+    if (!dropRef.current || !fileRef.current) return;
+    const off = new AbortController();
+    wireDropZone(dropRef.current, fileRef.current, off.signal);
+    return () => off.abort();
+  }, []);
 
   // Preselect the visitor's country when the backend can tell.
   useEffect(() => {
@@ -72,7 +64,6 @@ export function ContactForm({
     const form = e.currentTarget;
     const data = new FormData(form);
     const text = (k: string) => String(data.get(k) ?? "");
-    const challenge = text("challenge");
     const fields: ContactFields = {
       name: text("name"),
       email: text("email"),
@@ -80,7 +71,6 @@ export function ContactForm({
       country,
       company: text("company"),
       message: text("message"),
-      topic: challenge && challenge !== NOT_SURE ? { label: "Challenge", value: challenge } : undefined,
       files: data.getAll("attachments").filter((f): f is File => f instanceof File && f.size > 0),
     };
 
@@ -125,58 +115,47 @@ export function ContactForm({
       </small>
     );
 
-  const message = (
-    <div className="fl">
-      <label htmlFor="idea">{copy.message}</label>
-      <textarea id="idea" name="message" placeholder={copy.messagePlaceholder} />
-    </div>
-  );
-  // The /contact-us page asks for the message last, as mooglelabs.com does.
-  const messageLast = variant === "contact";
-
   return (
     <form noValidate onSubmit={onSubmit}>
-      {challenges.length > 0 && (
-        <div className="fl">
-          <label htmlFor="ch">Which challenge sounds most like yours?</label>
-          <select id="ch" name="challenge" defaultValue={NOT_SURE}>
-            <option>{NOT_SURE}</option>
-            {challenges.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </div>
-      )}
-      {!messageLast && message}
       <div className="two">
         <div className="fl">
-          <label htmlFor="nm">{copy.name}</label>
-          <input id="nm" name="name" placeholder="Full name" autoComplete="name" {...invalid("name")} />
+          <label htmlFor="nm">{FIELDS.name.label}</label>
+          <input id="nm" name="name" placeholder={FIELDS.name.placeholder} autoComplete="name" {...invalid("name")} />
           {error("name")}
         </div>
         <div className="fl">
-          <label htmlFor="em">{copy.email}</label>
-          <input id="em" name="email" type="email" placeholder="name@company.com" autoComplete="email" {...invalid("email")} />
+          <label htmlFor="em">{FIELDS.email.label}</label>
+          <input
+            id="em"
+            name="email"
+            type="email"
+            placeholder={FIELDS.email.placeholder}
+            autoComplete="email"
+            {...invalid("email")}
+          />
           {error("email")}
         </div>
       </div>
       <div className="two">
         <div className="fl">
-          <label htmlFor="ph">{copy.phone}</label>
+          <label htmlFor="ph">{FIELDS.phone.label}</label>
           <div className="fl-phone">
-            <select aria-label="Country code" value={country} onChange={(e) => setCountry(e.target.value)}>
-              {DIAL_CODES.map((d) => (
-                <option key={d.iso} value={d.iso}>
-                  {d.iso} {d.dial}
-                </option>
-              ))}
-            </select>
+            <div className="fl-cc">
+              <span aria-hidden="true">{dialLabel(country)}</span>
+              <select aria-label="Country code" value={country} onChange={(e) => setCountry(e.target.value)}>
+                {DIAL_CODES.map((d) => (
+                  <option key={d.iso} value={d.iso}>
+                    {d.name} {d.dial}
+                  </option>
+                ))}
+              </select>
+            </div>
             <input
               id="ph"
               name="phone"
               type="tel"
               inputMode="tel"
-              placeholder="Phone number"
+              placeholder={FIELDS.phone.placeholder}
               autoComplete="tel-national"
               onInput={(e) => keepPhoneChars(e.currentTarget)}
               {...invalid("phone")}
@@ -185,16 +164,24 @@ export function ContactForm({
           {error("phone")}
         </div>
         <div className="fl">
-          <label htmlFor="co">{copy.company}</label>
-          <input id="co" name="company" placeholder="Company name" autoComplete="organization" />
+          <label htmlFor="co">{FIELDS.company.label}</label>
+          <input id="co" name="company" placeholder={FIELDS.company.placeholder} autoComplete="organization" />
         </div>
       </div>
-      {messageLast && message}
       <div className="fl">
-        <label htmlFor="att">
-          Attachments <small>{copy.attachments}</small>
+        <label htmlFor="idea">{FIELDS.message.label}</label>
+        <textarea id="idea" name="message" placeholder={FIELDS.message.placeholder} />
+      </div>
+      <div className="fl">
+        <label className="fl-drop" htmlFor="att" ref={dropRef}>
+          <span dangerouslySetInnerHTML={{ __html: UPLOAD_ICON }} className="fl-drop-icw" />
+          <span>
+            {FIELDS.attachments.drop} <b>{FIELDS.attachments.browse}</b>
+          </span>
+          <small>{FIELDS.attachments.hint}</small>
+          <em hidden />
         </label>
-        <input id="att" name="attachments" type="file" multiple={variant !== "contact"} {...invalid("attachments")} />
+        <input id="att" className="fl-drop-in" name="attachments" type="file" ref={fileRef} {...invalid("attachments")} />
         {error("attachments")}
       </div>
       {withCaptcha && (

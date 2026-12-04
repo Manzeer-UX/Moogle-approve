@@ -6,4 +6,4 @@ import { SERVICE_SLUGS } from "./service-slugs";
  * case studies are not here: the backend owns those slugs (see /api/crawlable-links).
  * Used by GET /api/all-slugs and sitemap.xml.
  */
-export const STATIC_ROUTES: string[] = [...Object.keys(INNER_PAGES), ...SERVICE_SLUGS, "blog", "case-study", "sitemap", "contact-us"];
+export const STATIC_ROUTES: string[] = [...Object.keys(INNER_PAGES), ...SERVICE_SLUGS, "blog", "case-study", "testimonial", "sitemap", "contact-us"];

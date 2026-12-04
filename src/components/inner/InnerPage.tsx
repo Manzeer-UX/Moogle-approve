@@ -1,20 +1,23 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import { DEFAULT_COUNTRY, DIAL_CODES } from "@/components/forms/dial-codes";
+import { contactFieldsHtml } from "@/components/forms/contact-fields";
+import { clientsHtml } from "@/components/home/ClientMark";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { routeJsonLd, routeMetadata } from "@/lib/api/server";
+import { CLIENTS } from "@/lib/content";
 import { INNER_PAGES } from "@/lib/inner-pages";
 import { withBase } from "@/lib/routes";
 import { MediaFallback } from "@/components/ui/MediaFallback";
 import { CASE_STUDIES_MARKER, caseStudiesHtml } from "./case-studies-html";
 import { InnerPageScripts } from "./InnerPageScripts";
+import { RELATED_BLOGS_MARKER, relatedBlogsHtml } from "./related-blogs-html";
 
-/** The contact form's empty country picker in the page HTML gets the shared dial codes. */
-const COUNTRY_SELECT = '<select id="cc" aria-label="Country code"></select>';
-const DIAL_OPTIONS = DIAL_CODES.map(
-  (d) => `<option value="${d.iso}"${d.iso === DEFAULT_COUNTRY ? " selected" : ""}>${d.iso} ${d.dial}</option>`,
-).join("");
+/** Where the page HTML's contact form (#f) takes the shared fields (forms/contact-fields.ts). */
+const CONTACT_FIELDS = "<!-- contact-fields -->";
+
+/** Where the page HTML wants the client strip (names and logos). */
+const CLIENTS_MARKER = "<!--clients-->";
 
 /**
  * Metadata for an inner page: its published CMS record (/api/service-meta/<slug>) when there is
@@ -35,17 +38,23 @@ export async function InnerPage({ slug }: { slug: string }) {
   const file = path.join(process.cwd(), "src", "content", "pages", `${slug}.html`);
   let html = readFileSync(file, "utf8")
     .replace(/href="(\/[^"/][^"]*|\/)"/g, (_, href: string) => `href="${withBase(href)}"`)
-    .replace(COUNTRY_SELECT, `<select id="cc" aria-label="Country code">${DIAL_OPTIONS}</select>`);
+    .replace(CONTACT_FIELDS, contactFieldsHtml())
+    // The client strip: logos where we have them, names otherwise (lib/content CLIENTS).
+    .replace(CLIENTS_MARKER, clientsHtml(CLIENTS));
   // Pages that mark a spot get the latest case studies from the backend there.
   const hasCases = html.includes(CASE_STUDIES_MARKER);
   if (hasCases) html = html.replace(CASE_STUDIES_MARKER, await caseStudiesHtml());
+  // Pages that mark a topic get its latest blog posts there.
+  const topics = [...html.matchAll(RELATED_BLOGS_MARKER)].map((m) => m[1]);
+  const hasBlogs = topics.length > 0;
+  for (const topic of topics) html = html.replace(`<!--blogs:${topic}-->`, await relatedBlogsHtml(topic));
   const jsonLd = await routeJsonLd(slug);
   return (
     <>
       <JsonLd json={jsonLd} />
       <div className="pg" dangerouslySetInnerHTML={{ __html: html }} />
       <InnerPageScripts />
-      {hasCases && <MediaFallback />}
+      {(hasCases || hasBlogs) && <MediaFallback />}
     </>
   );
 }

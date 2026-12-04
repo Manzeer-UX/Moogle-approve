@@ -228,18 +228,26 @@ export const INDUSTRIES: { name: string; icon: IconName }[] = [
 /* Hero + trust                                                         */
 /* ------------------------------------------------------------------ */
 
-export const CLIENTS = [
-  "MetLife",
-  "IHG",
-  "Schreiber",
-  "Boldt",
-  "Greensight",
-  "CoOptimal",
-  "Pratham International",
-  "Ceretech",
-  "Colossal",
-  "Faith",
-  "Tweet/Garot",
+/**
+ * Client strip ("Trusted by teams at"). A client with a `logo` shows the logo (files in
+ * public/clients, taken from each client's own site; `width`/`height` are the display size);
+ * the rest show their name. `light` marks white-only artwork (made for dark backgrounds), which
+ * stays a silhouette on hover instead of showing its own (white) colours.
+ */
+export type Client = { name: string; logo?: { src: string; width: number; height: number; light?: boolean } };
+
+export const CLIENTS: Client[] = [
+  { name: "MetLife" },
+  { name: "IHG", logo: { src: "/clients/ihg.png", width: 84, height: 30 } },
+  { name: "Schreiber", logo: { src: "/clients/schreiber.png", width: 81, height: 29 } },
+  { name: "Boldt", logo: { src: "/clients/boldt.svg", width: 82, height: 20 } },
+  { name: "Greensight", logo: { src: "/clients/greensight.png", width: 118, height: 22, light: true } },
+  { name: "CoOptimal", logo: { src: "/clients/cooptimal.svg", width: 100, height: 36 } },
+  { name: "Pratham International" },
+  { name: "Ceretech" },
+  { name: "Colossal", logo: { src: "/clients/colossal.png", width: 158, height: 30, light: true } },
+  { name: "Faith Technologies", logo: { src: "/clients/faith-technologies.svg", width: 50, height: 26 } },
+  { name: "Tweet Garot", logo: { src: "/clients/tweet-garot.png", width: 90, height: 26 } },
 ];
 
 /* ------------------------------------------------------------------ */

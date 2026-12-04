@@ -1,4 +1,5 @@
 import { sendContact, validateContact, type ContactErrors, type ContactFields } from "@/components/forms/contact";
+import { syncCountryLabel, wireDropZone } from "@/components/forms/contact-fields";
 import { DEFAULT_COUNTRY, findCountry } from "@/components/forms/dial-codes";
 import { failureMessage, keepPhoneChars } from "@/components/forms/validation";
 import { fetchVisitorCountry } from "@/lib/api/client";
@@ -24,10 +25,19 @@ export function wireContactForm(form: HTMLFormElement, signal: AbortSignal) {
   phone?.setAttribute("inputmode", "tel");
   phone?.addEventListener("input", () => keepPhoneChars(phone), { signal });
 
+  // The closed country picker shows "IN +91"; files can be dropped onto the attachment box.
+  country?.addEventListener("change", () => syncCountryLabel(country), { signal });
+  const box = form.querySelector<HTMLElement>(".fl-drop");
+  const files = field<HTMLInputElement>("att");
+  if (box && files) wireDropZone(box, files, signal);
+
   // Preselect the visitor's country when the backend can tell.
   fetchVisitorCountry().then((c) => {
     const match = findCountry(c);
-    if (match && country && !signal.aborted) country.value = match.iso;
+    if (match && country && !signal.aborted) {
+      country.value = match.iso;
+      syncCountryLabel(country);
+    }
   });
 
   const showError = (message: string | null) => {
@@ -43,8 +53,6 @@ export function wireContactForm(form: HTMLFormElement, signal: AbortSignal) {
       e.preventDefault();
       if (sending) return;
 
-      const goal = field<HTMLSelectElement>("goal");
-      const goalText = goal?.selectedOptions[0]?.text.trim();
       const fields: ContactFields = {
         name: value("nm"),
         email: value("em"),
@@ -52,9 +60,6 @@ export function wireContactForm(form: HTMLFormElement, signal: AbortSignal) {
         country: country?.value || DEFAULT_COUNTRY,
         company: value("co"),
         message: value("idea"),
-        topic: goal && goalText
-          ? { label: form.querySelector(`label[for="goal"]`)?.textContent?.trim() || "Goal", value: goalText }
-          : undefined,
         files: Array.from(field<HTMLInputElement>("att")?.files ?? []),
       };
 
@@ -80,7 +85,10 @@ export function wireContactForm(form: HTMLFormElement, signal: AbortSignal) {
         await sendContact(fields);
         const picked = country?.value;
         form.reset();
-        if (country && picked) country.value = picked;
+        if (country && picked) {
+          country.value = picked;
+          syncCountryLabel(country);
+        }
         if (done) done.hidden = false;
       } catch (err) {
         showError(failureMessage(err));

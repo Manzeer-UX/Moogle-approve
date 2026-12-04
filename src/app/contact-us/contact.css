@@ -117,14 +117,15 @@ section.band.ct-offices {
   border-radius: 20px;
   padding: 24px;
 }
-.ct-office .t {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--accent-soft);
-  color: var(--accent);
+/* the office country flag, at the top of its card */
+.ct-flag {
+  display: block;
+  /* the footer office list size (.sx-flag in globals.css) */
+  width: 21px;
+  height: 14px;
+  border-radius: 3px;
+  /* hairline edge so white parts of a flag don't melt into the card */
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 .ct-office b {
   display: block;

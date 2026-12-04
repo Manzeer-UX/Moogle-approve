@@ -17,7 +17,18 @@ export interface CaseStudyQuery {
 export function toCaseStudySummary(c: CaseStudySummary): CaseStudySummary {
   const { _id, slug, title, category, shortDescription, featuredImage, featuredImageAlt, publishDate } = c;
   // CMS values can carry stray spaces ("DevOps "), which would split the category filter.
-  return { _id, slug, title, category: category?.trim() || undefined, shortDescription, featuredImage, featuredImageAlt, publishDate };
+  const chips = (c.chips ?? []).map((t) => t?.trim()).filter(Boolean);
+  return {
+    _id,
+    slug,
+    title,
+    category: category?.trim() || undefined,
+    shortDescription,
+    featuredImage,
+    featuredImageAlt,
+    publishDate,
+    chips,
+  };
 }
 
 /** One page of published case studies. */
@@ -49,6 +60,8 @@ export interface CaseStudyHighlight {
   image?: string;
   imageAlt?: string;
   result?: { value: string; label: string };
+  /** Tech stack (the backend's `chips`). */
+  tech: string[];
 }
 
 const clean = (s: string | undefined) => s?.replace(/\s+/g, " ").trim() ?? "";
@@ -81,6 +94,7 @@ export async function listCaseStudyHighlights(limit = 3): Promise<CaseStudyHighl
     summary: clean(c.shortDescription) || undefined,
     image: c.featuredImage || c.heroBannerImage || undefined,
     imageAlt: clean(c.featuredImageAlt) || clean(c.title),
+    tech: (c.chips ?? []).map((t) => clean(t)).filter(Boolean),
     result: headlineResult(c.resultsCards),
   }));
 }

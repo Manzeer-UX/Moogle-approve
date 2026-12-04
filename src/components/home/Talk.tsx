@@ -1,4 +1,3 @@
-import { CHALLENGES } from "@/lib/content";
 import { ContactForm } from "./ContactForm";
 
 export function Talk() {
@@ -13,7 +12,7 @@ export function Talk() {
             constraints and outline a practical path toward production. No sales pitch, no commitment.
           </p>
         </div>
-        <ContactForm challenges={CHALLENGES.map((c) => c.question)} />
+        <ContactForm />
       </div>
     </section>
   );

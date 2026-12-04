@@ -2258,3 +2258,47 @@ section.band.hero {
   animation: none;
   box-shadow: 0 0 0 14px rgba(232, 97, 60, 0.16), 0 22px 48px rgba(232, 97, 60, 0.45);
 }
+
+/* case study tech stack chips (the backend's `chips`), under the summary */
+.case-tech {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.case-tech li {
+  padding: 3px 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* client logos in the name strips (lib/content CLIENTS): one-colour silhouettes matching the
+   grey names, full colour on hover */
+.names,
+.marq {
+  align-items: center;
+}
+.names .client-logo {
+  display: block;
+  flex: none;
+  max-width: none;
+  filter: brightness(0);
+  opacity: 0.45;
+  transition: filter 0.25s, opacity 0.25s;
+}
+.names .client-logo:hover {
+  filter: none;
+  opacity: 1;
+}
+/* white-only logos would vanish in full colour on this light background: darken instead */
+.names .client-logo.is-light:hover {
+  filter: brightness(0);
+  opacity: 0.85;
+}

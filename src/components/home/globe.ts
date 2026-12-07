@@ -263,10 +263,14 @@ function buffer(gl: WebGLRenderingContext, data: BufferSource, target: number = 
 export function mountGlobe(canvas: HTMLCanvasElement): () => void {
   const hero = canvas.parentElement as HTMLElement;
   const picker = hero.querySelector<HTMLElement>(".picker");
-  const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" });
+  const attrs: WebGLContextAttributes = { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" };
+  // With no usable GPU the browser falls back to software rendering, where every frame blocks the
+  // main thread for ~85 ms. There the globe is drawn once and kept still rather than animated.
+  const fast = canvas.getContext("webgl", { ...attrs, failIfMajorPerformanceCaveat: true });
+  const gl = fast ?? canvas.getContext("webgl", attrs);
   if (!gl) return () => {};
 
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = !fast || matchMedia("(prefers-reduced-motion: reduce)").matches;
   // On phones the globe sits at 38% opacity behind the text: 1.5x is visually identical and cheaper.
   const dpr = Math.min(window.innerWidth < 900 ? 1.5 : 2, window.devicePixelRatio || 1);
   const halfRate = window.innerWidth < 900;

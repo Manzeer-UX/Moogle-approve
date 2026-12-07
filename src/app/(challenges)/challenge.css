@@ -355,6 +355,7 @@ form{display:grid;gap:14px}
 .names{align-items:center}
 .names .client-logo{display:block;flex:none;max-width:none;filter:brightness(0) invert(1);opacity:.62;transition:filter .25s,opacity .25s}
 .names .client-logo:hover{opacity:1}
+.names .client-logo.is-detail{filter:grayscale(1) invert(1)}
 .tn{font-size:12px;color:#8c8590}
 .acc{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
 .acc span{color:var(--night-ink);font-size:14px;margin-right:6px}

@@ -63,6 +63,17 @@ const nextConfig: NextConfig = {
     // Inline the (small) stylesheet into the HTML: removes the only render-blocking request.
     inlineCss: true,
   },
+  // Renamed pages: old URLs keep working (server builds only; a static export can't redirect).
+  ...(isStaticExport
+    ? {}
+    : {
+        async redirects() {
+          return [
+            { source: "/our-partners", destination: "/partners", permanent: true },
+            { source: "/our-partners/:path*", destination: "/partners/:path*", permanent: true },
+          ];
+        },
+      }),
   // A static export has no server to proxy through (see NEXT_PUBLIC_API_BASE_URL instead).
   ...(isStaticExport || !backend
     ? {}

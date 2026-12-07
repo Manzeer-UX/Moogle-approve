@@ -17,7 +17,7 @@ export const SUCCESS_PAGES = [
 /** The header's About dropdown. */
 export const ABOUT_PAGES = [
   { label: "About Us", slug: "about-us" },
-  { label: "Our Partners", slug: "our-partners" },
+  { label: "Our Partners", slug: "partners" },
 ] as const;
 
 /** Header links between the Success Stories and About dropdowns. */

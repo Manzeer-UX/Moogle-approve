@@ -37,9 +37,6 @@ export function Hero() {
               <a className="btn" href={pageHref(CONTACT_PAGE)}>
                 Discuss Your AI Roadmap <span aria-hidden="true">&#8594;</span>
               </a>
-              <a className="btn light" href="#capabilities">
-                Explore Solutions Below
-              </a>
             </div>
           </div>
           <ChallengePicker title="Where is your AI roadmap encountering friction?" hint="Pick one to start" items={items} />

@@ -128,7 +128,7 @@ export const SITEMAP: SitemapSection[] = [
         title: "Knowledge",
         items: [
           { label: "About Us", slug: "about-us" },
-          { label: "Our Partners", slug: "our-partners" },
+          { label: "Our Partners", slug: "partners" },
           { label: "Testimonials", slug: "testimonial" },
           { label: "Blog", slug: "blog" },
           { label: "Contact Us", slug: "contact-us" },

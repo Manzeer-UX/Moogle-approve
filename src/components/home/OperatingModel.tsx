@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { RevealSection } from "@/components/ui/RevealSection";
 import { OM_ROWS, OM_STAGES } from "@/lib/content";
+import { CONTACT_PAGE, pageHref } from "@/lib/routes";
 
 const FILL = ["33%", "67%", "100%"];
 
@@ -65,7 +66,7 @@ export function OperatingModel() {
             <i aria-hidden="true" />
             Every stage measured with PRISM AI: quality, cost and reliability
           </span>
-          <a className="btn" href="#talk">
+          <a className="btn" href={pageHref(CONTACT_PAGE)}>
             Plan your operating model &#8594;
           </a>
         </div>

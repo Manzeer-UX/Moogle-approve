@@ -232,9 +232,13 @@ export const INDUSTRIES: { name: string; icon: IconName }[] = [
  * Client strip ("Trusted by teams at"). A client with a `logo` shows the logo (files in
  * public/clients, taken from each client's own site; `width`/`height` are the display size);
  * the rest show their name. `light` marks white-only artwork (made for dark backgrounds), which
- * stays a silhouette on hover instead of showing its own (white) colours.
+ * stays a silhouette on hover instead of showing its own (white) colours. `detail` marks artwork whose
+ * inner shapes (faces, line art) a flat silhouette would fill in: it is shown in greyscale instead.
  */
-export type Client = { name: string; logo?: { src: string; width: number; height: number; light?: boolean } };
+export type Client = {
+  name: string;
+  logo?: { src: string; width: number; height: number; light?: boolean; detail?: boolean };
+};
 
 export const CLIENTS: Client[] = [
   { name: "MetLife" },
@@ -243,9 +247,9 @@ export const CLIENTS: Client[] = [
   { name: "Boldt", logo: { src: "/clients/boldt.svg", width: 82, height: 20 } },
   { name: "Greensight", logo: { src: "/clients/greensight.png", width: 118, height: 22, light: true } },
   { name: "CoOptimal", logo: { src: "/clients/cooptimal.svg", width: 100, height: 36 } },
-  { name: "Pratham International" },
-  { name: "Ceretech" },
-  { name: "Colossal", logo: { src: "/clients/colossal.png", width: 158, height: 30, light: true } },
+  { name: "Pratham International", logo: { src: "/clients/pratham-international.png", width: 90, height: 30, detail: true } },
+  { name: "CereTax", logo: { src: "/clients/ceretax.svg", width: 140, height: 18 } },
+  { name: "DrGene", logo: { src: "/clients/drgene.svg", width: 121, height: 26, light: true } },
   { name: "Faith Technologies", logo: { src: "/clients/faith-technologies.svg", width: 50, height: 26 } },
   { name: "Tweet Garot", logo: { src: "/clients/tweet-garot.png", width: 90, height: 26 } },
 ];

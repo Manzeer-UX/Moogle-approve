@@ -1,6 +1,10 @@
 import type { Client } from "@/lib/content";
 import { withBase } from "@/lib/routes";
 
+/** `client-logo`, plus `is-light` / `is-detail` for the strip styles (see Client in lib/content). */
+const logoClass = (logo: NonNullable<Client["logo"]>) =>
+  ["client-logo", logo.light && "is-light", logo.detail && "is-detail"].filter(Boolean).join(" ");
+
 /** A client in the trust strips: its logo when there is one, otherwise its name. */
 export function ClientMark({ client, hidden = false }: { client: Client; hidden?: boolean }) {
   const { name, logo } = client;
@@ -9,7 +13,7 @@ export function ClientMark({ client, hidden = false }: { client: Client; hidden?
     // Small static logos from /public: a plain <img> keeps SVGs crisp and needs no optimiser.
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      className={logo.light ? "client-logo is-light" : "client-logo"}
+      className={logoClass(logo)}
       src={withBase(logo.src)}
       alt={hidden ? "" : name}
       width={logo.width}
@@ -25,7 +29,7 @@ export function clientsHtml(clients: Client[]): string {
   return clients
     .map(({ name, logo }) =>
       logo
-        ? `<img class="${logo.light ? "client-logo is-light" : "client-logo"}" src="${esc(withBase(logo.src))}" alt="${esc(name)}" width="${logo.width}" height="${logo.height}" decoding="async">`
+        ? `<img class="${logoClass(logo)}" src="${esc(withBase(logo.src))}" alt="${esc(name)}" width="${logo.width}" height="${logo.height}" decoding="async">`
         : `<span>${esc(name)}</span>`,
     )
     .join("");

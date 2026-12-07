@@ -2276,3 +2276,12 @@ section.band.hero {
   filter: brightness(0);
   opacity: 0.85;
 }
+/* detailed logos (faces, line art) keep their inner shapes in greyscale instead of a flat silhouette */
+.names .client-logo.is-detail {
+  filter: grayscale(1) contrast(1.15);
+  opacity: 0.6;
+}
+.names .client-logo.is-detail:hover {
+  filter: none;
+  opacity: 1;
+}

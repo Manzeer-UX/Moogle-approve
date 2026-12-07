@@ -712,7 +712,7 @@ main .dark p a:not([class]):hover{color:#f6b48f}
 @media (max-width:560px){.p2p{padding:16px}.p2p-st{display:none}.p2p-g small{display:none}}
 @media (prefers-reduced-motion:reduce){.p2p,.p2p-n,.p2p-g,.p2p-ok,.p2p-link i,.p2p-live::before{animation:none}.p2p-ok{opacity:1;transform:none}}
 /* Client results: the latest case studies from the backend (components/inner/case-studies-html.ts), on a light band.
-   The partner pages restyle them for their dark band (our-partners/partners.css). */
+   The partner pages restyle them for their dark band (partners/partners.css). */
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 .case{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
 .case:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(232,97,60,.35)}

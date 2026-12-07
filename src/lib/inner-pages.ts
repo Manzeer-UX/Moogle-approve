@@ -103,26 +103,26 @@ export const INNER_PAGES: Record<string, InnerPageMeta> = {
     "description": "As an enterprise Web3 & blockchain development company, we help builders find where decentralization creates real value, design the right chain and token architecture, engineer custom blockchain solutions and dApps, and run them securely at scale with one partner accountable from Discover to Scale.",
     "family": "solution"
   },
-  "our-partners": {
-    "slug": "our-partners",
+  "partners": {
+    "slug": "partners",
     "title": "Technology Partners and Cloud Ecosystem",
     "description": "AI initiatives stall when data platforms, foundation models, and cloud infrastructure operate in silos. Working alongside leading AI and cloud partners, MoogleLabs integrates Databricks, OpenAI, and AWS into secure, governed systems engineered to run inside your core operations.",
     "family": "solution"
   },
-  "our-partners/databricks": {
-    "slug": "our-partners/databricks",
+  "partners/databricks": {
+    "slug": "partners/databricks",
     "title": "Databricks AI Partner",
     "description": "As a Databricks solutions partner, MoogleLabs unifies lakehouse engineering, machine learning, and governed generative AI across AWS, Azure, and Google Cloud so your data drives measurable business outcomes.",
     "family": "solution"
   },
-  "our-partners/openai": {
-    "slug": "our-partners/openai",
+  "partners/openai": {
+    "slug": "partners/openai",
     "title": "OpenAI Technology Partner",
     "description": "As an OpenAI integration partner, MoogleLabs connects OpenAI models with your proprietary data, core applications, and security guardrails so generative AI runs reliably inside everyday enterprise operations.",
     "family": "solution"
   },
-  "our-partners/aws": {
-    "slug": "our-partners/aws",
+  "partners/aws": {
+    "slug": "partners/aws",
     "title": "AWS Technology Partner",
     "description": "As an AWS AI partner and engineering team, MoogleLabs builds, migrates, and automates resilient cloud platforms using Amazon Bedrock, SageMaker, Terraform, and containerized DevOps.",
     "family": "solution"

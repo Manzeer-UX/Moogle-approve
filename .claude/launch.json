@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "-p", "3101"],
       "port": 3101
+    },
+    {
+      "name": "hero-graphics",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["design/case-study-heroes/serve.cjs", "design/case-study-heroes"],
+      "port": 4599
     }
   ]
 }

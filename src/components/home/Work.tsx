@@ -3,9 +3,7 @@ import { CmsImage } from "@/components/ui/CmsImage";
 import { MediaFallback } from "@/components/ui/MediaFallback";
 import { listCaseStudyHighlights, optional } from "@/lib/api/server";
 import { mediaUrl } from "@/lib/api/media";
-import { CLIENTS } from "@/lib/content";
 import { pageHref } from "@/lib/routes";
-import { ClientMark } from "./ClientMark";
 
 /** "Work we've delivered": the latest case studies from the backend (no static cards). */
 export async function Work() {
@@ -36,12 +34,6 @@ export async function Work() {
                     </h3>
                     {c.summary && <p>{c.summary}</p>}
                     <TechChips tech={c.tech} className="case-tech" />
-                    {c.result && (
-                      <div className="res">
-                        <b>{c.result.value}</b>
-                        <span>{c.result.label}</span>
-                      </div>
-                    )}
                     <a className="case-more" href={href} aria-hidden="true" tabIndex={-1}>
                       Read case study &#8594;
                     </a>
@@ -51,14 +43,6 @@ export async function Work() {
             })}
           </div>
         )}
-        <div className="trust">
-          <div className="names">
-            {CLIENTS.map((c) => (
-              <ClientMark key={c.name} client={c} />
-            ))}
-          </div>
-          <small>Replace names with logos once each client approves.</small>
-        </div>
       </div>
       <MediaFallback />
     </section>

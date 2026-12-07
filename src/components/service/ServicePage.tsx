@@ -5,7 +5,7 @@ import { CmsImage } from "@/components/ui/CmsImage";
 import { FlowGraphic } from "@/components/ui/FlowGraphic";
 import { routeJsonLd, routeMetadata } from "@/lib/api/server";
 import { CASE_STUDIES_INTRO, type Insight } from "@/lib/case-studies";
-import { CONTACT_HREF, pageHref, withBase } from "@/lib/routes";
+import { CONTACT_HREF, CONTACT_PAGE, pageHref, withBase } from "@/lib/routes";
 import { CaseStudies } from "./CaseStudies";
 import { TabbedCards } from "./TabbedCards";
 import { TechChips } from "./TechChips";
@@ -44,8 +44,13 @@ function Head({ eyebrow, title, paras }: { eyebrow?: string; title: string; para
   if (!eyebrow && !title && !paras?.length) return null;
   return (
     <div className="svc-head">
-      {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-      {title && <h2>{title}</h2>}
+      {/* A section with only an eyebrow still gets an h2 (hidden, same words) so its card h3s never sit straight under the h1. */}
+      {eyebrow && (
+        <div className="eyebrow" aria-hidden={title ? undefined : true}>
+          {eyebrow}
+        </div>
+      )}
+      {title ? <h2>{title}</h2> : eyebrow ? <h2 className="visually-hidden">{eyebrow}</h2> : null}
       {paras?.length ? (
         <div className="svc-head-p">
           {paras.map((p) => (
@@ -422,7 +427,7 @@ export async function ServicePage({ data }: { data: ServicePageData }) {
             {data.hero.lede && <p className="lede">{data.hero.lede}</p>}
             {data.hero.button && (
               <div className="ctas">
-                <a className="btn" href={CONTACT_HREF}>
+                <a className="btn" href={pageHref(CONTACT_PAGE)}>
                   {data.hero.button} &#8594;
                 </a>
               </div>

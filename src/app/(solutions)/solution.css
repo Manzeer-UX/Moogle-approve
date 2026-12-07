@@ -16,7 +16,7 @@ button{cursor:pointer;background:none;border:0}
 section.band{padding-block:92px}
 .eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink-3)}
 h1,h2,h3{margin:0;text-wrap:balance;font-weight:800}
-h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;letter-spacing:-.03em;margin-top:10px}
+h2{font-size:var(--fs-h2);line-height:1.06;letter-spacing:-.03em;margin-top:10px}
 .lede{color:var(--ink-2);font-size:18px;margin:14px 0 0;max-width:62ch}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;font-weight:700;padding:14px 22px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 16px rgba(232,97,60,.22);transition:transform .15s,box-shadow .15s}
@@ -30,7 +30,7 @@ h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;letter-spacing:-.03em;margi
 .crumb{font-size:13.5px;color:var(--ink-3);display:flex;gap:8px;flex-wrap:wrap}
 .crumb a:hover{color:var(--acc)}
 .crumb b{color:var(--ink-2);font-weight:600}
-.ohero h1{font-size:clamp(40px,5vw,70px);line-height:1.02;letter-spacing:-.04em;margin-top:20px}
+.ohero h1{font-size:var(--fs-h1);line-height:1.02;letter-spacing:-.04em;margin-top:20px}
 .ohero .lede{font-size:19px;margin-top:20px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .ticks{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--ink-2);font-weight:600}
@@ -53,10 +53,9 @@ h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;letter-spacing:-.03em;margi
 .p-bd{background:var(--bad-soft);color:var(--bad)}
 .rows{display:grid;gap:6px}
 .row{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;border-radius:10px;padding:9px 11px;background:var(--surface);opacity:0;animation:rin .5s forwards}
-.row:nth-child(1){animation-delay:.3s}
-.row:nth-child(2){animation-delay:.6s}
-.row:nth-child(3){animation-delay:.9s}
-.row:nth-child(4){animation-delay:1.2s}
+/* stagger each row by its position; older browsers keep the per-row delays */
+@supports (animation-delay:calc(sibling-index() * .1s)){.row{animation-delay:calc(sibling-index() * .3s)}}
+@supports not (animation-delay:calc(sibling-index() * .1s)){.row:nth-child(1){animation-delay:.3s}.row:nth-child(2){animation-delay:.6s}.row:nth-child(3){animation-delay:.9s}.row:nth-child(4){animation-delay:1.2s}}
 @keyframes rin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .row i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
 .row.ok i{background:var(--green-soft);color:var(--green)}
@@ -187,7 +186,7 @@ form{display:grid;gap:14px}
 .def-c:hover .t{background:rgba(242,169,59,.16);color:#f6b48f}
 @media (max-width:760px){.defs{grid-template-columns:minmax(0,1fr)}}
 .fnote{margin-top:16px;font-size:13px;color:var(--ink-3)}
-.sub3{font-size:22px;margin:56px 0 0;letter-spacing:-.01em}
+.sub3{font-size:var(--fs-h3);margin:56px 0 0;letter-spacing:-.01em}
 .caps{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
 .hero-tag{font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.02em;margin:18px 0 0}
 .micro{font-size:13.5px;color:var(--ink-3);margin-top:12px}
@@ -376,7 +375,7 @@ form{display:grid;gap:14px}
 .lc-p.on{display:block;animation:lcin .35s ease}
 @keyframes lcin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .lc-k{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--acc);font-weight:700}
-.lc-ph h3{font-size:26px;margin-top:6px;letter-spacing:-.02em}
+.lc-ph h3{font-size:var(--fs-h3);margin-top:6px;letter-spacing:-.02em}
 .lc-ph p{color:var(--ink-2);margin:6px 0 0}
 .lc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .lc-g>div{background:var(--surface);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
@@ -726,14 +725,10 @@ main .dark p a:not([class]):hover{color:#f6b48f}
 .case .cv .ind{position:relative;z-index:1;padding:5px 10px;border:0;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 .case .cb{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .case .cb small{color:var(--acc);font-weight:700;font-size:13px}
-.case .cb h4{margin:0;font-size:18px;line-height:1.3}
-.case .cb h4 a{color:inherit}
-.case .cb h4 a:hover{color:var(--acc)}
+.case .cb :is(h3,h4){margin:0;font-size:18px;line-height:1.3;font-weight:700;letter-spacing:normal;text-wrap:wrap}
+.case .cb :is(h3,h4) a{color:inherit}
+.case .cb :is(h3,h4) a:hover{color:var(--acc)}
 .case .cb p{margin:0;font-size:14.5px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.case .res{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);display:flex;gap:12px;align-items:baseline}
-.case .res b{font-size:30px;font-weight:800;color:var(--green);letter-spacing:-.02em}
-.case .res span{font-size:13.5px;color:var(--ink-2)}
-.case .res+.case-more{margin-top:0}
 .case .case-more{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:var(--acc)}
 /* tech stack chips (the backend's `chips`), under the summary */
 .case .case-tech{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0}

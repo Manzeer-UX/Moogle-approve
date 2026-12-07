@@ -43,6 +43,8 @@ export default async function CaseStudyIndexPage() {
 
       <section className="band svc-sec" id="case-studies">
         <div className="in">
+          {/* Names the card list for the page outline (h1 -> h2 -> card h3) without changing the layout. */}
+          <h2 className="visually-hidden">All case studies</h2>
           {items.length ? (
             <CaseStudies items={items} showAll={false} />
           ) : (

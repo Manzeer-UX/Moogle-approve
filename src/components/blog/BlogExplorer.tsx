@@ -95,6 +95,8 @@ export function BlogExplorer({
         </label>
       </div>
 
+      {/* Names the card list for the page outline (h1 -> h2 -> card h3); hidden because the filters already show it. */}
+      <h2 className="visually-hidden">All articles</h2>
       <div aria-live="polite" aria-busy={loading}>
         {result.error && !loading ? (
           <div className="blog-state">

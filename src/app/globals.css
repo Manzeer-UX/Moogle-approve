@@ -31,6 +31,11 @@
   --mono: var(--font-mono), "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
   --shadow: 0 1px 2px rgba(22, 20, 26, 0.04), 0 12px 32px rgba(22, 20, 26, 0.07);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Type scale, shared by every page. H1 is the homepage hero size: it also follows the screen
+     height so a hero fits the first fold on laptops. Each step sits clearly below the one above. */
+  --fs-h1: clamp(40px, min(4.2vw, 6.4vh), 62px);
+  --fs-h2: clamp(28px, 3vw, 44px);
+  --fs-h3: clamp(21px, 1.8vw, 26px);
   color-scheme: light;
 }
 
@@ -115,7 +120,7 @@ h3 {
   font-weight: 800;
 }
 h2 {
-  font-size: clamp(30px, 3.8vw, 50px);
+  font-size: var(--fs-h2);
   line-height: 1.06;
   letter-spacing: -0.03em;
   margin-top: 10px;
@@ -207,16 +212,19 @@ p {
 .skip-link:focus {
   top: 12px;
 }
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+/* Hidden on screen, kept for screen readers (Modern Web Guidance pattern: clip-path replaces the
+   deprecated clip; focusable content shows again on focus). !important so template heading rules
+   such as `.svc-sec h2` can never bring a hidden heading back into the layout. */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 /* ---------- header: sticky nav, mega menu, drawer ---------- */

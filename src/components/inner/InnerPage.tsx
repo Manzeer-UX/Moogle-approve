@@ -43,7 +43,12 @@ export async function InnerPage({ slug }: { slug: string }) {
     .replace(CLIENTS_MARKER, clientsHtml(CLIENTS));
   // Pages that mark a spot get the latest case studies from the backend there.
   const hasCases = html.includes(CASE_STUDIES_MARKER);
-  if (hasCases) html = html.replace(CASE_STUDIES_MARKER, await caseStudiesHtml());
+  if (hasCases) {
+    // Card titles go one level below the last heading before the cards.
+    const before = html.slice(0, html.indexOf(CASE_STUDIES_MARKER));
+    const parent = [...before.matchAll(/<h([1-6])\b/g)].pop();
+    html = html.replace(CASE_STUDIES_MARKER, await caseStudiesHtml(parent ? Number(parent[1]) + 1 : 3));
+  }
   // Pages that mark a topic get its latest blog posts there.
   const topics = [...html.matchAll(RELATED_BLOGS_MARKER)].map((m) => m[1]);
   const hasBlogs = topics.length > 0;

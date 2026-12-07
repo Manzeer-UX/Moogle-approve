@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/Icon";
 import { SplitText } from "@/components/ui/SplitText";
 import { CHALLENGES, CLIENTS } from "@/lib/content";
-import { pageHref } from "@/lib/routes";
+import { CONTACT_PAGE, pageHref } from "@/lib/routes";
 import { ChallengePicker } from "./ChallengePicker";
 import { ClientMark } from "./ClientMark";
 import { HeroGlobe } from "./HeroGlobe";
@@ -34,7 +34,7 @@ export function Hero() {
               platforms inside your core operational stack.
             </p>
             <div className="ctas">
-              <a className="btn" href="#talk">
+              <a className="btn" href={pageHref(CONTACT_PAGE)}>
                 Discuss Your AI Roadmap <span aria-hidden="true">&#8594;</span>
               </a>
               <a className="btn light" href="#capabilities">

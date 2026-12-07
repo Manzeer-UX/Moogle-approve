@@ -161,7 +161,7 @@ section.band.blog-hero:not(.svc-hero) {
 .blog-hero h1 {
   max-width: 24ch;
   margin-top: 14px;
-  font-size: clamp(32px, 4.2vw, 54px);
+  font-size: var(--fs-h1);
   line-height: 1.08;
   letter-spacing: -0.03em;
 }

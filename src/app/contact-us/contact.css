@@ -10,7 +10,7 @@ section.band.ct-hero {
 }
 .ct-hero h1 {
   margin-top: 14px;
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: var(--fs-h1);
   line-height: 1.04;
   letter-spacing: -0.035em;
 }
@@ -76,7 +76,7 @@ section.band.ct-form {
   padding-block: 64px;
 }
 .ct-form .cta h2 {
-  font-size: clamp(28px, 3.2vw, 42px);
+  font-size: var(--fs-h2);
 }
 .ct-reach {
   list-style: none;

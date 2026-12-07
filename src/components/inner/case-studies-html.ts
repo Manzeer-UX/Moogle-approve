@@ -31,8 +31,11 @@ export function imgTag(src: string, alt: string): string {
 /**
  * The latest three case studies from the backend as the inner pages' dark case cards, or an
  * empty string when the backend has none (or is down), so the section shows just its heading.
+ * `level` is the card titles' heading level: one below the heading the cards sit under, so the
+ * outline never skips a level (h2 section -> h3 cards; h3 sub-section -> h4 cards).
  */
-export async function caseStudiesHtml(): Promise<string> {
+export async function caseStudiesHtml(level = 3): Promise<string> {
+  const h = `h${Math.min(6, Math.max(2, level))}`;
   const cases = await optional(listCaseStudyHighlights(3), [], "inner page case studies");
   if (!cases.length) return "";
   const cards = cases.map((c, i) => {
@@ -45,12 +48,11 @@ export async function caseStudiesHtml(): Promise<string> {
       c.industry ? `<span class="ind">${esc(c.industry)}</span>` : "",
       `</div><div class="cb">`,
       c.category ? `<small>${esc(c.category)}</small>` : "",
-      `<h4><a href="${href}">${esc(c.title)}</a></h4>`,
+      `<${h}><a href="${href}">${esc(c.title)}</a></${h}>`,
       c.summary ? `<p>${esc(c.summary)}</p>` : "",
       c.tech.length
         ? `<ul class="case-tech" aria-label="Tech stack">${c.tech.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
         : "",
-      c.result ? `<div class="res"><b>${esc(c.result.value)}</b><span>${esc(c.result.label)}</span></div>` : "",
       `<a class="case-more" href="${href}" aria-hidden="true" tabindex="-1">Read case study &#8594;</a>`,
       `</div></article>`,
     ].join("");

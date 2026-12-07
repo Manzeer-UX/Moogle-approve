@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { contactFieldsHtml } from "@/components/forms/contact-fields";
 import { clientsHtml } from "@/components/home/ClientMark";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -19,11 +20,27 @@ const CONTACT_FIELDS = "<!-- contact-fields -->";
 /** Where the page HTML wants the client strip (names and logos). */
 const CLIENTS_MARKER = "<!--clients-->";
 
+/** Pages that were renamed: old slug prefix -> new (next.config.ts redirects the old URLs). */
+const RENAMED: Record<string, string> = { "our-partners": "partners" };
+
+/**
+ * The current slug for a page. A server updated by copying files can keep a renamed page's old
+ * route folder; mapping it here keeps that leftover from failing the build. Unknown slugs: null.
+ */
+function resolveSlug(slug: string): string | null {
+  if (INNER_PAGES[slug]) return slug;
+  const [head, ...rest] = slug.split("/");
+  const renamed = RENAMED[head] && [RENAMED[head], ...rest].join("/");
+  return renamed && INNER_PAGES[renamed] ? renamed : null;
+}
+
 /**
  * Metadata for an inner page: its published CMS record (/api/service-meta/<slug>) when there is
  * one, otherwise its own title (the root layout appends "| MoogleLabs") and description.
  */
-export function innerMetadata(slug: string): Promise<Metadata> {
+export function innerMetadata(requested: string): Promise<Metadata> {
+  const slug = resolveSlug(requested);
+  if (!slug) return Promise.resolve({});
   const { title, description } = INNER_PAGES[slug];
   return routeMetadata(slug, { title, description });
 }
@@ -34,7 +51,9 @@ export function innerMetadata(slug: string): Promise<Metadata> {
  * so they get the deployment's base path here. The template's styles come from the route
  * group's layout; the few interactive bits are wired up by <InnerPageScripts>.
  */
-export async function InnerPage({ slug }: { slug: string }) {
+export async function InnerPage({ slug: requested }: { slug: string }) {
+  const slug = resolveSlug(requested);
+  if (!slug) notFound();
   const file = path.join(process.cwd(), "src", "content", "pages", `${slug}.html`);
   let html = readFileSync(file, "utf8")
     .replace(/href="(\/[^"/][^"]*|\/)"/g, (_, href: string) => `href="${withBase(href)}"`)

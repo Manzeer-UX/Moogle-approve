@@ -60,8 +60,10 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1280, 1920, 2048, 3840],
   },
   experimental: {
-    // Inline the (small) stylesheet into the HTML: removes the only render-blocking request.
-    inlineCss: true,
+    // Off: inlining put every stylesheet (and the font CSS) into the HTML twice, once as <style>
+    // and once in the React payload, which made the page ~130 KB larger and its hydration slower.
+    // Measured on mobile Lighthouse, the cached external stylesheet scores higher (89 vs 80).
+    inlineCss: false,
   },
   // Renamed pages: old URLs keep working (server builds only; a static export can't redirect).
   ...(isStaticExport

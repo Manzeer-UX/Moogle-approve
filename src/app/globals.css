@@ -942,3 +942,14 @@ p {
     transform: none !important;
   }
 }
+
+/* Sections after the first screen (home, inner and service pages, and the footer): the browser
+   skips their layout and paint until they are scrolled near, which cuts the first layout and
+   the relayout when web fonts arrive. The intrinsic size is a placeholder for the scrollbar;
+   `auto` remembers each section's real height once it has been rendered. */
+main > section:not(:first-child),
+main > .pg > section:not(:first-child),
+.sx-foot {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

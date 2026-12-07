@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /** Tawk.to property/widget of the live chat (from the mooglelabs.com embed code). */
 const TAWK_SRC = "https://embed.tawk.to/625512d67b967b11798a449f/1g0e535n0";
@@ -61,12 +61,19 @@ declare global {
 /**
  * Tawk.to live chat, on every page. Tawk's own bubble takes its colour from the Tawk dashboard, so
  * it is kept hidden and this themed launcher opens the chat instead: the Tawk widget is shown only
- * while the chat window is open. The script loads `lazyOnload` (after the page is idle).
+ * while the chat window is open. Tawk's script (several hundred ms of main-thread work on a phone)
+ * loads on the visitor's first interaction, or after LOAD_FALLBACK_MS, so it never competes with
+ * the page's own loading; the launcher shows from the start and opens the chat once it has loaded.
  */
+const LOAD_FALLBACK_MS = 12_000;
+const INTERACTIONS = ["pointerdown", "pointermove", "keydown", "scroll", "touchstart"] as const;
+
 export function TawkChat() {
+  const [load, setLoad] = useState(false);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const [unread, setUnread] = useState(0);
+  const openWhenReady = useRef(false);
 
   useEffect(() => {
     const api: TawkApi = (window.Tawk_API = window.Tawk_API || {});
@@ -74,7 +81,10 @@ export function TawkChat() {
     api.onLoad = () => {
       // Tawk restores a chat window the visitor left open; keep it, otherwise hide Tawk's bubble.
       if (api.isChatMaximized?.()) setOpen(true);
-      else api.hideWidget?.();
+      else if (openWhenReady.current) {
+        api.showWidget?.();
+        api.maximize?.();
+      } else api.hideWidget?.();
       setReady(true);
     };
     api.onChatMaximized = () => {
@@ -86,6 +96,18 @@ export function TawkChat() {
       setOpen(false);
     };
     api.onUnreadCountChanged = (count) => setUnread(count);
+  }, []);
+
+  // Load Tawk on the first interaction, or after a fallback delay for visitors who only read.
+  useEffect(() => {
+    const start = () => setLoad(true);
+    const opts = { once: true, passive: true } as const;
+    for (const type of INTERACTIONS) window.addEventListener(type, start, opts);
+    const timer = window.setTimeout(start, LOAD_FALLBACK_MS);
+    return () => {
+      for (const type of INTERACTIONS) window.removeEventListener(type, start);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   // Recolour the chat window: Tawk adds and rewrites its iframes as it loads and switches views.
@@ -108,6 +130,12 @@ export function TawkChat() {
   }, [ready]);
 
   const openChat = () => {
+    if (!ready) {
+      // Not loaded yet: load it now and open the chat as soon as it is ready.
+      openWhenReady.current = true;
+      setLoad(true);
+      return;
+    }
     const api = window.Tawk_API;
     api?.showWidget?.();
     api?.maximize?.();
@@ -115,8 +143,8 @@ export function TawkChat() {
 
   return (
     <>
-      <Script id="tawk-to" src={TAWK_SRC} strategy="lazyOnload" crossOrigin="anonymous" />
-      {ready && !open && (
+      {load && <Script id="tawk-to" src={TAWK_SRC} strategy="afterInteractive" crossOrigin="anonymous" />}
+      {!open && (
         <button type="button" className="chat-float" onClick={openChat} aria-label="Chat with us">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z" />

@@ -15,14 +15,23 @@ export function ScrollReveal() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
 
     const fold = window.innerHeight * 0.92;
+    // Measure each section once: a section that starts below the fold reveals all its blocks
+    // without measuring them, so sections skipped by `content-visibility: auto` stay unrendered.
+    const sectionTop = new Map<Element, number>();
+    const below = (el: HTMLElement) => {
+      const section = el.closest("section");
+      if (section && !sectionTop.has(section)) sectionTop.set(section, section.getBoundingClientRect().top);
+      const top = section ? sectionTop.get(section)! : 0;
+      if (top > fold) return true;
+      return el.getBoundingClientRect().top > fold && el.offsetHeight < 1400;
+    };
     const els = Array.from(
       document.querySelectorAll<HTMLElement>("main section .in > *, main section .in > div > *"),
     ).filter(
       (el) =>
         !el.closest(".hero, .sx-hero, .omx-g, .lc") &&
         !el.parentElement?.closest(".capx, .ind-band") && // these animate their own children
-        el.getBoundingClientRect().top > fold &&
-        el.offsetHeight < 1400,
+        below(el),
     );
 
     const timers: number[] = [];

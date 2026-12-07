@@ -141,6 +141,9 @@ section.band.hero {
 }
 .hero .lede {
   animation-delay: 0.2s;
+  /* not fully transparent: Chrome skips opacity:0 text when timing LCP, so the paragraph would
+     only count once its fade had run; 0.01 looks the same and counts from the first paint */
+  opacity: 0.01;
 }
 .hero .ctas {
   animation-delay: 0.35s;

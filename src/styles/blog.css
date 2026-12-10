@@ -209,51 +209,25 @@ section.band.blog-main {
   height: auto;
 }
 
-/* AI summary */
-.blog-sum {
-  margin-bottom: 36px;
-  padding: 20px 22px;
-  border: 1px solid rgba(232, 97, 60, 0.3);
-  border-radius: 16px;
-  background: var(--accent-soft);
-}
-.blog-sum-h {
+/* Read aloud / Share article */
+.blog-act {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
+  gap: 10px 12px;
+  margin-bottom: 36px;
 }
-.blog-sum-h b {
-  display: block;
-  font-size: 16px;
+.blog-act .btn {
+  padding: 10px 16px;
+  font-size: 15px;
 }
-.blog-sum-h span {
+.blog-act .ico {
+  width: 18px;
+  height: 18px;
+}
+.blog-act-msg {
   color: var(--ink-2);
   font-size: 14.5px;
-}
-.blog-sum .btn {
-  padding: 11px 18px;
-}
-.blog-sum .btn:disabled {
-  opacity: 0.7;
-  cursor: progress;
-}
-.blog-sum ul,
-.blog-sum p {
-  margin: 14px 0 0;
-  color: var(--ink);
-  font-size: 15.5px;
-  line-height: 1.65;
-}
-.blog-sum ul {
-  padding-left: 20px;
-}
-.blog-sum li + li {
-  margin-top: 6px;
-}
-.blog-sum .blog-sum-err {
-  color: #b3261e;
 }
 
 /* stored article HTML */

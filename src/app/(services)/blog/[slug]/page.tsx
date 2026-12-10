@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { BlogCard, blogDate } from "@/components/blog/BlogCard";
-import { BlogSummary } from "@/components/blog/BlogSummary";
+import { BlogActions } from "@/components/blog/BlogActions";
 import { BlogViewCounter } from "@/components/blog/BlogViewCounter";
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
@@ -162,7 +162,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <CmsImage src={hero} alt={heroAlt} width={1200} height={630} sizes="(max-width: 1080px) 100vw, 860px" preload />
               </figure>
             )}
-            <BlogSummary title={title} />
+            <BlogActions title={title} />
             <div className="blog-body" id="article-body" data-media dangerouslySetInnerHTML={{ __html: renderStoredHtml(blog.content, interlinks) }} />
 
             {questions.length > 0 && (

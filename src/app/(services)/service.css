@@ -769,11 +769,21 @@ section.band.svc-sec {
   margin: 0 -24px 18px;
   background: var(--surface);
 }
+/* the ratio sits on the image itself: CMS uploads come in 16:9, 2:1 and 4:3, and a taller one
+   used to stretch its box, so the image areas (and the cards) differed in height */
 .svc-case-img img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+}
+/* /case-study listing: every row as tall as the tallest card, so all the cards match. Not in the
+   one-column phone layout, where it would only leave a gap under the shorter cards. */
+@media (min-width: 761px) {
+  .svc-cases:has(> li.has-img) {
+    grid-auto-rows: 1fr;
+  }
 }
 .svc-case-img img.is-broken {
   display: none;

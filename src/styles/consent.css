@@ -97,5 +97,5 @@
   transition: color 0.15s;
 }
 .cookie-link:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }

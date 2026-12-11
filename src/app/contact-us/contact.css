@@ -49,7 +49,7 @@ section.band.ct-hero {
   height: 40px;
   border-radius: 12px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--mono);
   font-weight: 700;
   font-size: 14px;

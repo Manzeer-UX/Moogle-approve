@@ -16,10 +16,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description },
 };
 
-/** Copy from mooglelabs.com/contact-us, laid out in this site's theme. */
+/** Copy from mooglelabs.com/contact-us (grammar tidied), laid out in this site's theme. */
 const STEPS = [
-  { n: "01", label: "Step 1", text: "We’ll have Discovery Call with you" },
-  { n: "02", label: "Step 2", text: "We’ll share the Final Proposal" },
+  { n: "01", label: "Step 1", text: "We’ll have a discovery call with you" },
+  { n: "02", label: "Step 2", text: "We’ll share the final proposal" },
   { n: "03", label: "Step 3", text: "Together we discuss it" },
 ];
 

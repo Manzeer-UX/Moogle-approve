@@ -57,13 +57,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        {/* First in the page: keyboard and screen-reader users meet the cookie banner (fixed to the
+            corner, so its place here doesn't move it) before the content it sits on top of. */}
+        <ConsentManager />
         <SiteHeader />
         {/* Each page renders its own <main id="main"> and <SiteFooter> (the same footer everywhere). */}
         {children}
-        <WhatsAppButton />
-        <TawkChat />
+        {/* A landmark of their own: the buttons are fixed to the corner, outside <main> and the footer. */}
+        <aside aria-label="Quick contact">
+          <WhatsAppButton />
+          <TawkChat />
+        </aside>
         <ScrollReveal />
-        <ConsentManager />
       </body>
     </html>
   );

@@ -8,9 +8,11 @@ import { TechChips } from "./TechChips";
 
 /**
  * Case study cards (from the backend) with the live site's All / AI/ML / DevOps / Blockchain
- * filter. `showAll` adds the "View all Case Studies" link to the /case-study page.
+ * filter. `showAll` adds the "View all Case Studies" link to the /case-study page. `firstScreen`
+ * is for a list that starts in the page's first screen (/case-study): the first row's images
+ * then load eagerly, the first one with high priority (it is the page's largest paint).
  */
-export function CaseStudies({ items, showAll = true }: { items: CaseCard[]; showAll?: boolean }) {
+export function CaseStudies({ items, showAll = true, firstScreen = false }: { items: CaseCard[]; showAll?: boolean; firstScreen?: boolean }) {
   const [cat, setCat] = useState("All");
   const extra = [...new Set(items.map((c) => c.category).filter((c): c is string => !!c && !CASE_CATEGORIES.includes(c)))];
   const tabs = ["All", ...CASE_CATEGORIES.filter((c) => items.some((i) => i.category === c)), ...extra];
@@ -26,7 +28,7 @@ export function CaseStudies({ items, showAll = true }: { items: CaseCard[]; show
         ))}
       </div>
       <ul className="svc-cases">
-        {shown.map((c) => (
+        {shown.map((c, i) => (
           <li key={c.slug ?? c.title} className={c.image ? "has-img" : undefined}>
             {c.image && (
               <span className="svc-case-img" data-media>
@@ -36,6 +38,8 @@ export function CaseStudies({ items, showAll = true }: { items: CaseCard[]; show
                   width={640}
                   height={360}
                   sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 400px"
+                  preload={firstScreen && i === 0}
+                  eager={firstScreen && i > 0 && i < 3}
                 />
               </span>
             )}

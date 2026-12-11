@@ -51,8 +51,10 @@ section.band.hero {
   opacity: 1;
 }
 @media (max-width: 900px) {
+  /* Here the globe is behind the headline. At 0.38 its dots took the orange headline words below
+     3:1 (measured 2.8); at 0.22 they stay at 3.05 or better. */
   .hero-globe.on {
-    opacity: 0.38;
+    opacity: 0.22;
   }
 }
 .h-grid {
@@ -70,7 +72,7 @@ section.band.hero {
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
   background: var(--accent-soft);
   border: 1px solid rgba(232, 97, 60, 0.22);
   padding: 7px 12px;
@@ -104,6 +106,9 @@ section.band.hero {
 /* SplitText: words rise out of a clipping mask */
 .split .w {
   display: inline-block;
+  /* A word never gets wider than the heading: it breaks instead of being cut off by this mask
+     (only reachable on a 320px screen with enlarged text spacing). */
+  max-width: 100%;
   overflow: hidden;
   vertical-align: top;
   /* Room for descenders (g, p, y) below the 1.0 line-height; the negative margin keeps line spacing. */
@@ -112,6 +117,7 @@ section.band.hero {
 }
 .split .w > i {
   display: inline-block;
+  max-width: 100%;
   font-style: normal;
   /* The gradient words paint only inside this box (background-clip: text), so it must reach the descenders too. */
   padding-bottom: 0.22em;
@@ -285,7 +291,7 @@ section.band.hero {
 }
 .pk.on .pk-a {
   background: var(--grad);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 /* trusted-by marquee */
@@ -350,22 +356,29 @@ section.band.hero {
 #capabilities {
   background: var(--bg);
 }
+/* --tone-ink: the tone as small text on a white or tinted surface (4.5:1 or better). Literal
+   values, not the --*-ink tokens: these classes sit inside the dark explorer card, where those
+   tokens carry their light-on-dark values, and the selected tab is white. */
 .tone-accent {
+  --tone-ink: #b9401d;
   --tone: var(--accent);
   --tone-soft: var(--accent-soft);
   --tone-d: #f0805e;
 }
 .tone-violet {
+  --tone-ink: var(--violet);
   --tone: var(--violet);
   --tone-soft: var(--violet-soft);
   --tone-d: #d39ad6;
 }
 .tone-green {
+  --tone-ink: #2a7354;
   --tone: var(--green);
   --tone-soft: var(--green-soft);
   --tone-d: #5fe0ad;
 }
 .tone-orange {
+  --tone-ink: #96560a;
   --tone: var(--orange);
   --tone-soft: var(--orange-soft);
   --tone-d: #f2a93b;
@@ -448,7 +461,8 @@ section.band.hero {
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 700;
-  color: var(--tone-d);
+  /* a lighter tint of the tone: the card's glow (and a hovered tab) lighten the dark behind it */
+  color: color-mix(in srgb, var(--tone-d) 50%, #fff);
 }
 .capx-tab .t {
   font-size: 16px;
@@ -471,7 +485,7 @@ section.band.hero {
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
 }
 .capx-tab[aria-expanded="true"] .n {
-  color: var(--tone);
+  color: var(--tone-ink);
 }
 .capx-panel {
   grid-column: 1 / -1;
@@ -741,6 +755,7 @@ section.band.hero {
   stroke-width: 1.6;
 }
 .ind-list .nm {
+  overflow-wrap: anywhere; /* see .dfh-t b */
   font-size: 17px;
   font-weight: 700;
   line-height: 1.3;
@@ -999,10 +1014,13 @@ section.band.hero {
   border-radius: 10px;
   padding: 8px 10px;
 }
+/* One word, 2 px wider than its tile on phones: let it overhang as before instead of being split
+   by the page-wide overflow-wrap rule in globals.css. */
 .ptr-k small {
+  overflow-wrap: normal;
   display: block;
   font-size: 10.5px;
-  color: #8c8590;
+  color: var(--ink-3);
 }
 .ptr-k b {
   display: block;
@@ -1030,7 +1048,7 @@ section.band.hero {
   gap: 10px;
 }
 .dfh .own {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .dfh > p {
   margin: 0;
@@ -1045,6 +1063,9 @@ section.band.hero {
 }
 .dfh-t b {
   display: block;
+  /* With a visitor's own text spacing on a 320px screen, a long word here was wider than its box and got cut off (WCAG 1.4.12). It may now break; nothing changes at normal spacing. */
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 24px;
   letter-spacing: -0.02em;
 }
@@ -1052,7 +1073,7 @@ section.band.hero {
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
   padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -1096,7 +1117,7 @@ section.band.hero {
   place-content: center;
   text-align: center;
   background: radial-gradient(circle at 35% 30%, #f2a93b, #e8613c 60%, #b8421f);
-  color: #fff;
+  color: var(--on-accent);
   box-shadow: 0 0 0 10px rgba(232, 97, 60, 0.1), 0 18px 40px rgba(232, 97, 60, 0.35);
   z-index: 2;
 }
@@ -1140,7 +1161,7 @@ section.band.hero {
 .orb-t:hover {
   transform: translate(-50%, -50%) scale(1.08);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
   z-index: 3;
 }
 .orb-chips {
@@ -1207,12 +1228,12 @@ section.band.hero {
 }
 .st:hover .st-d {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .st[aria-selected="true"] .st-d {
   background: var(--grad);
   border-color: var(--accent-soft);
-  color: #fff;
+  color: var(--on-accent);
   transform: scale(1.08);
   box-shadow: 0 10px 24px rgba(232, 97, 60, 0.3);
 }
@@ -1283,11 +1304,11 @@ section.band.hero {
   padding: 8px 12px;
   border-radius: 10px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .lc-links a:hover {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .islc {
   margin-top: 16px;
@@ -1520,7 +1541,7 @@ section.band.hero {
   font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #8c8590;
+  color: var(--ink-3);
   padding: 6px 0 18px;
   border-right: 1px dashed rgba(255, 255, 255, 0.14);
   margin-right: 6px;
@@ -1760,7 +1781,7 @@ section.band.hero {
   align-content: start;
 }
 .cb h3 a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .cb p {
   display: -webkit-box;
@@ -1772,7 +1793,7 @@ section.band.hero {
   margin-top: 4px;
   font-size: 14px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .cv.c1 {
   background: linear-gradient(135deg, #e8613c, #f2a93b);
@@ -1789,7 +1810,8 @@ section.band.hero {
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  background: rgba(0, 0, 0, 0.25);
+  /* dark enough to keep the white label readable over any cover image (was 1.9:1 on light ones) */
+  background: rgba(0, 0, 0, 0.62);
   color: #fff;
   padding: 5px 10px;
   border-radius: 999px;
@@ -1808,7 +1830,7 @@ section.band.hero {
   gap: 8px;
 }
 .cb small {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
   font-size: 13px;
 }
@@ -1892,7 +1914,7 @@ section.band.hero {
   resize: vertical;
 }
 .fl ::placeholder {
-  color: #8c8590;
+  color: var(--ink-3);
 }
 .fl select option {
   color: #fff;
@@ -1905,7 +1927,8 @@ section.band.hero {
   flex-wrap: wrap;
 }
 .sub small {
-  color: #a39ca8;
+  /* light enough for the ember glow in the panel's corner, where it sits on phones (was 3.8:1) */
+  color: #bbb4bf;
   font-size: 13px;
 }
 .done {
@@ -2122,7 +2145,7 @@ section.band.hero {
   font-family: var(--mono);
   font-size: 14px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .faq-t {
   font-size: 19px;
@@ -2132,7 +2155,7 @@ section.band.hero {
   transition: color 0.2s;
 }
 .faq-q summary:hover .faq-t {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .faq-i {
   position: relative;
@@ -2287,4 +2310,22 @@ section.band.hero {
 .names .client-logo.is-detail:hover {
   filter: none;
   opacity: 1;
+}
+/* Dark surfaces: muted, accent and status text use the lighter values that stay readable on dark. */
+.capx,
+.pl.hl,
+.islc .tag,
+.wy:hover,
+.omx,
+.omx-c,
+.cta,
+.fl input,
+.fl select,
+.fl textarea {
+  --ink-3:#b5aeb9;
+  --accent-ink:#f4966f;
+  --orange-ink:#f2a93b;
+  --green-ink:#5fe0ad;
+  --bad-ink:#ff8a7a;
+  --grad-text:var(--grad);
 }

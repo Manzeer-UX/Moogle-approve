@@ -21,7 +21,6 @@ export function Hero() {
         <div className="h-grid">
           <div>
             <span className="h-eb">
-              <i aria-hidden="true" />
               Enterprise AI Engineering
             </span>
             <h1 className="split">

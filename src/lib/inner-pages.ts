@@ -34,7 +34,7 @@ export const INNER_PAGES: Record<string, InnerPageMeta> = {
   "ai-security-compliance": {
     "slug": "ai-security-compliance",
     "title": "Make AI Secure, Compliant and Controllable",
-    "description": "Share where AI is used in your business. In [3&#8211;4] weeks we find every AI system, classify its risk, and put controls and audit-ready evidence in place…",
+    "description": "Share where AI is used in your business. In [3–4] weeks we find every AI system, classify its risk, and put controls and audit-ready evidence in place…",
     "family": "challenge"
   },
   "ai-value": {

@@ -9,7 +9,8 @@ import { DEFAULT_COUNTRY, DIAL_CODES, dialLabel } from "./dial-codes";
 export const FIELDS = {
   name: { label: "Name *", placeholder: "Enter your full name" },
   email: { label: "Email *", placeholder: "Enter your email address" },
-  phone: { label: "Phone Number *", placeholder: "Enter your phone number" },
+  // Short: the field shares its column with the country picker, and a longer hint was cut off.
+  phone: { label: "Phone Number *", placeholder: "Phone number" },
   company: { label: "Company Name", placeholder: "Enter your company name" },
   message: { label: "Message", placeholder: "Tell us about your project or inquiry..." },
   attachments: {
@@ -30,19 +31,24 @@ export const countryOptionsHtml = (selected = DEFAULT_COUNTRY) =>
 export const UPLOAD_ICON =
   '<svg class="fl-drop-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M5 15v4h14v-4"/></svg>';
 
-/** The fields as HTML, for the inner pages' #f form (everything above its submit button). */
+/**
+ * The fields as HTML, for the inner pages' #f form (everything above its submit button). Required
+ * fields carry `required` (the label's * alone is not announced), and each has an empty error
+ * slot that components/inner/contact-form.ts fills and links with aria-describedby.
+ */
 export function contactFieldsHtml() {
   const f = FIELDS;
+  const err = (id: string) => `<small class="fl-err" id="${id}-err" hidden></small>`;
   return `<div class="two">
-      <div class="fl"><label for="nm">${f.name.label}</label><input id="nm" placeholder="${f.name.placeholder}" autocomplete="name"></div>
-      <div class="fl"><label for="em">${f.email.label}</label><input id="em" type="email" placeholder="${f.email.placeholder}" autocomplete="email"></div>
+      <div class="fl"><label for="nm">${f.name.label}</label><input id="nm" name="name" placeholder="${f.name.placeholder}" autocomplete="name" required>${err("nm")}</div>
+      <div class="fl"><label for="em">${f.email.label}</label><input id="em" name="email" type="email" placeholder="${f.email.placeholder}" autocomplete="email" required>${err("em")}</div>
     </div>
     <div class="two">
-      <div class="fl"><label for="ph">${f.phone.label}</label><div class="fl-phone"><div class="fl-cc"><span aria-hidden="true">${dialLabel(DEFAULT_COUNTRY)}</span><select id="cc" aria-label="Country code">${countryOptionsHtml()}</select></div><input id="ph" type="tel" placeholder="${f.phone.placeholder}" autocomplete="tel-national"></div></div>
-      <div class="fl"><label for="co">${f.company.label}</label><input id="co" placeholder="${f.company.placeholder}" autocomplete="organization"></div>
+      <div class="fl"><label for="ph">${f.phone.label}</label><div class="fl-phone"><div class="fl-cc"><span aria-hidden="true">${dialLabel(DEFAULT_COUNTRY)}</span><select id="cc" aria-label="Country code" autocomplete="tel-country-code">${countryOptionsHtml()}</select></div><input id="ph" name="phone" type="tel" placeholder="${f.phone.placeholder}" autocomplete="tel-national" required></div>${err("ph")}</div>
+      <div class="fl"><label for="co">${f.company.label}</label><input id="co" name="company" placeholder="${f.company.placeholder}" autocomplete="organization"></div>
     </div>
-    <div class="fl"><label for="idea">${f.message.label}</label><textarea id="idea" placeholder="${esc(f.message.placeholder)}"></textarea></div>
-    <div class="fl"><label class="fl-drop" for="att">${UPLOAD_ICON}<span>${esc(f.attachments.drop)} <b>${f.attachments.browse}</b></span><small>${esc(f.attachments.hint)}</small><em hidden></em></label><input id="att" class="fl-drop-in" type="file"></div>`;
+    <div class="fl"><label for="idea">${f.message.label}</label><textarea id="idea" name="message" placeholder="${esc(f.message.placeholder)}"></textarea></div>
+    <div class="fl"><label class="fl-drop" for="att">${UPLOAD_ICON}<span>${esc(f.attachments.drop)} <b>${f.attachments.browse}</b></span><small>${esc(f.attachments.hint)}</small><em hidden></em></label><input id="att" class="fl-drop-in" name="attachments" type="file">${err("att")}</div>`;
 }
 
 /** Keeps the closed country picker's label ("IN +91") in step with its value. */

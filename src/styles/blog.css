@@ -29,15 +29,15 @@
 .blog-search input {
   width: min(320px, 100%);
   padding: 11px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   border-radius: 999px;
   background: var(--card);
   font: inherit;
   font-size: 14.5px;
 }
+/* Keyboard focus keeps the site's focus ring (the global :focus-visible outline). */
 .blog-search input:focus {
-  outline: none;
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
 }
 .blog-cards {
   list-style: none;
@@ -135,9 +135,9 @@
   font-weight: 700;
   cursor: pointer;
 }
-.blog-pager button:hover:not(:disabled) {
+.blog-pager button:hover:not(:disabled, [aria-current="page"]) {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .blog-pager button[aria-current="page"] {
   background: var(--ink);
@@ -277,7 +277,7 @@ section.band.blog-main {
   margin: 0;
 }
 .blog-body a {
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -376,7 +376,7 @@ section.band.blog-main {
   overflow: hidden;
   border-radius: 50%;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 22px;
   font-weight: 800;
 }
@@ -472,4 +472,13 @@ section.band.blog-main {
 .blog-body a:hover {
   text-decoration-thickness: 2px;
   color: var(--ink);
+}
+/* Dark surfaces: muted, accent and status text use the lighter values that stay readable on dark. */
+.blog-body pre {
+  --ink-3:#b5aeb9;
+  --accent-ink:#f4966f;
+  --orange-ink:#f2a93b;
+  --green-ink:#5fe0ad;
+  --bad-ink:#ff8a7a;
+  --grad-text:var(--grad);
 }

@@ -11,6 +11,44 @@ import { usePathname } from "next/navigation";
 export function ScrollReveal() {
   const pathname = usePathname();
 
+  /*
+   * A link to a section of another page (the menu's /ai-security-governance#prism, or any shared
+   * /page#section address) used to land in the wrong place: sections below the first screen are
+   * rendered when they come near (content-visibility), so they change height while the browser
+   * is still gliding to the target. After load, jump to the target again until it stops moving.
+   * Stops as soon as the visitor scrolls, taps or types. With reduced motion the browser's own
+   * jump is already exact, and this only confirms it.
+   */
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    let stopped = false;
+    let timer = 0;
+    let tries = 0;
+    let steady = 0;
+    let last = NaN;
+    const stop = () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
+    const inputs = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    inputs.forEach((name) => addEventListener(name, stop, { once: true, passive: true }));
+    const align = () => {
+      if (stopped || tries++ > 30) return;
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+      const top = Math.round(target.getBoundingClientRect().top);
+      steady = top === last ? steady + 1 : 0;
+      last = top;
+      if (steady < 3) timer = window.setTimeout(align, 120);
+    };
+    timer = window.setTimeout(align, 60);
+    return () => {
+      stop();
+      inputs.forEach((name) => removeEventListener(name, stop));
+    };
+  }, []);
+
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
 

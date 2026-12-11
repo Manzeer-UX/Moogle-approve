@@ -64,14 +64,35 @@ export function wireContactForm(form: HTMLFormElement, signal: AbortSignal) {
       };
 
       const errors = validateContact(fields);
+      let firstInvalid: HTMLElement | null = null;
       for (const [key, id] of Object.entries(FIELD_IDS)) {
         const input = field(id);
-        if (errors[key as keyof ContactErrors]) input?.setAttribute("aria-invalid", "true");
-        else input?.removeAttribute("aria-invalid");
+        const slot = field(`${id}-err`);
+        const message = errors[key as keyof ContactErrors];
+        if (message) {
+          // The message sits under its field and is read out with it (aria-describedby).
+          input?.setAttribute("aria-invalid", "true");
+          if (slot) {
+            slot.textContent = message;
+            slot.hidden = false;
+            input?.setAttribute("aria-describedby", slot.id);
+          }
+          firstInvalid ??= input;
+        } else {
+          input?.removeAttribute("aria-invalid");
+          input?.removeAttribute("aria-describedby");
+          if (slot) {
+            slot.textContent = "";
+            slot.hidden = true;
+          }
+        }
       }
       if (done) done.hidden = true;
       if (Object.keys(errors).length) {
-        showError(Object.values(errors).join(" "));
+        // Pages built before the error slots existed fall back to the single message.
+        showError(field("nm-err") ? null : Object.values(errors).join(" "));
+        // Keyboard and screen-reader users land on the first field to fix.
+        firstInvalid?.focus();
         return;
       }
 
@@ -89,7 +110,12 @@ export function wireContactForm(form: HTMLFormElement, signal: AbortSignal) {
           country.value = picked;
           syncCountryLabel(country);
         }
-        if (done) done.hidden = false;
+        if (done) {
+          done.hidden = false;
+          // Focus the confirmation so it is announced and the visitor isn't left on a disabled button.
+          done.setAttribute("tabindex", "-1");
+          done.focus();
+        }
       } catch (err) {
         showError(failureMessage(err));
       } finally {

@@ -65,6 +65,41 @@ export async function backendGet<T>(path: string, { query, revalidate = REVALIDA
   }
 }
 
+/** Answers to "is this media file there?", shared by every page a build worker renders. */
+const mediaChecks = new Map<string, { at: number; found: Promise<boolean> }>();
+
+/**
+ * Whether a backend media file ("/uploads/blogs/x.jpg") is really there. Records can point at
+ * files that were never uploaded or have been removed; rendering such an <img> makes every
+ * visitor's browser request it and log a 404. An unreachable backend counts as "there" (unknown):
+ * the page then behaves as before. Absolute URLs on other hosts are not checked.
+ *
+ * One request per file: the answer is remembered in memory for the content cache time and the
+ * request itself goes through the Next.js data cache (a GET, so build workers share it).
+ */
+export function backendMediaExists(src: string | null | undefined): Promise<boolean> {
+  const value = src?.trim();
+  const base = backendBase();
+  if (!value) return Promise.resolve(false);
+  if (!base || /^(https?:)?\/\//i.test(value)) return Promise.resolve(true);
+  let path = value.startsWith("/") ? value : `/${value}`;
+  if (path.startsWith("/api/uploads/")) path = path.slice(4);
+
+  const known = mediaChecks.get(path);
+  if (known && Date.now() - known.at < REVALIDATE.content * 1000) return known.found;
+  const found = limited(() =>
+    fetch(base + encodeURI(path), { signal: AbortSignal.timeout(TIMEOUT.server), next: { revalidate: REVALIDATE.content } }),
+  ).then(
+    (res) => {
+      void res.body?.cancel();
+      return res.status !== 404 && res.status !== 410;
+    },
+    () => true,
+  );
+  mediaChecks.set(path, { at: Date.now(), found });
+  return found;
+}
+
 /** Like backendGet, but a JSON 404 (missing content) resolves to null. Other errors still throw. */
 export async function backendGetOptional<T>(path: string, options?: ReadOptions): Promise<T | null> {
   try {

@@ -17,6 +17,7 @@ export function CmsImage({
   height,
   sizes,
   preload = false,
+  eager = false,
 }: {
   src: string;
   alt: string;
@@ -26,6 +27,8 @@ export function CmsImage({
   sizes?: string;
   /** For the image that is the page's largest paint (a hero): fetched early, not lazily. */
   preload?: boolean;
+  /** For other images in the first screen: not lazy, but without the preload's high priority. */
+  eager?: boolean;
 }) {
   const local = src.startsWith("/") && !src.startsWith("//");
   return (
@@ -36,6 +39,7 @@ export function CmsImage({
       height={height}
       sizes={sizes}
       preload={preload}
+      loading={eager && !preload ? "eager" : undefined}
       unoptimized={!local}
     />
   );

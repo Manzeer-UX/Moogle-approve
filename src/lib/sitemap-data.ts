@@ -2,6 +2,10 @@
  * Sitemap page data, copied from https://www.mooglelabs.com/sitemap (labels verbatim).
  * Visitors must stay on this site, so an item links only when this app has a matching page
  * (`slug`, or `href` for an in-page anchor). Everything else is listed as plain text.
+ *
+ * Four pages of this site are not on that older sitemap and are added here under their own page
+ * titles (AI Quality Engineering and the three partner pages), so the sitemap lists every page
+ * and each one can be found a second way besides the menus (WCAG 2.4.5).
  */
 import { SOLUTION_GROUPS } from "./content";
 
@@ -93,6 +97,7 @@ export const SITEMAP: SitemapSection[] = [
         title: "Testing And Audit",
         items: [
           { label: "AI Application Testing", slug: "ai-testing-services" },
+          { label: "AI Quality Engineering", slug: "ai-quality-engineering" },
           { label: "Blockchain And Smart Contract Audit", slug: "blockchain-audit" },
           { label: "Infrastructure Audit", slug: "infrastructure-audit" },
           { label: "LCNC Audit", slug: "low-code-no-code-audit-services" },
@@ -129,6 +134,9 @@ export const SITEMAP: SitemapSection[] = [
         items: [
           { label: "About Us", slug: "about-us" },
           { label: "Our Partners", slug: "partners" },
+          { label: "Databricks AI Partner", slug: "partners/databricks" },
+          { label: "OpenAI Technology Partner", slug: "partners/openai" },
+          { label: "AWS Technology Partner", slug: "partners/aws" },
           { label: "Testimonials", slug: "testimonial" },
           { label: "Blog", slug: "blog" },
           { label: "Contact Us", slug: "contact-us" },

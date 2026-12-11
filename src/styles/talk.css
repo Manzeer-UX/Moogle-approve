@@ -69,7 +69,7 @@
   resize: vertical;
 }
 .fl ::placeholder {
-  color: #8c8590;
+  color: var(--ink-3);
 }
 .fl select option {
   color: #fff;
@@ -82,7 +82,8 @@
   flex-wrap: wrap;
 }
 .sub small {
-  color: #a39ca8;
+  /* light enough for the ember glow in the panel's corner, where it sits on phones (was 3.8:1) */
+  color: #bbb4bf;
   font-size: 13px;
 }
 .done {
@@ -107,4 +108,16 @@
     padding: 32px 20px;
     border-radius: 22px;
   }
+}
+/* Dark surfaces: muted, accent and status text use the lighter values that stay readable on dark. */
+.cta,
+.fl input,
+.fl select,
+.fl textarea {
+  --ink-3:#b5aeb9;
+  --accent-ink:#f4966f;
+  --orange-ink:#f2a93b;
+  --green-ink:#5fe0ad;
+  --bad-ink:#ff8a7a;
+  --grad-text:var(--grad);
 }

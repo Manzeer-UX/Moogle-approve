@@ -1,24 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 
 export interface ExplorerCategory {
   title: string;
   text: string;
-  tone: string;
-  items: { title: string; text: string; href: string; icon: ReactNode }[];
+  items: { title: string; text: string; href: string }[];
 }
 
 const ACCORDION = "(max-width: 900px)";
 
-
 /**
- * Capabilities explorer: pick a category, see its solutions.
- * Desktop: a dark card with the categories as numbered tabs across the top and one panel below
- * (all panels share a grid row, so switching never changes the page height); its glow takes the
- * selected category's colour. 900px and below: the same markup is an accordion. Every panel is
- * in the server HTML, so all ten solutions stay crawlable.
+ * Capabilities explorer: pick a category, see its solutions as a ruled list.
+ * Desktop: the categories are tabs across the top and one panel below (all panels share a grid
+ * row, so switching never changes the page height). 900px and below: the same markup is an
+ * accordion. Every panel is in the server HTML, so all ten solutions stay crawlable.
  */
 export function CapabilitiesExplorer({ categories }: { categories: ExplorerCategory[] }) {
   const [active, setActive] = useState(0);
@@ -61,12 +58,11 @@ export function CapabilitiesExplorer({ categories }: { categories: ExplorerCateg
   };
 
   return (
-    <div className="capx" data-tone={categories[active].tone} style={{ "--n": categories.length } as CSSProperties}>
+    <div className="capx" style={{ "--n": categories.length } as CSSProperties}>
       {categories.map((cat, i) => {
         const on = i === active;
-        const count = cat.items.length;
         return [
-          <h3 className={`capx-h tone-${cat.tone}`} style={{ "--r": i + 1 } as CSSProperties} key={`h-${cat.title}`}>
+          <h3 className="capx-h" style={{ "--r": i + 1 } as CSSProperties} key={`h-${cat.title}`}>
             <button
               ref={(el) => {
                 buttons.current[i] = el;
@@ -79,8 +75,10 @@ export function CapabilitiesExplorer({ categories }: { categories: ExplorerCateg
               onClick={() => select(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
             >
-              <span className="n">Category {i + 1}:</span>
               <span className="t">{cat.title}</span>
+              <span className="c">
+                {cat.items.length} {cat.items.length === 1 ? "service" : "services"}
+              </span>
             </button>
           </h3>,
           <div
@@ -88,20 +86,16 @@ export function CapabilitiesExplorer({ categories }: { categories: ExplorerCateg
             id={`capx-panel-${i}`}
             role="region"
             aria-labelledby={`capx-tab-${i}`}
-            className={`capx-panel tone-${cat.tone}${on ? " on" : ""}`}
+            className={`capx-panel${on ? " on" : ""}`}
             inert={!on}
           >
             <p className="capx-desc">{cat.text}</p>
-            {/* one row of cards per category, so the panels are close in height */}
-            <ul className={`cap-items${count === 1 ? " one" : ""}`} style={{ "--cols": count } as CSSProperties}>
-              {cat.items.map((s, j) => (
-                <li key={s.href} style={{ "--i": j } as CSSProperties}>
+            <ul className="cap-items">
+              {cat.items.map((s) => (
+                <li key={s.href}>
                   <a className="cap-it" href={s.href}>
-                    <span className="ci">{s.icon}</span>
-                    <span>
-                      <b>{s.title}</b>
-                      <span className="cd">{s.text}</span>
-                    </span>
+                    <b>{s.title}</b>
+                    <span className="cd">{s.text}</span>
                     <span className="ar" aria-hidden="true">
                       &#8594;
                     </span>

@@ -10,7 +10,6 @@ export function Hero() {
   const items = CHALLENGES.map((c) => ({
     href: pageHref(c.slug),
     question: c.question,
-    tone: c.tone,
     icon: <Icon name={c.icon} />,
   }));
 
@@ -20,17 +19,12 @@ export function Hero() {
       <div className="in">
         <div className="h-grid">
           <div>
-            <span className="h-eb">
-              Enterprise AI Engineering
-            </span>
             <h1 className="split">
-              <SplitText
-                parts={[{ text: "From Experimental AI to" }, { text: "Production Intelligence", className: "grad" }]}
-              />
+              <SplitText parts={[{ text: "We take enterprise AI from pilot to production." }]} />
             </h1>
             <p className="lede">
-              We bridge the gap between AI pilots and live deployment by engineering secure, governed, cost-efficient
-              platforms inside your core operational stack.
+              Secure, governed, cost-efficient AI platforms built inside your core operational stack, with every stage
+              measured in PRISM AI, our own observability platform.
             </p>
             <div className="ctas">
               <a className="btn" href={pageHref(CONTACT_PAGE)}>

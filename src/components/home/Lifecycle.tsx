@@ -16,12 +16,10 @@ export function Lifecycle() {
       <div className="in">
         <h2>The 7 Delivery Stages</h2>
         <LifecycleTabs stages={stages} />
-        <div className="islc">
-          <span className="tag" aria-hidden="true" />
-          <span>
-            <b>Governed end to end.</b> Security, data and AI governance checks run at every stage, not just at the end.
-          </span>
-        </div>
+        <p className="islc">
+          <b>Governance runs in all seven stages.</b> Security, data and AI governance checks happen at each one, not
+          just at the end.
+        </p>
       </div>
     </section>
   );

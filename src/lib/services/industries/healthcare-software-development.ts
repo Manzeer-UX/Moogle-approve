@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/healthcare-software-development */
+/** Ported from https://www.mooglelabs.com/healthcare-software-development. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -68,9 +68,9 @@ const page: ServicePageData = {
       eyebrow: "Overview",
       title: "Empowering Healthcare Solutions",
       paras: [
-        "With extensive experience in IT, MoogleLabs leads the way in implementing cutting-edge technology in the healthcare industry.",
+        "With extensive experience in IT, MoogleLabs leads the way in implementing advanced technology in the healthcare industry.",
         "Our healthcare software development solutions, supported by years of expertise and profound technical understanding, aim to provide a wide range of tools that enhance patient care and optimize operations.",
-        "Whether it's robust hospital information systems, remote patient care solutions, or fitness applications, we are dedicated to assisting you in your journey towards digital transformation.",
+        "Whether it's reliable hospital information systems, remote patient care solutions, or fitness applications, we are dedicated to assisting you in your journey towards digital transformation.",
       ],
     },
     {
@@ -114,13 +114,13 @@ const page: ServicePageData = {
       eyebrow: "Why MoogleLabs",
       title: "Why Choose MoogleLabs For Healthcare IT Solutions?",
       paras: [
-        "At MoogleLabs, we understand that the healthcare industry demands innovative, secure, and reliable IT solutions to deliver the best patient care and streamline operations. Here are compelling reasons why MoogleLabs stands out as your trusted partner in healthcare software development.",
+        "At MoogleLabs, we understand that the healthcare industry demands innovative, secure, and reliable IT solutions to deliver the best patient care and simplify operations. Here are compelling reasons why MoogleLabs stands out as your trusted partner in healthcare software development.",
       ],
       button: "Connect Now",
       items: [
         {
           title: "Specialized Expertise",
-          text: "Seasoned healthcare and IT experts dedicated to crafting tailored solutions.",
+          text: "Seasoned healthcare and IT experts dedicated to crafting custom solutions.",
         },
         {
           title: "Comprehensive Solutions",
@@ -132,7 +132,7 @@ const page: ServicePageData = {
         },
         {
           title: "Scalability and Flexibility",
-          text: "Solutions designed to grow seamlessly with your healthcare organization.",
+          text: "Solutions designed to grow smoothly with your healthcare organization.",
         },
         {
           title: "User-Friendly Interfaces",
@@ -140,7 +140,7 @@ const page: ServicePageData = {
         },
         {
           title: "Innovation-Driven Approach",
-          text: "Leveraging AI, Blockchain, and Cloud Computing for forward-thinking solutions.",
+          text: "Using AI, Blockchain, and Cloud Computing for forward-thinking solutions.",
         },
       ],
     },
@@ -170,7 +170,7 @@ const page: ServicePageData = {
     },
     {
       q: "How does MoogleLabs stay updated with the latest healthcare technology trends?",
-      a: "We are committed to innovation. MoogleLabs stays at the forefront of healthcare technology by leveraging cutting-edge advancements like Artificial Intelligence, Blockchain, and Cloud Computing in our solutions.",
+      a: "We are committed to innovation. MoogleLabs stays up to date with healthcare technology by using the latest advancements like Artificial Intelligence, Blockchain, and Cloud Computing in our solutions.",
     },
   ],
   cta: { title: "Cannot Find Your Query Here?", button: "Write To Us" },

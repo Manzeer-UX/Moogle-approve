@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/fintech-software-development */
+/** Ported from https://www.mooglelabs.com/fintech-software-development. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -13,7 +13,7 @@ const page: ServicePageData = {
   hero: {
     title: "AI-powered Fintech",
     accent: "Solutions Development",
-    lede: "Leveraging technologies like AI, ML, and a diverse array of cutting-edge tools, we craft modern, exceptionally efficient, and engaging FinTech solutions for your business.",
+    lede: "Using technologies like AI, ML, and a diverse array of advanced tools, we craft modern, exceptionally efficient, and engaging FinTech solutions for your business.",
     button: "Let's Collaborate",
   },
   flow: {
@@ -67,8 +67,8 @@ const page: ServicePageData = {
       eyebrow: "Overview",
       title: "Empowering Finance! Engineering The Future!",
       paras: [
-        "MoogleLabs pioneering FinTech industry through AI solutions is continually pushing the boundaries of innovation. Our expertise lies in crafting state-of-the-art FinTech technology for top-tier banks, financial institutions, and diverse investment firms.",
-        "We provide a holistic FinTech approach that empowers you to harness the full potential of financial technology, optimizing financial management efficiency and attaining excellence in financial technology. With a focus on AI, ML, Data Science, and Blockchain, we're your trusted partner for transformative financial solutions.",
+        "MoogleLabs pioneering FinTech industry through AI solutions is continually pushing the boundaries of innovation. Our expertise lies in crafting modern FinTech technology for top-tier banks, financial institutions, and diverse investment firms.",
+        "We provide a complete FinTech approach that enables you to use financial technology, optimizing financial management efficiency and attaining excellence in financial technology. With a focus on AI, ML, Data Science, and Blockchain, we're your trusted partner for financial solutions.",
       ],
     },
     {
@@ -81,23 +81,23 @@ const page: ServicePageData = {
       items: [
         {
           title: "Credit Assessment Solution",
-          text: "Leverage cutting-edge Data Science for precise credit assessments, enabling informed lending decisions.",
+          text: "Use advanced Data Science for precise credit assessments, enabling informed lending decisions.",
         },
         {
           title: "Custom Payment Gateways",
-          text: "Tailored Payment Gateways with blockchain integration for secure, frictionless transactions.",
+          text: "Custom Payment Gateways with blockchain integration for secure, frictionless transactions.",
         },
         {
           title: "Digital Wallet Solution",
-          text: "Experience seamless transactions and enhanced security with our advanced Digital Wallet Solution.",
+          text: "Experience smooth transactions and enhanced security with our advanced Digital Wallet Solution.",
         },
         {
           title: "Expense Management Systems",
-          text: "Streamline operations with AI-driven Expense Management Systems, ensuring accuracy and compliance.",
+          text: "Simplify operations with AI-driven Expense Management Systems, ensuring accuracy and compliance.",
         },
         {
           title: "Individual to Individual Loan Lending",
-          text: "Empower individuals with a secure, blockchain-backed platform for peer-to-peer lending",
+          text: "Equip individuals with a secure, blockchain-backed platform for peer-to-peer lending",
         },
         {
           title: "Loan Management Solutions",
@@ -126,7 +126,7 @@ const page: ServicePageData = {
         },
         {
           title: "Tailored Solutions",
-          text: "We craft custom FinTech solutions that seamlessly integrate with your operations and systems.",
+          text: "We craft custom FinTech solutions that integrate with your operations and systems.",
         },
         {
           title: "Proven Success",
@@ -150,7 +150,7 @@ const page: ServicePageData = {
         },
         {
           title: "Join the MoogleLabs Advantage",
-          text: "Elevate your business with secure, customized Fintech Solutions led by a dedicated team of experts.",
+          text: "Improve your business with secure, customized Fintech Solutions led by a dedicated team of experts.",
         },
       ],
     },
@@ -158,11 +158,11 @@ const page: ServicePageData = {
   faq: [
     {
       q: "How do you customise solutions to meet specific business needs?",
-      a: "We conduct in-depth consultations to understand your unique goals and challenges. This allows us to craft tailored solutions that seamlessly integrate with your existing systems and operations.",
+      a: "We conduct in-depth consultations to understand your unique goals and challenges. This allows us to craft custom solutions that integrate with your existing systems and operations.",
     },
     {
       q: "What measures do you have in place for data security and compliance?",
-      a: "Security is a top priority. We implement robust measures to safeguard data and transactions. Additionally, we strictly adhere to industry-specific compliance standards to ensure your operations meet regulatory requirements.",
+      a: "Security is a top priority. We implement reliable measures to safeguard data and transactions. Additionally, we strictly adhere to industry-specific compliance standards to ensure your operations meet regulatory requirements.",
     },
     {
       q: "How does MoogleLabs support clients post-deployment?",
@@ -170,11 +170,11 @@ const page: ServicePageData = {
     },
     {
       q: "How do your solutions adapt to changing industry trends?",
-      a: "YWe leverage the latest advancements in technology to future-proof your financial operations. Our solutions are designed to be adaptable and scalable, ensuring your business stays ahead in a rapidly evolving industry.",
+      a: "We use the latest advancements in technology to prepare your financial operations for the future. Our solutions are designed to be adaptable and scalable, ensuring your business stays ahead in a rapidly evolving industry.",
     },
     {
       q: "What industries can benefit from MoogleLabs' Fintech Solutions?",
-      a: "Our solutions are versatile and can be tailored to various industries, including banking, insurance, e-commerce, and more. We have the expertise to address the unique needs of different sectors within the financial landscape.",
+      a: "Our solutions are versatile and can be adapted to various industries, including banking, insurance, e-commerce, and more. We have the expertise to address the unique needs of different sectors within the financial landscape.",
     },
   ],
 };

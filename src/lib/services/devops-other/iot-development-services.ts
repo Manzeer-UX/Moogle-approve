@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/iot-development-services */
+/** Ported from https://www.mooglelabs.com/iot-development-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -13,7 +13,7 @@ const page: ServicePageData = {
   hero: {
     title: "IoT",
     accent: "Development Services",
-    lede: "Enabling people around the globe to experience a connected world through top-notch IoT development services",
+    lede: "Enabling people around the globe to experience a connected world through high-quality IoT development services",
     button: "Get Consultation",
   },
   flow: {
@@ -69,7 +69,7 @@ const page: ServicePageData = {
       paras: [
         "IoT is a Multi-billion Dollars Industry, and it is all set to serve you!",
         "With predicted growth of USD 650.5 Billion by the year 2026. IoT or Internet of Things is all about a virtually connected world where the devices connected with the internet can be used to provide remote access or send information.",
-        "Since the purpose of IoT is to make the world more accessible, collect relevant data, and make life easier. We at MoogleLabs are an IoT Development Company that brings you sophisticated IoT solution development enabling you to foster smart business products, streamlined operations, and improved customer experience.",
+        "Since the purpose of IoT is to make the world more accessible, collect relevant data, and make life easier. We at MoogleLabs are an IoT Development Company that brings you sophisticated IoT solution development enabling you to foster smart business products, simplified operations, and improved customer experience.",
       ],
     },
     {
@@ -77,7 +77,7 @@ const page: ServicePageData = {
       tone: "soft",
       title: "IoT Services We Offer",
       paras: [
-        "With experienced experts in the IT world, we are an IoT development company that make the perfect partners to help you advance in your journey to leverage IoT technology. Our proven track record in successful implementation of the technology and our proficiency working on custom IoT Development services allow us to create the ideal solutions to match your needs.",
+        "With experienced experts in the IT world, we are an IoT development company that make the perfect partners to help you advance in your journey to use IoT technology. Our proven track record in successful implementation of the technology and our proficiency working on custom IoT Development services allow us to create the ideal solutions to match your needs.",
       ],
       button: "Let's Connect",
       items: [
@@ -133,15 +133,15 @@ const page: ServicePageData = {
       items: [
         {
           title: "Healthcare",
-          text: "Our IoT services are made to empower healthcare providers to enhance patient care by implementing remote monitoring systems and creating a seamlessly automated healthcare environment.",
+          text: "Our IoT services are made to enable healthcare providers to enhance patient care by implementing remote monitoring systems and creating a smoothly automated healthcare environment.",
         },
         {
           title: "Finance",
-          text: "We offer IoT development services tailored for the finance sector, assisting organizations in streamlining operations through the implementation of fraud detection sensors, advanced data analytics platforms, etc.",
+          text: "We offer IoT development services suited to the finance sector, assisting organizations in simplifying operations through the implementation of fraud detection sensors, advanced data analytics platforms, etc.",
         },
         {
           title: "Automobile",
-          text: "Our tailored IoT solutions designed for the automotive sector facilitate real-time fleet monitoring, traffic tracking, and efficient management of route optimization systems for safety and convenience.",
+          text: "Our custom IoT solutions designed for the automotive sector facilitate real-time fleet monitoring, traffic tracking, and efficient management of route optimization systems for safety and convenience.",
         },
         {
           title: "Manufacturing",
@@ -149,11 +149,11 @@ const page: ServicePageData = {
         },
         {
           title: "Energy",
-          text: "Being an Internet of Things app development company, we tailor IoT Solutions for the energy sector to oversee important energy usage details, control consumption patterns, and minimize any wastage.",
+          text: "Being an Internet of Things app development company, we adapt IoT Solutions for the energy sector to oversee important energy usage details, control consumption patterns, and minimize any wastage.",
         },
         {
           title: "Agriculture",
-          text: "As an IoT app development company, we are disrupting the agriculture sector through custom IoT development solutions such as precision farming, soil monitoring, and livestock tracking, empowering farmers.",
+          text: "As an IoT app development company, we are disrupting the agriculture sector through custom IoT development solutions such as precision farming, soil monitoring, and livestock tracking, supporting farmers.",
         },
       ],
     },
@@ -167,7 +167,7 @@ const page: ServicePageData = {
       kind: "intro",
       title: "IoT Technologies We Use",
       paras: [
-        "With extensive technical expertise and a wide-ranging background in IoT development services, our engineers consistently stay at the forefront of innovation and trends. We thoroughly research the latest frameworks and platforms for IoT solution development, ensuring we can always choose the most practical and cost-effective tools for our clients.",
+        "With extensive technical expertise and a wide-ranging background in IoT development services, our engineers consistently stay up to date with innovation and trends. We thoroughly research the latest frameworks and platforms for IoT solution development, ensuring we can always choose the most practical and cost-effective tools for our clients.",
       ],
     },
     {
@@ -181,7 +181,7 @@ const page: ServicePageData = {
         },
         {
           title: "Team Extension",
-          text: "IoT development services for in-house teams that want external expertise to help streamline projects where additional support is necessary.",
+          text: "IoT development services for in-house teams that want external expertise to help simplify projects where additional support is necessary.",
         },
         {
           title: "Project-based Model",
@@ -200,7 +200,7 @@ const page: ServicePageData = {
       tone: "soft",
       title: "Reinforcing IoT Solution Development With An Agile Approach",
       paras: [
-        "Through our IoT application development services, we as an IoT app development company assist businesses in optimizing their operational efficiency, establishing streamlined processes, and gaining cross-company insights. Our experts adhere to an agile development approach and implement top-notch DevOps practices. This not only accelerates the development process but also allows us to disseminate top-notch IoT development services.",
+        "Through our IoT application development services, we as an IoT app development company assist businesses in optimizing their operational efficiency, establishing simplified processes, and gaining cross-company insights. Our experts adhere to an agile development approach and implement high-quality DevOps practices. This not only accelerates the development process but also allows us to disseminate high-quality IoT development services.",
       ],
     },
     {

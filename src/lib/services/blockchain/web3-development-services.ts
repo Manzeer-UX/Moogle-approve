@@ -1,4 +1,5 @@
-// Ported verbatim from https://www.mooglelabs.com/web3-development-services
+// Ported from https://www.mooglelabs.com/web3-development-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer
+// matches the live page word for word.
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -99,11 +100,11 @@ const page: ServicePageData = {
         },
         {
           title: "Metaverse Development",
-          text: "Leveraging technologies like Blockchain, AR, VR, & 3D reconstruction, we bring you the best of Metaverse.",
+          text: "Using technologies like Blockchain, AR, VR, & 3D reconstruction, we bring you the best of Metaverse.",
         },
         {
           title: "NFT Development",
-          text: "Crafting NFT marketplace development that enable seamless trading and live auctions within a lifelike 3D setting.",
+          text: "Crafting NFT marketplace development that enable smooth trading and live auctions within a lifelike 3D setting.",
         },
         {
           title: "Smart Contract Development",
@@ -244,15 +245,15 @@ const page: ServicePageData = {
   faq: [
     {
       q: "Asked Questions What is Web3 Development and how can a Web3 Development company benefit my project?",
-      a: "Web3 Development services leverage the latest advancements in blockchain technology to create decentralized applications (dApps) and platforms for enhanced security, transparency, and user empowerment.",
+      a: "Web3 Development services use the latest advancements in blockchain technology to create decentralized applications (dApps) and platforms for enhanced security, transparency, and user empowerment.",
     },
     {
       q: "What sets MoogleLabs apart as a leading Web3 Development company?",
-      a: "MoogleLabs owns its own unique expertise and experience delivering Web3.0 services, ensuring innovative solutions tailored to client’s specific needs and end goals are delivered.",
+      a: "MoogleLabs owns its own unique expertise and experience delivering Web3.0 services, ensuring new solutions suited to client’s specific needs and end goals are delivered.",
     },
     {
       q: "What are the key offerings under your Web3 Development services portfolio?",
-      a: "As a web3 development firm, our comprehensive suite of Web3 development services include blockchain integration, smart contract development, NFT solutions, decentralized finance (DeFi) applications, and more, designed to empower your business in the Web 3.0 era.",
+      a: "As a web3 development firm, our comprehensive suite of Web3 development services include blockchain integration, smart contract development, NFT solutions, decentralized finance (DeFi) applications, and more, designed to support your business in the Web 3.0 era.",
     },
     {
       q: "How can I get started with MoogleLabs's Web3 Development services?",

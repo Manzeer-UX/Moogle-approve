@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/machine-learning */
+/** Ported from https://www.mooglelabs.com/machine-learning. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -68,7 +68,7 @@ const page: ServicePageData = {
       title: "Envision ML From the Future With MoogleLabs",
       label: "Much More Beyond Machine Learning Services",
       paras: [
-        "With a vision to enhance and streamline your business operations, we help you experience the best of computational intelligence, pattern recognition, and predictive analytics to craft machine learning applications that are driven for the future.",
+        "With a vision to enhance and simplify your business operations, we help you experience the best of computational intelligence, pattern recognition, and predictive analytics to craft machine learning applications that are driven for the future.",
         "Our team of machine learning engineers have assisted several brands in tackling intricate business challenges through the facilitation of data-driven decision-making & the development of innovative data-centric business models.",
         "At MoogleLabs, we work as a full-fledged machine learning development company that provides dynamic ML solutions. From supervised to semi-supervised and unsupervised machine learning solutions, we help you automate your operations delivering unmatched performance.",
       ],
@@ -84,25 +84,25 @@ const page: ServicePageData = {
       tone: "dark",
       title: "Machine Learning Services That Define Our Mastery",
       paras: [
-        "Harness the best of machine learning services, right from advanced algorithms to data-driven methodologies making way towards cutting-edge ML applications & business solutions.",
+        "Harness the best of machine learning services, right from advanced algorithms to data-driven methodologies making way towards advanced ML applications & business solutions.",
       ],
       button: "Let’s Connect",
       items: [
         {
           title: "Machine Learning Consulting",
-          text: "Our expert consultants guide you through every stage of your machine learning journey with machine learning consulting services, from identifying high-impact use cases to designing scalable ML strategies. We assess your business needs, evaluate data readiness, and recommend tailored solutions. Leverage our actionable insights to maximize ROI and accelerate your path to AI-driven success.",
+          text: "Our expert consultants guide you through every stage of your machine learning journey with machine learning consulting services, from identifying high-impact use cases to designing scalable ML strategies. We assess your business needs, evaluate data readiness, and recommend custom solutions. Use our actionable insights to maximize ROI and accelerate your path to AI-driven success.",
         },
         {
           title: "Custom ML Model Development",
-          text: "As a machine learning services company, we build bespoke machine learning models tailored to your unique business challenges. From deep learning architectures like convolutional neural networks (CNNs) and recurrent neural networks (RNNs) to reinforcement learning and Generative AI technology, our team crafts solutions that align with your data and objectives.",
+          text: "As a machine learning services company, we build custom machine learning models suited to your unique business challenges. From deep learning architectures like convolutional neural networks (CNNs) and recurrent neural networks (RNNs) to reinforcement learning and Generative AI technology, our team crafts solutions that align with your data and objectives.",
         },
         {
           title: "Data Preparation",
-          text: "The beginning of ML solutions is curating and cleaning raw datasets, including structured tabular data, text, and time series, to ensure that the models are trained on accurate, balanced, and representative inputs. For this, we apply techniques like feature scaling, normalization, and data augmentation to improve model robustness.",
+          text: "The beginning of ML solutions is curating and cleaning raw datasets, including structured tabular data, text, and time series, to ensure that the models are trained on accurate, balanced, and representative inputs. For this, we apply techniques like feature scaling, normalization, and data augmentation to improve model reliability.",
         },
         {
           title: "Custom Machine Learning Solution Development",
-          text: "As one of the best machine learning development companies, use offer tailored ML solutions using state-of-the-art algorithms such as linear and logistics regression, support vector machines (SVM), decision trees, and advanced ensemble methods such as bagging and boosting, including Random Forests, AdaBoost, and XGBoost.",
+          text: "As one of the best machine learning development companies, we offer custom ML solutions using modern algorithms such as linear and logistics regression, support vector machines (SVM), decision trees, and advanced ensemble methods such as bagging and boosting, including Random Forests, AdaBoost, and XGBoost.",
         },
         {
           title: "Model Design and Optimization",
@@ -110,11 +110,11 @@ const page: ServicePageData = {
         },
         {
           title: "Model Evaluation & Validation",
-          text: "Leveraging rigorous validation frameworks, such as cross-validation (k-fold, stratified), and performance metrics like ROC (Receiver Operating Characteristic) curves, AUC (Area Under Curve), confusion matrices, precision-recall, and mean error (MSE), we comprehensively assess and validate models before deployment.",
+          text: "Using rigorous validation frameworks, such as cross-validation (k-fold, stratified), and performance metrics like ROC (Receiver Operating Characteristic) curves, AUC (Area Under Curve), confusion matrices, precision-recall, and mean error (MSE), we comprehensively assess and validate models before deployment.",
         },
         {
           title: "Deployment & Integration",
-          text: "We help you create harmony among ML models and existing systems during the integration process. Whether deploying on cloud platforms, edge devices, or on-premises infrastructure, we create seamless integration with your technology stack. Our MLOps services support automated model retraining, performance monitoring, and data drift detection to maintain continuous accuracy and business value.",
+          text: "We help you create harmony among ML models and existing systems during the integration process. Whether deploying on cloud platforms, edge devices, or on-premises infrastructure, we create smooth integration with your technology stack. Our MLOps services support automated model retraining, performance monitoring, and data drift detection to maintain continuous accuracy and business value.",
         },
       ],
     },
@@ -176,7 +176,7 @@ const page: ServicePageData = {
       items: [
         {
           title: "Supervised Learning",
-          text: "We build robust predictive models using algorithms like linear regression, logistic regression, support vector machines (SVM), and decision trees, trained on labeled data for accurate classification and regression. Techniques such as bagging and boosting, including Random Forests and XGBoost, enhance model precision and stability.",
+          text: "We build reliable predictive models using algorithms like linear regression, logistic regression, support vector machines (SVM), and decision trees, trained on labeled data for accurate classification and regression. Techniques such as bagging and boosting, including Random Forests and XGBoost, enhance model precision and stability.",
         },
         {
           title: "Unsupervised Learning",
@@ -184,7 +184,7 @@ const page: ServicePageData = {
         },
         {
           title: "Ensemble Learning",
-          text: "Combine multiple models using bagging and boosting techniques, such as Random Forests and AdaBoost, to create powerful predictors that improve accuracy and robustness across applications.",
+          text: "Combine multiple models using bagging and boosting techniques, such as Random Forests and AdaBoost, to create powerful predictors that improve accuracy and reliability across applications.",
         },
         {
           title: "Dimensionality Reduction",
@@ -246,11 +246,11 @@ const page: ServicePageData = {
     },
     {
       q: "Can I integrate Machine Learning into my existing software/systems?",
-      a: "Yes, a Machine Learning solution can be integrated into existing software/systems. Machine learning services usually involve assessing compatibility, choosing appropriate integration methods, and ensuring seamless communication between the ML model and the existing infrastructure.",
+      a: "Yes, a Machine Learning solution can be integrated into existing software/systems. Machine learning services usually involve assessing compatibility, choosing appropriate integration methods, and ensuring smooth communication between the ML model and the existing infrastructure.",
     },
     {
       q: "How do you ensure the security and privacy of data in Machine Learning projects?",
-      a: "Our machine learning development services include implementation of robust encryption protocols, access controls, and compliance with industry-standard security practices. Additionally, we anonymize sensitive data and follow strict privacy regulations to safeguard confidentiality and integrity in Machine Learning projects.",
+      a: "Our machine learning development services include implementation of strong encryption protocols, access controls, and compliance with industry-standard security practices. Additionally, we anonymize sensitive data and follow strict privacy regulations to safeguard confidentiality and integrity in Machine Learning projects.",
     },
   ],
   cta: {

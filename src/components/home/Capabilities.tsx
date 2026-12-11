@@ -26,7 +26,7 @@ export function Capabilities() {
         <div className="ind-band">
           <div className="ind-intro">
             <h3>Industries We Serve</h3>
-            <p>Intelligence tailored to how your sector actually operates.</p>
+            <p>Intelligence built around how your sector actually operates.</p>
           </div>
           <ul className="ind-list">
             {INDUSTRIES.map((ind, i) => (

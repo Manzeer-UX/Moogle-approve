@@ -1,4 +1,5 @@
-// Ported verbatim from https://www.mooglelabs.com/dapp-development-services
+// Ported from https://www.mooglelabs.com/dapp-development-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer
+// matches the live page word for word.
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -77,12 +78,12 @@ const page: ServicePageData = {
       eyebrow: "Services",
       title: "DApp Development Services We Offer",
       paras: [
-        "Leverage the power of decentralized applications to improve customer experience. At MoogleLabs, we have a team of dApp development experts with the skill set needed to create superior dApps that improve their revenues and profits. We have already offered comprehensive dApp development services for some of our clients using blockchain technology that gives our clients a competitive edge over others.",
+        "Use the power of decentralized applications to improve customer experience. At MoogleLabs, we have a team of dApp development experts with the skill set needed to create superior dApps that improve their revenues and profits. We have already offered comprehensive dApp development services for some of our clients using blockchain technology that gives our clients a competitive edge over others.",
       ],
       items: [
         {
           title: "Decentralized Gaming Apps",
-          text: "We can offer next-gen gaming dApp development that leverages AR, VR, spatial computing, and 3D creation tools. Moreover, we can also add the play-to-earn model through our dApp development services.",
+          text: "We can offer next-gen gaming dApp development that uses AR, VR, spatial computing, and 3D creation tools. Moreover, we can also add the play-to-earn model through our dApp development services.",
         },
         {
           title: "dApp Porting",
@@ -204,7 +205,7 @@ const page: ServicePageData = {
     },
     {
       q: "Can you help with token creation for our dApp?",
-      a: "Yes, we can assist in creating tokens tailored to your dApp's needs, whether they are utility tokens, governance tokens, or security tokens. We manage the entire token creation process, from design to deployment.",
+      a: "Yes, we can assist in creating tokens suited to your dApp's needs, whether they are utility tokens, governance tokens, or security tokens. We manage the entire token creation process, from design to deployment.",
     },
     {
       q: "What's the typical timeline and cost for dApp development?",

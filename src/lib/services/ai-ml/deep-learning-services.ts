@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/deep-learning-services */
+/** Ported from https://www.mooglelabs.com/deep-learning-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -83,13 +83,13 @@ const page: ServicePageData = {
       kind: "cards",
       title: "Explore Our Deep Learning Services",
       paras: [
-        "At MoogleLabs, we specialize in deep learning, artificial intelligence, and machine learning solutions tailored to your unique business needs. Whether you’re just getting started or need expert support to tackle a complex challenge, we’ve got your back.",
+        "At MoogleLabs, we specialize in deep learning, artificial intelligence, and machine learning solutions suited to your unique business needs. Whether you’re just getting started or need expert support to tackle a complex challenge, we’ve got your back.",
       ],
       label: "Our Services include:",
       items: [
         {
           title: "Deep Learning Model Development",
-          text: "Leveraging techniques like CNNs and RNNs, we can create innovative deep-learning models that enable you to extract insights from complex data and move toward automation.",
+          text: "Using techniques like CNNs and RNNs, we can create innovative deep-learning models that enable you to extract insights from complex data and move toward automation.",
         },
         {
           title: "Deep Learning Consulting Services",
@@ -102,7 +102,7 @@ const page: ServicePageData = {
         },
         {
           title: "Deep Learning Research & Development",
-          text: "We have a dedicated R&D department for deep learning, focused on exploring the latest techniques, deep learning, and more to ensure innovative solutions for all our clients.",
+          text: "We have a dedicated R&D department for deep learning, focused on exploring the latest techniques, deep learning, and more to ensure new solutions for all our clients.",
         },
         {
           title: "AWS Deep Learning Services",
@@ -110,7 +110,7 @@ const page: ServicePageData = {
         },
         {
           title: "Azure Deep Learning Services",
-          text: "Harness the power of Microsoft Azure’s robust infrastructure to build, train, and deploy advanced deep learning models. Leverage advanced AI tools and services within the secure, scalable Azure ecosystem.",
+          text: "Use Microsoft Azure’s reliable infrastructure to build, train, and deploy advanced deep learning models. Use advanced AI tools and services within the secure, scalable Azure ecosystem.",
         },
         {
           title: "Deep Learning Model Training and Optimization",
@@ -142,15 +142,15 @@ const page: ServicePageData = {
         },
         {
           title: "Stable Diffusion & Efficient Image Processing",
-          text: "With stable diffusion models, we create stunning, high-quality images and streamline your visual content workflows. Image processing techniques handle large datasets quickly and efficiently, perfect for real-time and scalable applications.",
+          text: "With stable diffusion models, we create stunning, high-quality images and simplify your visual content workflows. Image processing techniques handle large datasets quickly and efficiently, perfect for real-time and scalable applications.",
         },
         {
           title: "Semantic Analysis for Deeper Understanding",
-          text: "Go beyond basic keyword detection with semantic analysis solutions. The NLP-powered models capture true context, sentiment, and intent, empowering smarter chatbots, personalized recommendations, and more insightful content classification.",
+          text: "Go beyond basic keyword detection with semantic analysis solutions. The NLP-powered models capture true context, sentiment, and intent, supporting smarter chatbots, personalized recommendations, and more insightful content classification.",
         },
         {
           title: "Virtual Assistant Development",
-          text: "Virtual assistants provide seamless, natural conversations that boost customer satisfaction and operational efficiency. As a leading deep learning service provider, we create conversational agents capable of natural dialogue, multi-turn interactions, and tailored responses across multiple platforms.",
+          text: "Virtual assistants provide smooth, natural conversations that boost customer satisfaction and operational efficiency. As a leading deep learning service provider, we create conversational agents capable of natural dialogue, multi-turn interactions, and custom responses across multiple platforms.",
         },
         {
           title: "Resilient Systems for Robust AI Deployment",
@@ -166,7 +166,7 @@ const page: ServicePageData = {
       kind: "cards",
       title: "Discover What Deep Learning Can Do for Your Business ?",
       paras: [
-        "At MoogleLabs, we harness the power of deep learning to turn your data into real business value. As a leading deep learning development company, we help you make smarter decisions, predict trends, and gain insights that drive growth and innovation. Explore how our services deliver tangible results:",
+        "At MoogleLabs, we use deep learning to turn your data into real business value. As a leading deep learning development company, we help you make smarter decisions, predict trends, and gain insights that drive growth and innovation. Explore how our services deliver tangible results:",
       ],
       items: [
         {
@@ -179,7 +179,7 @@ const page: ServicePageData = {
         },
         {
           title: "Speech Recognition",
-          text: "Turn spoken words into accurate text with state-of-the-art speech recognition models. Ideal for voice assistants, transcription, and seamless language translation, we make communication smarter and faster.",
+          text: "Turn spoken words into accurate text with modern speech recognition models. Ideal for voice assistants, transcription, and smooth language translation, we make communication smarter and faster.",
         },
         {
           title: "Computer Vision",
@@ -219,11 +219,11 @@ const page: ServicePageData = {
       items: [
         {
           title: "Healthcare",
-          text: "AI deep learning companies are revolutionizing healthcare with deep learning solutions. From diagnosing diseases more accurately to discovering groundbreaking new treatments, artificial intelligence is making a real difference in patient lives.",
+          text: "AI deep learning companies are changing healthcare with deep learning solutions. From diagnosing diseases more accurately to discovering groundbreaking new treatments, artificial intelligence is making a real difference in patient lives.",
         },
         {
           title: "Finance",
-          text: "It helps financial institutions navigate the complexities of the modern world. From detecting fraud to providing personalized financial advice, machine learning solutions are empowering businesses and individuals to make smarter financial decisions.",
+          text: "It helps financial institutions navigate the complexities of the modern world. From detecting fraud to providing personalized financial advice, machine learning solutions are enabling businesses and individuals to make smarter financial decisions.",
         },
         {
           title: "Manufacturing",
@@ -231,15 +231,15 @@ const page: ServicePageData = {
         },
         {
           title: "Agriculture",
-          text: "Deep learning services are also revolutionizing food production. By improving crop yields, optimizing resource usage, and protecting crops from pests and diseases, we're helping farmers feed the world in a sustainable and efficient manner.",
+          text: "Deep learning services are also changing food production. By improving crop yields, optimizing resource usage, and protecting crops from pests and diseases, we're helping farmers feed the world in a sustainable and efficient manner.",
         },
         {
           title: "E-Commerce & Retail",
-          text: "Technology is revolutionizing the way consumers shop. By providing personalized recommendations, optimizing marketing campaigns, and streamlining inventory management, helping businesses thrive in the competitive world of e-commerce.",
+          text: "Technology is changing the way consumers shop. By providing personalized recommendations, optimizing marketing campaigns, and simplifying inventory management, helping businesses thrive in the competitive world of e-commerce.",
         },
         {
           title: "Automotive",
-          text: "Deep learning services are at the forefront of automotive innovation. From developing self-driving cars to improving vehicle safety, these are shaping the future of transportation and making our roads safer for everyone.",
+          text: "Deep learning services are central to automotive innovation. From developing self-driving cars to improving vehicle safety, these are shaping the future of transportation and making our roads safer for everyone.",
         },
         {
           title: "Media & Entertainment",
@@ -256,7 +256,7 @@ const page: ServicePageData = {
       tone: "dark",
       title: "Why Choose MoogleLabs?",
       paras: [
-        "At MoogleLabs, we’ve built trusted partnerships across diverse industries by delivering tailored deep learning solutions that drive real results. Our expertise, innovation, and commitment set us apart as a leading deep learning development company.",
+        "At MoogleLabs, we’ve built trusted partnerships across diverse industries by delivering custom deep learning solutions that drive real results. Our expertise, innovation, and commitment set us apart as a leading deep learning development company.",
       ],
       button: "Connect with us now",
       items: [
@@ -270,7 +270,7 @@ const page: ServicePageData = {
         },
         {
           title: "Scalability and Efficiency",
-          text: "Our deep learning models are designed to handle large datasets and scale seamlessly as your business grows.",
+          text: "Our deep learning models are designed to handle large datasets and scale smoothly as your business grows.",
         },
         {
           title: "Data Privacy and Security",
@@ -290,7 +290,7 @@ const page: ServicePageData = {
       kind: "chips",
       title: "Technology Stack & Tools",
       paras: [
-        "We employ the latest technologies and frameworks to ensure scalable, efficient, and cutting-edge deep learning solutions:",
+        "We employ the latest technologies and frameworks to ensure scalable, efficient, and advanced deep learning solutions:",
       ],
       // Live tab labels in order (the live list repeats "Data Augmentation"; listed once here).
       chips: [
@@ -335,7 +335,7 @@ const page: ServicePageData = {
     },
     {
       q: "Can deep learning solutions be integrated into existing systems?",
-      a: "Yes, with the right deep learning service providers, you can create solutions that seamlessly integrate into existing systems. For this to work, the company must address the integration challenges in the early stages.",
+      a: "Yes, with the right deep learning service providers, you can create solutions that integrate into existing systems. For this to work, the company must address the integration challenges in the early stages.",
     },
   ],
 };

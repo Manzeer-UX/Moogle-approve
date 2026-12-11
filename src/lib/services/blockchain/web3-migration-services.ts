@@ -1,4 +1,5 @@
-// Ported verbatim from https://www.mooglelabs.com/web3-migration-services
+// Ported from https://www.mooglelabs.com/web3-migration-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer
+// matches the live page word for word.
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -68,8 +69,8 @@ const page: ServicePageData = {
       eyebrow: "Overview",
       title: "Migration Of Web2.0 To Web3.0 solutions that exude a futuristic brand identity",
       paras: [
-        "Are you and your business ready to surf the new wave of Internet? At MoogleLabs we help you delve into the best of Blockchain, Augmented Reality, Virtual Reality, Artificial Intelligence, and Machine Learning will redefine your online interactions through web2 to web3 migration. From elevating the user experience to bridging the divide between physical and digital realms, Our Web3 migration Services are meant to transform the Internet's framework through the integration of state-of-the-art technologies.",
-        "At MoogleLabs, we're dedicated to crafting unparalleled user experiences tailored to your unique vision of Web 3 migration. For businesses aiming to lead their industries, fortify their market position, or explore new horizons, it's time to invest in Web 3.0. Let us bring your concepts to life with migration Of Web2.0 To Web3.0 solutions that exude a futuristic brand identity.",
+        "Are you and your business ready to surf the new wave of Internet? At MoogleLabs we help you explore the best of Blockchain, Augmented Reality, Virtual Reality, Artificial Intelligence, and Machine Learning will redefine your online interactions through web2 to web3 migration. From improving the user experience to bridging the divide between physical and digital realms, Our Web3 migration Services are meant to transform the Internet's framework through the integration of modern technologies.",
+        "At MoogleLabs, we're dedicated to crafting unparalleled user experiences suited to your unique vision of Web 3 migration. For businesses aiming to lead their industries, fortify their market position, or explore new horizons, it's time to invest in Web 3.0. Let us bring your concepts to life with migration Of Web2.0 To Web3.0 solutions that exude a futuristic brand identity.",
       ],
     },
     {
@@ -91,15 +92,15 @@ const page: ServicePageData = {
       items: [
         {
           title: "Web2.0 to Web3.0 Migration",
-          text: "Seamlessly transition your platform from legacy Web2.0 to the decentralized Web3.0, unlocking a new era of security and innovation.",
+          text: "Smoothly transition your platform from legacy Web2.0 to the decentralized Web3.0, opening a new era of security and innovation.",
         },
         {
           title: "Wallet Integration",
-          text: "Integrate robust Web3 wallets, empowering your users with secure, self-sovereign control over their assets and interactions within your ecosystem.",
+          text: "Integrate reliable Web3 wallets, equipping your users with secure, self-sovereign control over their assets and interactions within your ecosystem.",
         },
         {
           title: "Payment Integration",
-          text: "Enable seamless cryptocurrency transactions within your platform, expanding your payment options and tapping into the growing crypto economy.",
+          text: "Enable smooth cryptocurrency transactions within your platform, expanding your payment options and tapping into the growing crypto economy.",
         },
         {
           title: "Data Storage Changes",
@@ -190,7 +191,7 @@ const page: ServicePageData = {
         },
         {
           title: "Robust Infrastructure Implementation",
-          text: "MoogleLabs excels in setting up robust decentralized infrastructure, guaranteeing scalability, security, and resilience for your platform in the Web3 ecosystem.",
+          text: "MoogleLabs excels in setting up reliable decentralized infrastructure, guaranteeing scalability, security, and resilience for your platform in the Web3 ecosystem.",
         },
         {
           title: "Data Security and Integrity",
@@ -198,7 +199,7 @@ const page: ServicePageData = {
         },
         {
           title: "Efficient Codebase Migration",
-          text: "Our experts are adept at refactoring codebases to meet Web3 standards. This ensures seamless integration with blockchain networks and decentralized protocols, future-proofing your platform.",
+          text: "Our experts are adept at refactoring codebases to meet Web3 standards. This ensures smooth integration with blockchain networks and decentralized protocols, preparing your platform for the future.",
         },
         {
           title: "Dedicated Support and Maintenance",

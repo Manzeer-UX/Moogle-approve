@@ -57,9 +57,6 @@ h2{font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.03em;margin-top:10px
 .nav .btn{background:var(--night);padding:11px 18px;font-size:14px}
 :root[data-theme="dark"] .nav .btn{background:var(--blue)}
 .hero{position:relative;overflow:hidden;padding-block:64px 88px!important}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
-.hero::before{width:620px;height:620px;right:-120px;top:-180px;background:var(--glow1)}
-.hero::after{width:480px;height:480px;right:260px;bottom:-260px;background:var(--glow2)}
 .hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
 .crumb{font-size:13.5px;color:var(--ink-3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .crumb b{color:var(--ink-2);font-weight:600}
@@ -213,7 +210,6 @@ details p{margin:0 0 18px;color:var(--ink-2);font-size:15px}
 .ocard span{color:var(--ink-3);font-size:13.5px;font-weight:600}
 .ocard .arr{margin-top:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;align-self:flex-end}
 .cta{background:var(--night);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;position:relative;overflow:hidden}
-.cta::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;left:-200px;bottom:-300px;background:rgba(232,97,60,.35);filter:blur(80px)}
 .cta>*{position:relative}
 .cta .eyebrow{color:#e9b9a2}
 .cta h2{color:#fff}
@@ -233,8 +229,6 @@ form{display:grid;gap:14px}
 .sub small{color:#bbb4bf;font-size:13px}
 .done{background:rgba(95,224,173,.12);border:1px solid rgba(95,224,173,.4);color:#bff3de;border-radius:12px;padding:14px;font-weight:600}
 .show{background:var(--night);color:#fff;position:relative;overflow:hidden;padding-block:104px!important}
-.show::before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;right:-240px;top:-320px;background:rgba(232,97,60,.32);filter:blur(110px)}
-.show::after{content:"";position:absolute;width:600px;height:600px;border-radius:50%;left:-260px;bottom:-280px;background:rgba(242,169,59,.25);filter:blur(110px)}
 .show .in{position:relative;z-index:1}
 .show .eyebrow{color:#e9b9a2}
 .show h2{color:#fff;font-size:var(--fs-h2);max-width:16ch}

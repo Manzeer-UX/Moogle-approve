@@ -1,5 +1,4 @@
 import { Icon } from "@/components/ui/Icon";
-import { SpotlightGroup } from "@/components/ui/SpotlightGroup";
 import { DIFFERENTIATORS } from "@/lib/content";
 
 export function Why() {
@@ -14,7 +13,7 @@ export function Why() {
           An end-to-end transformation partner, taking ownership from the business problem to secure, governed, and
           scalable AI/ML solutions.
         </p>
-        <SpotlightGroup className="why-grid" cardSelector=".wy">
+        <div className="why-grid">
           {DIFFERENTIATORS.map((d) => (
             <div className="wy" key={d.title}>
               <span className={`t t-${d.tone}`}>
@@ -28,7 +27,7 @@ export function Why() {
               </div>
             </div>
           ))}
-        </SpotlightGroup>
+        </div>
       </div>
     </section>
   );

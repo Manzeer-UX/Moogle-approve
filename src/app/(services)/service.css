@@ -10,16 +10,6 @@ section.band.svc-hero {
   overflow: hidden;
   padding-block: 64px 88px;
 }
-.svc-hero::before {
-  content: "";
-  position: absolute;
-  width: 820px;
-  height: 820px;
-  border-radius: 50%;
-  right: -300px;
-  top: -360px;
-  background: radial-gradient(circle, rgba(242, 169, 59, 0.18), rgba(232, 97, 60, 0.07) 42%, transparent 68%);
-}
 .svc-hero::after {
   content: "";
   position: absolute;
@@ -174,16 +164,6 @@ section.band.svc-sec {
   overflow: hidden;
   background: var(--night);
   color: #fff;
-}
-.svc-dark::before {
-  content: "";
-  position: absolute;
-  width: 640px;
-  height: 640px;
-  border-radius: 50%;
-  right: -240px;
-  top: -300px;
-  background: radial-gradient(circle, rgba(232, 97, 60, 0.3), transparent 65%);
 }
 .svc-dark .in {
   position: relative;
@@ -930,19 +910,8 @@ section.band.svc-banner-s:has(+ section.svc-soft, + section.svc-dark) {
   gap: 32px;
   padding: 40px 48px;
   border-radius: 24px;
-  background: linear-gradient(140deg, var(--night) 30%, #3a2018);
+  background: var(--night);
   color: #fff;
-}
-.svc-banner::before {
-  content: "";
-  position: absolute;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  left: -160px;
-  bottom: -260px;
-  background: rgba(232, 97, 60, 0.3);
-  filter: blur(70px);
 }
 .svc-banner > * {
   position: relative;
@@ -1466,7 +1435,7 @@ section.band.tm-hero + section.band.tm-sec {
 /* the hero's review: larger, on a dark card like the live page */
 .tm-featured {
   padding: 64px 32px 28px;
-  background: linear-gradient(140deg, var(--night) 30%, #3a2018);
+  background: var(--night);
   border-color: var(--night-line);
   box-shadow: 0 34px 70px rgba(22, 20, 26, 0.18);
 }

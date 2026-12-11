@@ -10,17 +10,6 @@ section.band.hero {
   overflow: hidden;
   padding-block: 72px 0;
 }
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 900px;
-  height: 900px;
-  border-radius: 50%;
-  right: -320px;
-  top: -380px;
-  background: radial-gradient(circle, rgba(242, 169, 59, 0.18), rgba(232, 97, 60, 0.08) 40%, transparent 68%);
-  opacity: 0.55;
-}
 .hero::after {
   content: "";
   position: absolute;
@@ -390,49 +379,20 @@ section.band.hero {
    One markup: the tabs share row 1 and every panel shares row 2, so switching never changes the
    height. At 900px and below the same markup is an accordion. --n (category count), --r (a tab's
    column) and --cols (cards per row) are set inline by the component. */
-@property --glow {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(240, 128, 94, 0.32);
-}
 .capx {
-  --glow: rgba(240, 128, 94, 0.32);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   margin-top: 40px;
   padding: 14px 14px 30px;
   border-radius: 28px;
-  background: linear-gradient(135deg, var(--night) 35%, #3a2018);
+  background: var(--night);
   color: #fff;
   display: grid;
   grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
   grid-template-rows: auto 1fr;
   gap: 8px;
   overflow-anchor: none;
-  transition: --glow 0.6s var(--ease);
-}
-.capx[data-tone="violet"] {
-  --glow: rgba(211, 154, 214, 0.3);
-}
-.capx[data-tone="green"] {
-  --glow: rgba(95, 224, 173, 0.22);
-}
-.capx[data-tone="orange"] {
-  --glow: rgba(242, 169, 59, 0.3);
-}
-.capx::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 560px;
-  height: 560px;
-  right: -160px;
-  top: -280px;
-  border-radius: 50%;
-  background: var(--glow);
-  filter: blur(90px);
-  pointer-events: none;
 }
 .capx-h {
   grid-column: var(--r);
@@ -612,12 +572,6 @@ section.band.hero {
     display: block;
     padding: 10px 10px 12px;
     border-radius: 22px;
-  }
-  .capx::before {
-    width: 380px;
-    height: 380px;
-    right: -140px;
-    top: -200px;
   }
   .capx-h + .capx-panel + .capx-h {
     margin-top: 8px;
@@ -1351,20 +1305,6 @@ section.band.hero {
   flex-direction: column;
   gap: 10px;
 }
-/* SpotlightCard: a soft light follows the pointer */
-.wy::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 97, 60, 0.1), transparent 65%);
-}
-.wy:hover::before {
-  opacity: 1;
-}
 .wy .t {
   width: 46px;
   height: 46px;
@@ -1411,9 +1351,6 @@ section.band.hero {
   background: var(--night);
   border-color: var(--night);
   color: #fff;
-}
-.wy:hover::before {
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 169, 59, 0.2), transparent 65%);
 }
 .wy:hover p {
   color: var(--night-ink);
@@ -1494,16 +1431,6 @@ section.band.hero {
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000, transparent 75%);
   mask-image: radial-gradient(ellipse at 70% 30%, #000, transparent 75%);
-}
-.omx::after {
-  content: "";
-  position: absolute;
-  width: 820px;
-  height: 820px;
-  border-radius: 50%;
-  right: -300px;
-  top: -380px;
-  background: radial-gradient(circle, rgba(232, 97, 60, 0.28), rgba(242, 169, 59, 0.08) 45%, transparent 70%);
 }
 .omx .in {
   position: relative;
@@ -1846,7 +1773,7 @@ section.band.hero {
 }
 /* ---------- talk / CTA ---------- */
 .cta {
-  background: linear-gradient(140deg, var(--night) 30%, #3a2018);
+  background: var(--night);
   color: #fff;
   border-radius: 28px;
   padding: 56px;
@@ -1855,17 +1782,6 @@ section.band.hero {
   gap: 48px;
   position: relative;
   overflow: hidden;
-}
-.cta::before {
-  content: "";
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  left: -200px;
-  bottom: -300px;
-  background: rgba(232, 97, 60, 0.28);
-  filter: blur(80px);
 }
 .cta > * {
   position: relative;
@@ -2045,11 +1961,6 @@ section.band.hero {
     display: flex;
   }
 }
-@media (hover: none) {
-  .wy::before {
-    display: none;
-  }
-}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -2091,17 +2002,6 @@ section.band.hero {
   isolation: isolate;
   background: var(--surface);
   color: var(--ink);
-}
-#faq::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 640px;
-  height: 640px;
-  right: -220px;
-  top: -320px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(232, 97, 60, 0.12), transparent 65%);
 }
 .faq h2 {
   margin: 0 0 40px;

@@ -3,7 +3,7 @@
  * pages that don't load the homepage stylesheet (sitemap, service pages).
  */
 .cta {
-  background: linear-gradient(140deg, var(--night) 30%, #3a2018);
+  background: var(--night);
   color: #fff;
   border-radius: 28px;
   padding: 56px;
@@ -12,17 +12,6 @@
   gap: 48px;
   position: relative;
   overflow: hidden;
-}
-.cta::before {
-  content: "";
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  left: -200px;
-  bottom: -300px;
-  background: rgba(232, 97, 60, 0.28);
-  filter: blur(80px);
 }
 .cta > * {
   position: relative;

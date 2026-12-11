@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/ai-development-company-canada */
+/** Ported from https://www.mooglelabs.com/ai-development-company-canada. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -66,8 +66,8 @@ const page: ServicePageData = {
       kind: "intro",
       title: "Powering Progress with AI Services",
       paras: [
-        "MoogleLabs is a leading AI development company in Canada dedicated to helping businesses unlock the transformative power of Artificial Intelligence. The comprehensive suite of AI services we offer is designed to tackle your unique challenges and propel you towards success.",
-        "We have the best AI developers in Canada and this experienced team of engineers and data scientists work closely with you to understand your specific needs and craft custom AI solutions that streamline operations, enhance decision-making, and drive significant growth.",
+        "MoogleLabs is a leading AI development company in Canada dedicated to helping businesses make full use of Artificial Intelligence. The comprehensive suite of AI services we offer is designed to tackle your unique challenges and propel you towards success.",
+        "We have the best AI developers in Canada and this experienced team of engineers and data scientists work closely with you to understand your specific needs and craft custom AI solutions that simplify operations, enhance decision-making, and drive significant growth.",
         "Whether you're looking to automate repetitive tasks, gain deeper customer insights, or develop entirely new AI-powered products, MoogleLabs is your trusted partner in navigating the exciting frontier of artificial intelligence.",
       ],
     },
@@ -76,7 +76,7 @@ const page: ServicePageData = {
       tone: "soft",
       title: "AI Solutions Tailored for Your Needs",
       paras: [
-        "Empower your business with our comprehensive suite of AI services designed to address your unique challenges and unlock new possibilities",
+        "Equip your business with our comprehensive suite of AI services designed to address your unique challenges and open up new possibilities",
       ],
       button: "Hire AI Developers Now",
       items: [
@@ -86,11 +86,11 @@ const page: ServicePageData = {
         },
         {
           title: "Smart AI Assistants & Chatbot",
-          text: "Leverage the services of the top AI developers seamlessly integrate AI chatbots into your existing systems & elevate your customer service with intelligent virtual assistants & chatbots that provide 24/7 support, answer questions, & streamline interactions.",
+          text: "Use the services of the top AI developers to integrate AI chatbots into your existing systems & improve your customer service with intelligent virtual assistants & chatbots that provide 24/7 support, answer questions, & simplify interactions.",
         },
         {
           title: "Custom AI Development",
-          text: "Our team of experts collaborates with you to design and build bespoke AI solutions that seamlessly integrate with your existing systems and workflows.",
+          text: "Our team of experts collaborates with you to design and build custom AI solutions that integrate with your existing systems and workflows.",
         },
         {
           title: "Recommendation Engines",
@@ -102,11 +102,11 @@ const page: ServicePageData = {
         },
         {
           title: "Natural Language Processing (NLP)",
-          text: "Unlock the power of human language with NLP tools that analyze text data, identify sentiment, & enable powerful applications such as chatbots & intelligent automation.",
+          text: "Make full use of human language with NLP tools that analyze text data, identify sentiment, & enable powerful applications such as chatbots & intelligent automation.",
         },
         {
           title: "AI Chatbot Development",
-          text: "Empower your business with AI Chatbot Development. We specialize in crafting Interactive Chatbots with Intent and Tone Recognition, ensuring seamless Architecture, Integration, Deployment, & much more.",
+          text: "Equip your business with AI Chatbot Development. We specialize in crafting Interactive Chatbots with Intent and Tone Recognition, ensuring smooth Architecture, Integration, Deployment, & much more.",
         },
         {
           title: "Computer Vision",
@@ -114,11 +114,11 @@ const page: ServicePageData = {
         },
         {
           title: "AI Solutions for eCommerce",
-          text: "Elevate your eCommerce customer experiences with Recommendation System Development, User Data Analysis, User Profile Building, and Contextual Knowledge Incorporation for tailored shopping journeys.",
+          text: "Improve your eCommerce customer experiences with Recommendation System Development, User Data Analysis, User Profile Building, and Contextual Knowledge Incorporation for custom shopping journeys.",
         },
         {
           title: "Predictive Analysis",
-          text: "Experience the power of Predictive Analysis through Custom App Development. Harness Cloud-Based App Development for efficient Fraud Detection and Smart Forecasting solutions. Unlock business insights today.",
+          text: "Experience the power of Predictive Analysis through Custom App Development. Harness Cloud-Based App Development for efficient Fraud Detection and Smart Forecasting solutions. Get business insights today.",
         },
       ],
     },
@@ -134,11 +134,11 @@ const page: ServicePageData = {
       items: [
         {
           title: "AI Strategy",
-          text: "Our team of AI consultants will work closely with you to assess your business needs and develop a tailored AI strategy that aligns with your overall goals",
+          text: "Our team of AI consultants will work closely with you to assess your business needs and develop a custom AI strategy that aligns with your overall goals",
         },
         {
           title: "AI Technology Consulting",
-          text: "Leverage our expertise in AI technology to navigate the ever-evolving landscape and create a solid foundation for a future-proof AI strategy.",
+          text: "Use our expertise in AI technology to navigate the changing landscape and create a solid foundation for a lasting AI strategy.",
         },
         {
           title: "AI Development & Engineering",
@@ -281,11 +281,11 @@ const page: ServicePageData = {
     },
     {
       q: "What company is leading AI development?",
-      a: "The biggest companies in the world of AI are Microsoft, Apple, Alphabet, and NVIDIA. However, if you are looking to leverage the services of an AI development company as a small, medium, or enterprise-level business and need experts to create a viable solution for your specific pain point, getting in touch with MoogleLabs can help you reach the desired goal.",
+      a: "The biggest companies in the world of AI are Microsoft, Apple, Alphabet, and NVIDIA. However, if you are looking to use the services of an AI development company as a small, medium, or enterprise-level business and need experts to create a viable solution for your specific pain point, getting in touch with MoogleLabs can help you reach the desired goal.",
     },
     {
       q: "Is Canada leading in AI?",
-      a: "Pan-Canadian Artificial Intelligence Strategy is assisting the country in maintaining its position as a world leader in AI. MoogleLabs is among the top-rated AI development companies in Canada that offers state-of-the-art solutions for businesses that leverage their services.",
+      a: "Pan-Canadian Artificial Intelligence Strategy is assisting the country in maintaining its position as a world leader in AI. MoogleLabs is among the top-rated AI development companies in Canada that offers modern solutions for businesses that use their services.",
     },
     {
       q: "What are AI development services?",

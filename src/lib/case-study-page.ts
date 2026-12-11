@@ -93,7 +93,7 @@ export function caseStudyPage(cs: CaseStudy, similar: CaseStudySummary[] = []): 
     blocks.push({
       kind: "links",
       eyebrow: "More Work",
-      title: "Similar Case study",
+      title: "Similar Case Studies",
       items: similar.map((s) => ({
         title: text(s.title),
         text: text(s.shortDescription) || undefined,

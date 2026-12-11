@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/ai-chatbot-development */
+/** Ported from https://www.mooglelabs.com/ai-chatbot-development. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -67,12 +67,12 @@ const page: ServicePageData = {
       kind: "cards",
       title: "Our Offerings as the Best Chatbot Development Company",
       paras: [
-        "Leverage our suite of comprehensive AI chatbot development services to enhance customer engagement, streamline operations, and seamless integration with your existing business systems.",
+        "Use our suite of comprehensive AI chatbot development services to enhance customer engagement, simplify operations, and integrate with your existing business systems.",
       ],
       items: [
         {
           title: "Chatbot Consulting & Strategy",
-          text: "Our experts offer AI consulting services that include tailored guidance to design chatbot solutions aligned with your business goals, ensuring maximum impact and ROI.",
+          text: "Our experts offer AI consulting services that include custom guidance to design chatbot solutions aligned with your business goals, ensuring maximum impact and ROI.",
         },
         {
           title: "Conversational AI Design",
@@ -80,11 +80,11 @@ const page: ServicePageData = {
         },
         {
           title: "Conversational AI & Menu-Driven Bots",
-          text: "Leverage our experts to develop conversational generative AI solutions and menu-driven bots that engage users, enhance communication, and simplify customer decision-making.",
+          text: "Use our experts to develop conversational generative AI solutions and menu-driven bots that engage users, enhance communication, and simplify customer decision-making.",
         },
         {
           title: "Custom Chatbot Development",
-          text: "Our expertise as a leading chatbot development company enables us to build AI-powered chatbots that perform multiple tasks seamlessly while delivering an unparalleled user experience.",
+          text: "Our expertise as a leading chatbot development company enables us to build AI-powered chatbots that perform multiple tasks smoothly while delivering an unparalleled user experience.",
         },
         {
           title: "Virtual Agent Solutions",
@@ -92,7 +92,7 @@ const page: ServicePageData = {
         },
         {
           title: "GPT-Powered Chatbot Engineering",
-          text: "Utilizing cutting-edge technologies like GPT-4 and NLP solutions, our chatbot experts create intelligent chatbots that understand and respond effectively to complex user queries.",
+          text: "Utilizing advanced technologies like GPT-4 and NLP solutions, our chatbot experts create intelligent chatbots that understand and respond effectively to complex user queries.",
         },
         {
           title: "Custom AI Voicebot Assistants",
@@ -112,15 +112,15 @@ const page: ServicePageData = {
         },
         {
           title: "CRM/ERP/CM Bot Solutions",
-          text: "As a custom chatbot development company, we leverage APIs to fetch data from CRM, ERP, and CM systems and build powerful chatbots that simplify business operations.",
+          text: "As a custom chatbot development company, we use APIs to fetch data from CRM, ERP, and CM systems and build powerful chatbots that simplify business operations.",
         },
         {
           title: "Workflow Automation & Smart Transaction Bots",
-          text: "Our bots assist with enterprise workflow automation solutions by automating repetitive tasks and facilitating secure, efficient transactions to streamline business processes.",
+          text: "Our bots assist with enterprise workflow automation solutions by automating repetitive tasks and facilitating secure, efficient transactions to simplify business processes.",
         },
         {
           title: "Chatbot Integration & Deployment",
-          text: "In addition to delivering top-notch chatbot app development services, we integrate chatbots across mobile apps, databases, websites, and other platforms to improve efficiency and productivity.",
+          text: "In addition to delivering high-quality chatbot app development services, we integrate chatbots across mobile apps, databases, websites, and other platforms to improve efficiency and productivity.",
         },
         {
           title: "Maintenance & Optimization",
@@ -139,7 +139,7 @@ const page: ServicePageData = {
       items: [
         {
           title: "Proven Expertise in AI",
-          text: "We're at the forefront of AI solutions, employing cutting-edge machine learning and natural language processing frameworks to build intelligent chatbots.",
+          text: "We're among the leaders in AI solutions, employing advanced machine learning and natural language processing frameworks to build intelligent chatbots.",
         },
         {
           title: "Custom Solutions Tailored to Your Needs",
@@ -147,7 +147,7 @@ const page: ServicePageData = {
         },
         {
           title: "Effortless Integration",
-          text: "Our chatbots seamlessly integrate with your existing systems, databases, and platforms, enhancing efficiency and data flow across your organization.",
+          text: "Our chatbots integrate with your existing systems, databases, and platforms, enhancing efficiency and data flow across your organization.",
         },
         {
           title: "Collaborative Partnership",
@@ -169,7 +169,7 @@ const page: ServicePageData = {
       items: [
         {
           title: "Aware Responses",
-          text: "Our chatbots leverage NLP to excel in understanding context across multiple languages. It adeptly senses user intents & offers insightful suggestions to confirm those intentions.",
+          text: "Our chatbots use NLP to excel in understanding context across multiple languages. It adeptly senses user intents & offers insightful suggestions to confirm those intentions.",
         },
         {
           title: "Omnichannel Integration",
@@ -177,7 +177,7 @@ const page: ServicePageData = {
         },
         {
           title: "Multilingual Reach",
-          text: "The multilingual capabilities of our chatbots empower your business to expand into new markets and engage with a global audience. It facilitates effective cross-language communication for improved brand influence.",
+          text: "The multilingual capabilities of our chatbots enable your business to expand into new markets and engage with a global audience. It facilitates effective cross-language communication for improved brand influence.",
         },
         {
           title: "Fortified Security",
@@ -246,7 +246,7 @@ const page: ServicePageData = {
     },
     {
       q: "Can you customize chatbots to match our brand and requirements?",
-      a: "Absolutely! Our chatbots are highly customizable. We work closely with you to ensure your chatbot aligns with your brand identity, voice, and specific requirements, offering a tailored solution.",
+      a: "Absolutely! Our chatbots are highly customizable. We work closely with you to ensure your chatbot aligns with your brand identity, voice, and specific requirements, offering a custom solution.",
     },
     {
       q: "How do AI chatbots improve Customer support?",

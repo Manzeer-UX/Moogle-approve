@@ -311,7 +311,8 @@ function BlockView({ block, id, live }: { block: Block; id: string; live: LiveDa
           </ul>
         )}
         {block.kind === "table" && (
-          <div className="svc-table-w">
+          // Scrolls sideways on small screens: focusable and named, so it can be scrolled by keyboard.
+          <div className="svc-table-w" tabIndex={0} role="region" aria-label={`${block.title}: table`}>
             <table className="svc-table">
               <thead>
                 <tr>

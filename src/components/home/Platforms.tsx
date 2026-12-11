@@ -1,5 +1,5 @@
-import { Fragment, type CSSProperties } from "react";
-import { DEVFORGE_INNER, DEVFORGE_OUTER, PRISM_CHIPS, PRISM_TRACE, STACK } from "@/lib/content";
+import type { CSSProperties } from "react";
+import { DEVFORGE_INNER, DEVFORGE_OUTER, PRISM_CHIPS, PRISM_TRACE } from "@/lib/content";
 import { EXTERNAL, newTab, pageHref } from "@/lib/routes";
 import { PrismTrace } from "./PrismTrace";
 
@@ -13,28 +13,18 @@ export function Platforms() {
   return (
     <section className="band" id="platforms">
       <div className="in">
-        <div className="eyebrow">End-to-End Enterprise Delivery</div>
-        <h2>One unified team across the full enterprise AI lifecycle.</h2>
-        <p className="lede">One team across the whole AI stack, backed by our own platform and product suite.</p>
-        <div className="stack">
-          {STACK.map((s, i) => (
-            <Fragment key={s}>
-              {i > 0 && <i aria-hidden="true">+</i>}
-              <span>{s}</span>
-            </Fragment>
-          ))}
-        </div>
+        <h2>Built on our own platform and products</h2>
+        <p className="lede">
+          One team across AI, data, engineering, cloud, security, governance and automation, backed by PRISM AI and the{" "}
+          {DEVFORGE_INNER.length + DEVFORGE_OUTER.length} DevForge.ai products we run in production.
+        </p>
 
         <div className="ptop">
           <div className="pl hl">
             <span className="own">Our platform</span>
             <b>PRISM AI</b>
             <p>Our AI observability and governance platform. See and control every AI system in one place.</p>
-            <div className="chips">
-              {PRISM_CHIPS.map((c) => (
-                <span key={c}>{c}</span>
-              ))}
-            </div>
+            <p className="pl-feats">{PRISM_CHIPS.join(" · ")}</p>
             <PrismTrace rows={PRISM_TRACE} />
             <a href={pageHref("ai-security-governance", "#prism")}>See PRISM AI in action &#8594;</a>
           </div>

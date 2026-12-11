@@ -13,14 +13,14 @@ import "./home.css";
 export default function HomePage() {
   return (
     <>
-      <main id="main">
+      <main id="main" className="home">
         <Hero />
-        <Capabilities />
         <Work />
         <Platforms />
+        <Capabilities />
         <Lifecycle />
-        <Why />
         <OperatingModel />
+        <Why />
         <Faq />
         <Talk />
       </main>

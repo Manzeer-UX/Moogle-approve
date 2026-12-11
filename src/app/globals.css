@@ -11,10 +11,26 @@
   --card: #ffffff;
   --ink: #16141a;
   --ink-2: #55505c;
-  --ink-3: #8c8590;
+  /* Muted text: 5.6:1 on white and at least 4.8:1 on every tinted surface (WCAG 1.4.3). */
+  --ink-3: #6b6570;
   --line: #ece6df;
-  --accent: #e8613c;
+  /* The brand colour: solid fills, links and selected states. No gradients, no coloured glows. */
+  --accent: #b9401d;
   --accent-soft: #fdeee8;
+  /*
+   * Text-safe partners of the brand colours. The brand orange is 3.4:1 on white: fine for fills,
+   * icons and large headings, too light for small text. Use these for text (>= 4.7:1 on white and
+   * on every *-soft tint); a dark surface sets its own lighter values (see "Dark surfaces" in
+   * each template stylesheet).
+   */
+  --accent-ink: #b9401d;
+  --orange-ink: #96560a;
+  --green-ink: #2a7354;
+  --bad-ink: #bf352a;
+  /* Text and icons on a brand fill (white is 5.9:1 on #b9401d). */
+  --on-accent: #fff;
+  /* The edge of a text field: 4.1:1 on white, so the field can be seen (WCAG 1.4.11 asks for 3:1). */
+  --field-line: #807a85;
   --violet: #8b3f8f;
   --violet-soft: #f6eaf6;
   --green: #2e7d5b;
@@ -26,9 +42,13 @@
   --night-2: #24212b;
   --night-ink: #cfc9d2;
   --night-line: rgba(255, 255, 255, 0.12);
-  --grad: linear-gradient(95deg, #e8613c 0%, #ef7d3a 45%, #f2a93b 100%);
-  --f: var(--font-jakarta), "Plus Jakarta Sans", Inter, "Segoe UI", system-ui, sans-serif;
-  --mono: var(--font-mono), "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  /* Former gradient tokens, kept so existing rules resolve: now the flat brand colour and ink. */
+  --grad: #b9401d;
+  --grad-text: #16141a;
+  --f: var(--font-sans), Archivo, "Segoe UI", system-ui, sans-serif;
+  /* Labels use the text face; the coding face (--code) is only for code and numeric data. */
+  --mono: var(--f);
+  --code: var(--font-mono), "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
   --shadow: 0 1px 2px rgba(22, 20, 26, 0.04), 0 12px 32px rgba(22, 20, 26, 0.07);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* Type scale, shared by every page. H1 is the homepage hero size: it also follows the screen
@@ -62,6 +82,9 @@ body {
   font-family: var(--f);
   font-size: 16px;
   line-height: 1.55;
+  /* A word too long for its line breaks instead of running out of its container (large
+     headings on small phones, or with a visitor's own text-spacing settings: WCAG 1.4.12). */
+  overflow-wrap: break-word;
 }
 /* iOS notch: keep the area above the sticky header white */
 body::before {
@@ -105,11 +128,8 @@ section.band {
   padding-block: 96px;
 }
 .eyebrow {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--ink-3);
 }
 h1,
@@ -117,12 +137,13 @@ h2,
 h3 {
   margin: 0;
   text-wrap: balance;
-  font-weight: 800;
+  font-weight: 700;
+  font-variation-settings: "wdth" 88;
 }
 h2 {
   font-size: var(--fs-h2);
   line-height: 1.06;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   margin-top: 10px;
 }
 p {
@@ -134,28 +155,25 @@ p {
   margin: 14px 0 0;
   max-width: 62ch;
 }
+/* former gradient words: plain text now */
 .grad {
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
 }
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   background: var(--grad);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 700;
   padding: 14px 22px;
   border-radius: 12px;
   white-space: nowrap;
-  transition: transform 0.15s, box-shadow 0.15s;
-  box-shadow: 0 6px 16px rgba(232, 97, 60, 0.22);
+  transition: transform 0.15s, background-color 0.15s;
 }
 .btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 26px rgba(232, 97, 60, 0.32);
+  background: #9c3517;
 }
 .btn.light {
   background: var(--card);
@@ -316,18 +334,17 @@ p {
   align-items: center;
   gap: 8px;
   background: var(--grad);
-  color: #fff !important;
+  color: var(--on-accent) !important;
   font-weight: 700;
   font-size: 14px;
   padding: 11px 18px;
   border-radius: 11px;
   white-space: nowrap;
-  box-shadow: 0 6px 16px rgba(232, 97, 60, 0.22);
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform 0.15s, background-color 0.15s;
 }
 .sx-cta:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(232, 97, 60, 0.3);
+  background: #9c3517;
 }
 .sx-mega {
   position: absolute;
@@ -363,10 +380,8 @@ p {
 .sx-gh {
   margin: 0 0 10px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 .sx-it {
@@ -417,21 +432,9 @@ p {
   position: relative;
   overflow: hidden;
 }
-.sx-promo::after {
-  content: "";
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  right: -80px;
-  bottom: -110px;
-  background: radial-gradient(circle, rgba(242, 169, 59, 0.55), transparent 65%);
-}
 .sx-promo small {
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  font-size: 13px;
   color: #f6b48f;
 }
 .sx-promo b {
@@ -509,7 +512,7 @@ p {
 .sx-ch small {
   display: block;
   font-size: 12.5px;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
   margin-top: 3px;
 }
@@ -549,7 +552,7 @@ p {
   width: 100%;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #e8613c, #f2a93b);
+  background: var(--accent);
   pointer-events: none;
 }
 
@@ -557,7 +560,10 @@ p {
 .sx-foot {
   background: #fff;
   border-top: 1px solid var(--line);
-  padding: 56px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px));
+  /* --cookie-reserve is set while the cookie banner is open (ConsentManager): the page then ends
+     with room for the banner, so the footer's last lines can be scrolled clear of it. */
+  padding: 56px max(16px, env(safe-area-inset-right, 0px)) calc(40px + var(--cookie-reserve, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
   color: var(--ink);
 }
 .sx-foot-top {
@@ -580,23 +586,23 @@ p {
 .nl-form input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   border-radius: 10px;
   background: var(--bg);
   color: var(--ink);
   font: inherit;
   font-size: 14px;
 }
+/* Keyboard focus keeps the site's focus ring (the global :focus-visible outline). */
 .nl-form input:focus {
-  outline: none;
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
 }
 .nl-form button {
   padding: 10px 16px;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(90deg, #e8613c, #f2a93b);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -646,11 +652,9 @@ p {
 .sx-foot h2 {
   margin: 0 0 12px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.55;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 .sx-foot ul {
@@ -665,7 +669,7 @@ p {
   color: var(--ink);
 }
 .sx-foot a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 /* office addresses: one column per country, under the link columns */
 .sx-foot-off {
@@ -720,6 +724,14 @@ p {
   font-size: 13px;
   color: var(--ink-3);
 }
+/* The floating chat buttons sit over the page's bottom-right corner, where this row ends and
+   can't be scrolled clear of them: keep its text out from under them. Wide screens have the
+   room in their side margin. */
+@media (max-width: 1400px) {
+  .sx-foot-b {
+    padding-right: 72px;
+  }
+}
 
 /* ---------- floating WhatsApp button (above the header, below the mobile menu and consent banner) ---------- */
 /* Stacked above the Tawk.to chat bubble, which sits at the bottom-right corner (≈64px, 20px in). */
@@ -760,19 +772,30 @@ p {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: linear-gradient(135deg, #e8613c, #f2a93b);
-  color: #fff;
-  box-shadow: 0 6px 20px rgba(232, 97, 60, 0.35);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 6px 20px rgba(22, 20, 26, 0.18);
   cursor: pointer;
   transition: transform 0.2s var(--ease), box-shadow 0.2s;
 }
 .chat-float:hover {
   transform: scale(1.06);
-  box-shadow: 0 8px 26px rgba(232, 97, 60, 0.45);
+  box-shadow: 0 8px 26px rgba(22, 20, 26, 0.24);
 }
 .chat-float:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
+}
+/* On narrow screens the cookie banner spans the bottom of the screen and covered both floating
+   buttons completely, also while one of them had keyboard focus (WCAG 2.4.11). While the banner is
+   open they now sit just above it. Moved with `translate`, not `bottom`, so the move is not
+   counted as a layout shift. --cookie-reserve is the banner's height plus a gap (ConsentManager);
+   it is unset when the banner is closed. */
+@media (max-width: 560px) {
+  .wa-float,
+  .chat-float {
+    translate: 0 calc(-1 * var(--cookie-reserve, 0px));
+  }
 }
 .chat-badge {
   position: absolute;
@@ -904,7 +927,7 @@ p {
   .sx-drawer summary:hover,
   .sx-dl a:hover,
   .sx-plain:hover {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
   .sx-foot-in,
   .sx-foot-off ul {
@@ -929,6 +952,18 @@ p {
   }
 }
 
+/* ---------- forced colours (Windows High Contrast) ---------- */
+/* Gradient and shadow fills are dropped there, so filled buttons get a real edge. */
+@media (forced-colors: active) {
+  .btn,
+  .sx-cta,
+  .nl-form button,
+  .chat-float,
+  .wa-float {
+    border: 1px solid ButtonText;
+  }
+}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -947,9 +982,68 @@ p {
    skips their layout and paint until they are scrolled near, which cuts the first layout and
    the relayout when web fonts arrive. The intrinsic size is a placeholder for the scrollbar;
    `auto` remembers each section's real height once it has been rendered. */
-main > section:not(:first-child),
-main > .pg > section:not(:first-child),
+main > section ~ section,
+main > .pg > section ~ section,
+main > .svc-case > section ~ section,
 .sx-foot {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
+}
+/* "A section after another section", not ":not(:first-child)": a page's JSON-LD <script> can be
+   the first child of <main>, which used to defer the hero itself (the LCP element) on service,
+   blog and case-study pages. Pages with a short hero show their main content in the first screen
+   (the article, the card list, the form), so that section renders normally too. */
+main > section:is(.blog-main, #articles, #case-studies, #testimonials, .smp-body, .ct-form) {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
+/* Dark surfaces: muted, accent and status text use the lighter values that stay readable on dark. */
+.sx-promo {
+  --ink-3:#b5aeb9;
+  --accent-ink:#f4966f;
+  --orange-ink:#f2a93b;
+  --green-ink:#5fe0ad;
+  --bad-ink:#ff8a7a;
+  --grad-text:var(--grad);
+}
+
+/* ---------- 404 page (components/layout/NotFoundContent) ---------- */
+/* Kept here, not in a stylesheet of its own: the 404 boundary belongs to the root layout, so a
+   separate file was requested on every page of the site just in case a 404 was shown. */
+section.band.nf {
+  padding-block: 88px 104px;
+}
+.nf h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  margin-top: 12px;
+}
+.nf-links {
+  list-style: none;
+  margin: 28px 0 32px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+.nf-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* 44px tall: a comfortable touch target (WCAG 2.5.8 asks for 24px at minimum). */
+  min-block-size: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  font-weight: 700;
+  transition: border-color 0.15s;
+}
+.nf-links a:hover {
+  border-color: var(--ink);
+}
+@media (max-width: 640px) {
+  section.band.nf {
+    padding-block: 56px 72px;
+  }
 }

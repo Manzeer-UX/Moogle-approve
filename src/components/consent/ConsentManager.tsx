@@ -17,6 +17,11 @@ const ESSENTIAL_ONLY: ConsentChoice = { essential: true, analytics: false, marke
  *    see the banner. A cached copy covers the backend being unreachable.
  *  - A choice is saved to the backend first and only applied once it is confirmed.
  *  - Page views and CTA clicks are sent only with analytics consent.
+ *
+ * Keyboard and screen-reader use: the banner is the first thing after the skip link in the page
+ * (see app/layout.tsx), so it is reached, and can be answered, before the content it covers. While
+ * it is open the page keeps focused elements clear of it. Opened from the footer's "Cookie
+ * settings", it takes focus, Escape closes it, and focus goes back to that link afterwards.
  */
 export function ConsentManager() {
   const id = useId();
@@ -27,6 +32,9 @@ export function ConsentManager() {
   const [draft, setDraft] = useState({ analytics: false, marketing: false });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const dialog = useRef<HTMLElement>(null);
+  /** The control that opened the settings (the footer link): focus returns to it on close. */
+  const opener = useRef<HTMLElement | null>(null);
 
   // Restore the saved choice; show the banner to new visitors.
   useEffect(() => {
@@ -51,6 +59,7 @@ export function ConsentManager() {
   // The footer's "Cookie settings" link.
   useEffect(() => {
     const show = () => {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setDraft({ analytics: !!consent?.analytics, marketing: !!consent?.marketing });
       setCustom(true);
       setError(null);
@@ -59,6 +68,42 @@ export function ConsentManager() {
     window.addEventListener(OPEN_COOKIE_SETTINGS, show);
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, show);
   }, [consent]);
+
+  // Opened on request (not the first-visit banner): move focus into it.
+  useEffect(() => {
+    if (open && opener.current) dialog.current?.focus();
+  }, [open]);
+
+  // While the banner is open, keep whatever gets keyboard focus from ending up underneath it
+  // (WCAG 2.4.11): the browser scrolls a focused element clear of the scroll padding, and the
+  // footer reserves the same room (--cookie-reserve, see globals.css) so the last lines of the
+  // page can be scrolled above the banner too.
+  useEffect(() => {
+    const el = dialog.current;
+    if (!open || !el) return;
+    const root = document.documentElement;
+    const sync = () => {
+      const reserve = `${Math.ceil(el.getBoundingClientRect().height) + 32}px`;
+      root.style.scrollPaddingBottom = reserve;
+      root.style.setProperty("--cookie-reserve", reserve);
+    };
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.scrollPaddingBottom = "";
+      root.style.removeProperty("--cookie-reserve");
+    };
+  }, [open, custom]);
+
+  /** Closes the banner and puts focus back where it came from (the footer link), if anywhere. */
+  const close = () => {
+    setOpen(false);
+    setCustom(false);
+    opener.current?.focus();
+    opener.current = null;
+  };
 
   // Page views, once per page (also on client-side navigation).
   const lastView = useRef<string | null>(null);
@@ -86,8 +131,7 @@ export function ConsentManager() {
       setVisitorId(await saveConsent(getVisitorId(), choice));
       cacheConsent(choice);
       setConsent(choice);
-      setOpen(false);
-      setCustom(false);
+      close();
     } catch {
       setError("We couldn't save your choice. Please try again.");
     } finally {
@@ -98,7 +142,17 @@ export function ConsentManager() {
   if (!open) return null;
 
   return (
-    <section className="cookie" role="dialog" aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`} data-no-track>
+    <section
+      ref={dialog}
+      className="cookie"
+      role="dialog"
+      aria-labelledby={`${id}-t`}
+      aria-describedby={`${id}-d`}
+      tabIndex={-1}
+      data-no-track
+      // Escape closes it only when a choice already exists (the visitor is reviewing settings).
+      onKeyDown={(e) => e.key === "Escape" && consent && !saving && close()}
+    >
       <h2 id={`${id}-t`}>Your privacy</h2>
       <p id={`${id}-d`}>
         We use essential cookies to run this site. With your permission we also use analytics cookies to understand how it is

@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 export interface PickerItem {
   href: string;
   question: string;
-  tone: string;
   icon: ReactNode;
 }
 
@@ -58,16 +57,13 @@ export function ChallengePicker({ title, hint, items }: { title: string; hint: s
     >
       <div className="pk-h">
         <b id="pick-title">{title}</b>
-        <span className="pk-live">
-          <i aria-hidden="true" />
-          {hint}
-        </span>
+        <span className="pk-live">{hint}</span>
       </div>
       <ul className="pk-list">
         {items.map((item, i) => (
           <li key={item.href}>
             <a className={i === active ? "pk on" : "pk"} href={item.href}>
-              <span className={`pk-i c-${item.tone}`}>{item.icon}</span>
+              <span className="pk-i">{item.icon}</span>
               <b>{item.question}</b>
               <span className="pk-a" aria-hidden="true">
                 &#8594;

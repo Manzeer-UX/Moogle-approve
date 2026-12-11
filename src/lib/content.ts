@@ -405,7 +405,7 @@ export const DIFFERENTIATORS: Differentiator[] = [
     icon: "rocket",
     tone: "d",
     title: "PoC-to-production ownership",
-    text: "We bridge the gap between experimental prototypes and dependable, mission-critical systems.",
+    text: "We stay after the prototype: data ingestion, MLOps deployment pipelines, automated testing and fallback routing are built alongside the model.",
     short: "We stay through the hard part",
   },
   {

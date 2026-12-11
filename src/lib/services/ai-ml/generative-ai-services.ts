@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/generative-ai-services */
+/** Ported from https://www.mooglelabs.com/generative-ai-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -67,7 +67,7 @@ const page: ServicePageData = {
       title: "Generative AI Solutions",
       paras: [
         "Harness Generative AI Solutions for Massive Competitive Advantage",
-        "The possibilities and capabilities of generative AI development services are making waves across industries. Advanced algorithms combined with efficient deep learning services enable development of generative AI solutions customized to your needs. It’s about time you leverage the benefits of generative AI for an unmatched competitive edge.",
+        "The possibilities and capabilities of generative AI development services are making waves across industries. Advanced algorithms combined with efficient deep learning services enable development of generative AI solutions customized to your needs. It’s about time you use the benefits of generative AI for an unmatched competitive edge.",
         "Partner with us to experience excellence and quality generative AI services.",
       ],
     },
@@ -75,11 +75,11 @@ const page: ServicePageData = {
       kind: "cards",
       tone: "soft",
       title: "Our Offerings as a Top Generative AI Development Company",
-      paras: ["MoogleLabs takes great pride in our expertise as a one-stop destination for top-notch generative AI services."],
+      paras: ["MoogleLabs takes great pride in our expertise as a single source for high-quality generative AI services."],
       items: [
         {
           title: "Generative AI Consulting",
-          text: "Our team of AI experts will work closely with you to craft the best strategy for generative AI technology adoption, keeping your specific use case in mind. We leverage our technical know-how and the latest generative AI models to ensure continuous progress and impactful outcomes.",
+          text: "Our team of AI experts will work closely with you to craft the best strategy for generative AI technology adoption, keeping your specific use case in mind. We use our technical know-how and the latest generative AI models to ensure continuous progress and impactful outcomes.",
         },
         {
           title: "Business Analysis",
@@ -87,7 +87,7 @@ const page: ServicePageData = {
         },
         {
           title: "Large Language Model Development",
-          text: "We specialize in building and customizing large language models (LLMs) tailored to your business requirements. Our team designs high-performance LLMs capable of understanding and generating human-like text, enabling advanced applications such as chatbots, content generation, and automated workflows.",
+          text: "We specialize in building and customizing large language models (LLMs) suited to your business requirements. Our team designs high-performance LLMs capable of understanding and generating human-like text, enabling advanced applications such as chatbots, content generation, and automated workflows.",
         },
         {
           title: "AI Model Fine-Tuning",
@@ -99,7 +99,7 @@ const page: ServicePageData = {
         },
         {
           title: "Generative AI Solutions",
-          text: "Our suite of generative AI services includes development using foundational models and seamless integration into your existing business processes. Building on cutting-edge AI models, we create innovative, intelligent systems that drive business value.",
+          text: "Our suite of generative AI services includes development using foundational models and smooth integration into your existing business processes. Building on advanced AI models, we create innovative, intelligent systems that drive business value.",
         },
         {
           title: "RAG (Retrieval-Augmented Generation)",
@@ -107,7 +107,7 @@ const page: ServicePageData = {
         },
         {
           title: "Multimodal Fusion Pipelines",
-          text: "Leverage our expertise in developing multimodal fusion pipelines that integrate diverse data types, such as text, images, and audio, into cohesive AI solutions. These pipelines enable richer, more versatile applications, from enhanced content creation to advanced analytics.",
+          text: "Use our expertise in developing multimodal fusion pipelines that integrate diverse data types, such as text, images, and audio, into cohesive AI solutions. These pipelines enable richer, more versatile applications, from enhanced content creation to advanced analytics.",
         },
         {
           title: "Generative AI Replication",
@@ -115,11 +115,11 @@ const page: ServicePageData = {
         },
         {
           title: "Generative AI Integration & Deployment",
-          text: "Seamlessly integrate generative AI solutions into your existing tech infrastructure to streamline internal workflows and enhance customer-facing systems. As a leading generative AI solutions provider, we ensure a smooth transition with minimal disruption for a seamless experience.",
+          text: "Integrate generative AI solutions into your existing tech infrastructure to simplify internal workflows and enhance customer-facing systems. As a leading generative AI solutions provider, we ensure a smooth transition with minimal disruption for a smooth experience.",
         },
         {
           title: "Upgrade & Maintenance",
-          text: "Our commitment extends beyond deployment. We provide ongoing maintenance and upgrades to keep your generative AI solutions aligned with the ever-evolving digital landscape, ensuring long-term performance and relevance.",
+          text: "Our commitment extends beyond deployment. We provide ongoing maintenance and upgrades to keep your generative AI solutions aligned with the changing digital landscape, ensuring long-term performance and relevance.",
         },
       ],
     },
@@ -131,15 +131,15 @@ const page: ServicePageData = {
       items: [
         {
           title: "Better Automation",
-          text: "Our generative AI solutions bring enhanced automation to your processes, streamlining tasks, reducing manual labor, and optimizing operations for efficiency and speed.",
+          text: "Our generative AI solutions bring enhanced automation to your processes, simplifying tasks, reducing manual labor, and optimizing operations for efficiency and speed.",
         },
         {
           title: "Enhanced Productivity",
-          text: "By harnessing the capabilities of generative AI technology, we empower your team to achieve more in less time, freeing resources to focus on high-value tasks and creative endeavors.",
+          text: "By harnessing the capabilities of generative AI technology, we enable your team to achieve more in less time, freeing resources to focus on high-value tasks and creative endeavors.",
         },
         {
           title: "Innovative Solutions",
-          text: "MoogleLabs fosters a culture of innovation, delivering cutting-edge GenAI development services that unlock new possibilities and drive your organization's progress.",
+          text: "MoogleLabs fosters a culture of innovation, delivering advanced GenAI development services that open up new possibilities and drive your organization's progress.",
         },
         {
           title: "Unparalleled Cost Savings",
@@ -151,7 +151,7 @@ const page: ServicePageData = {
         },
         {
           title: "Security & Confidentiality",
-          text: "Your data and intellectual property are of utmost importance. MoogleLabs prioritizes robust security measures and confidentiality safeguards to protect your assets and information.",
+          text: "Your data and intellectual property are of utmost importance. MoogleLabs prioritizes strong security measures and confidentiality safeguards to protect your assets and information.",
         },
       ],
     },
@@ -159,7 +159,7 @@ const page: ServicePageData = {
       kind: "cards",
       title: "Generative AI Services that Leverage Best-Performing AI Models",
       paras: [
-        "At MoogleLabs, we use cutting-edge AI models to deliver exceptional solutions tailored to your business needs. Our expertise spans a diverse range of industry-leading models, ensuring flexibility, performance, and innovation.",
+        "At MoogleLabs, we use advanced AI models to deliver exceptional solutions suited to your business needs. Our expertise spans a diverse range of industry-leading models, ensuring flexibility, performance, and innovation.",
       ],
       items: [
         {
@@ -176,15 +176,15 @@ const page: ServicePageData = {
         },
         {
           title: "Mistral",
-          text: "We leverage Mistral’s open-weight LLMs, such as Mixtral and Mistral 7B, to build lightweight, high-speed models that run efficiently on edge devices or private cloud infrastructure, enabling custom LLM deployment with data sovereignty and low latency.",
+          text: "We use Mistral’s open-weight LLMs, such as Mixtral and Mistral 7B, to build lightweight, high-speed models that run efficiently on edge devices or private cloud infrastructure, enabling custom LLM deployment with data sovereignty and low latency.",
         },
         {
           title: "LLaMA 3",
-          text: "Meta’s LLaMA 3 offers a robust open-source foundation for developing domain-specific language models, including AI copilots, smart documentation assistants, and autonomous agents tailored to internal business logic and private datasets.",
+          text: "Meta’s LLaMA 3 offers a reliable open-source foundation for developing domain-specific language models, including AI copilots, smart documentation assistants, and autonomous agents suited to internal business logic and private datasets.",
         },
         {
           title: "DALL·E 3",
-          text: "DALL·E 3 has inpainting capabilities to generate high-fidelity images from textual prompts—perfect for branding, storyboarding, digital marketing, and content creation. It integrates seamlessly with GPT-4 for iterative prompt refinement.",
+          text: "DALL·E 3 has inpainting capabilities to generate high-fidelity images from textual prompts—perfect for branding, storyboarding, digital marketing, and content creation. It integrates with GPT-4 for iterative prompt refinement.",
         },
         {
           title: "Stable Diffusion XL",
@@ -243,7 +243,7 @@ const page: ServicePageData = {
     },
     {
       q: "Can you integrate generative AI into existing systems or applications?",
-      a: "We have extensive experience seamlessly integrating generative AI development solutions into existing systems and applications, ensuring minimal disruption and maximum benefits.",
+      a: "We have extensive experience integrating generative AI development solutions into existing systems and applications, ensuring minimal disruption and maximum benefits.",
     },
     {
       q: "How long does developing a generative AI solution with MoogleLabs typically take?",

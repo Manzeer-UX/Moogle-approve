@@ -19,7 +19,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const cs = await getCaseStudy((await params).slug);
-  if (!cs) return {};
+  // The 404 page for a missing case study is rendered in the browser, which takes its title from here.
+  if (!cs) return { title: "Page not found" };
   return seoMetadata(cs, {
     title: cs.title.trim(),
     description: cs.shortDescription ?? "",

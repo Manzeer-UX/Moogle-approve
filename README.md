@@ -172,12 +172,52 @@ hero has the same height to the pixel. Deliberate differences:
   picker hard-coded white, which made dark mode unreadable. The client asked for white backgrounds,
   so this build is light-only.
 
+## Accessibility (WCAG 2.2 AA) and how it is kept
+
+A full audit in December 2026 fixed the items below. They are the things to keep intact when
+editing styles or content.
+
+- **Text colours come from "ink" tokens.** Brand orange, amber and green are for fills, borders and
+  icons. As text they are too light, so text uses `--accent-ink`, `--orange-ink`, `--green-ink`,
+  `--bad-ink` and `--ink-3` (in `globals.css`), which reach 4.5:1 on every light surface. Dark
+  sections redefine the same tokens with lighter values (search for "Dark surfaces" in the
+  stylesheets), so a component only ever writes `color: var(--accent-ink)`.
+- **Buttons on the orange gradient have dark labels** (`--on-accent`); white failed contrast.
+  Gradient headline text uses the deeper `--grad-text`.
+- **Form fields** have a visible border (`--field-line`), keep the focus ring, mark required fields,
+  tie each error to its field and move focus to the first invalid field.
+- **Article HTML from the CMS** is cleaned in `src/lib/api/server/html.ts`: every image gets an
+  alt attribute, image-only links are named after their destination, heading levels are repaired
+  with `aria-level`, an all-bold first table row becomes header cells, relative links are resolved.
+- **Inner pages' ported HTML** is post-processed in `src/components/inner/accessible-html.ts`
+  (table roles for the comparison grids, named scroll regions for wide tables, hidden decorative
+  icons). The HTML files themselves stay as ported.
+- **Cookie banner:** first in keyboard order; while it is open the footer reserves room for it
+  (`--cookie-reserve`), so nothing at the end of the page is stuck underneath.
+- **Small screens:** nothing is cut off or scrolls sideways at 320 px; long words break instead of
+  overflowing; the contact form never grows wider than its panel.
+
+Not covered, by decision or because it needs content:
+
+- **Looping animations have no on-page pause control** (logo strip, hero graphics, challenge
+  picker). They stop under the device's "reduce motion" setting, and the picker pauses on hover and
+  focus. WCAG 2.2.2 asks for a control on the page; adding one was declined, so those pages do not
+  meet that criterion.
+- Images in older articles have no alt text in the CMS (they are marked decorative rather than
+  read out as file names), and a few article banners are pictures of text.
+
 ## Before going live
 
-- The contact form only shows a thank-you message, as on the original. Wire `onSubmit` in
-  `src/components/home/ContactForm.tsx` to your CRM, an API route or a form service.
-- The "Work" section and client names are the original placeholders (`[Client name]`, `[x]%`, ...).
-- Impeccable's review checklist would flag a few things kept here for fidelity: grey text
-  (`--ink-3`) and orange-on-tint labels below WCAG AA contrast, gradient headline text, the eyebrow
-  pill, the pulsing dot and the auto-scrolling marquee.
-"# new-moogle" 
+- **Placeholder content.** Twelve inner pages still show draft placeholders: bracketed values such
+  as `[x]%`, `[Client name]` and `[Name, title, company]`, plus editor notes ("Sample · replace",
+  "Replace names with logos once each client approves.", "Placeholder figures. Replace with
+  results from approved client work."). They need real, approved content, or their blocks hidden.
+- **Backend content** (not fixable in this repository): two blog authors point at avatar files
+  that do not exist; three older posts use images that only exist on the old live site; 68 posts
+  link to five old pages that need redirect rules (`/artificial-intelligence-services`,
+  `/devops-solutions`, `/mlops-services`, `/data-analytics`, `/ai-consulting-services-company`).
+- **Forms send real e-mail.** Contact, consultation and newsletter forms post to the backend
+  (`BACKEND_URL`), which e-mails the team and writes to its database. Check the recipients in the
+  backend's environment before pointing a public build at it.
+- **`BACKEND_URL` must include the backend's base path** (`/moogleadmin`); without it every
+  proxied `/api/*` request returns 404.

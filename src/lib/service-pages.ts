@@ -1,6 +1,7 @@
 /**
  * Service pages under Sitemap → Services → Smart App Development, ported from mooglelabs.com.
- * Copy is taken verbatim from the live pages; layout and styling are this site's own
+ * Copy was ported from the live pages (body text reworded on 2026-12-11, see service-types.ts);
+ * layout and styling are this site's own
  * (components/service/ServicePage.tsx, app/(services)/service.css). The shared "Case Studies"
  * block (`kind: "cases"`) and "Insights" come from lib/case-studies.ts. The live contact form is
  * replaced by our own #talk section, and every button points to it.
@@ -123,7 +124,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Seamless Upgrades & Maintenance",
-            text: "It assists with building core app elements seamlessly and quickly, using only one agile environment to get-to-value faster.",
+            text: "It assists with building core app elements smoothly and quickly, using only one agile environment to get-to-value faster.",
           },
         ],
       },
@@ -149,15 +150,15 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         items: [
           {
             title: "Low-Code App Development Services",
-            text: "Our team can build feature-rich applications tailored to your business needs with rapid development cycles.",
+            text: "Our team can build feature-rich applications suited to your business needs with rapid development cycles.",
           },
           {
             title: "No-Code Development Services",
-            text: "Leverage no-code development services to enable non-technical team members to create bespoke applications.",
+            text: "Use no-code development services to enable non-technical team members to create custom applications.",
           },
           {
             title: "Enterprise Solutions with Low-Code Platforms",
-            text: "Our team can leverage low-code platforms to develop scalable, secure, and enterprise-grade applications tailored to your business requirements.",
+            text: "Our team can use low-code platforms to develop scalable, secure, and enterprise-grade applications suited to your business requirements.",
           },
           {
             title: "Bubble.io Development & Consulting",
@@ -165,7 +166,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Automation & Integration Services",
-            text: "Low-code/no-code platforms offer robust integration capabilities, including APIs, connectors, and pre-built integrations, facilitating seamless connectivity with existing systems, databases, and third-party services.",
+            text: "Low-code/no-code platforms offer reliable integration capabilities, including APIs, connectors, and pre-built integrations, facilitating smooth connectivity with existing systems, databases, and third-party services.",
           },
         ],
       },
@@ -185,7 +186,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         items: [
           {
             title: "Bespoke low-code/no-code solution",
-            text: "We design and develop tailored low-code/no-code applications that align with unique business needs, ensuring efficiency and scalability.",
+            text: "We design and develop custom low-code/no-code applications that align with unique business needs, ensuring efficiency and scalability.",
           },
           {
             title: "Certified Bubble.io developers",
@@ -193,7 +194,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Platform-Specific Center of Excellence (CoE) Expertise",
-            text: "We leverage dedicated Centers of Excellence (CoE) to optimize platform-specific development, ensuring best practices and innovative solutions.",
+            text: "We use dedicated Centers of Excellence (CoE) to optimize platform-specific development, ensuring best practices and new solutions.",
           },
           {
             title: "Global Presence",
@@ -205,11 +206,11 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Custom Integration & Automation Expertise",
-            text: "Our experts integrate third-party tools and automate workflows seamlessly, enhancing application functionality and efficiency.",
+            text: "Our experts integrate third-party tools and automate workflows smoothly, enhancing application functionality and efficiency.",
           },
           {
             title: "Robust Managed Service Model",
-            text: "We ensure seamless operations with a structured managed service model that covers monitoring, maintenance, and enhancements.",
+            text: "We ensure smooth operations with a structured managed service model that covers monitoring, maintenance, and enhancements.",
           },
           {
             title: "24/7 Support & Continuous Upgrade",
@@ -267,7 +268,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
     hero: {
       title: "Accelerate Digital Transformation with",
       accent: "Low-Code/No-Code Design Services",
-      lede: "Drive faster innovation and process automation through scalable, secure, and business-aligned no-code/low-code solutions tailored for modern enterprises.",
+      lede: "Drive faster innovation and process automation through scalable, secure, and business-aligned no-code/low-code solutions suited to modern enterprises.",
       button: "Discuss Your Idea with Us",
     },
     flow: {
@@ -323,7 +324,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         eyebrow: "Overview",
         title: "Low-Code/No-Code Design: The Strategic Path to Scalable Innovation",
         paras: [
-          "Low-code and no-code design services are transforming how digital innovation—enabling rapid development of applications and workflows without requiring extensive coding. However, to fully capitalize on their potential, organizations need robust design strategies that ensure usability, scalability, and seamless integration into enterprise ecosystems.",
+          "Low-code and no-code design services are transforming how digital innovation—enabling rapid development of applications and workflows without requiring extensive coding. However, to fully capitalize on their potential, organizations need reliable design strategies that ensure usability, scalability, and smooth integration into enterprise ecosystems.",
           "At MoogleLabs, we deliver low-code/no-code design solutions that are agile, scalable, and user-centric—designed to reduce inefficiencies, align with business goals, and perform reliably across diverse use cases.",
         ],
       },
@@ -333,7 +334,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         eyebrow: "Why It Matters",
         title: "LC/NC Design: Boosting Speed, Scale, and Simplicity",
         paras: [
-          "Conventional development struggles with the pace and flexibility that today’s world demands. Our design approach leverages platforms like Bubble and Adalo to streamline prototyping, automate workflows, and optimize user interfaces. We ensure solutions are scalable, intuitive, and aligned with your business goals, delivering measurable results.",
+          "Conventional development struggles with the pace and flexibility that today’s world demands. Our design approach uses platforms like Bubble and Adalo to simplify prototyping, automate workflows, and optimize user interfaces. We ensure solutions are scalable, intuitive, and aligned with your business goals, delivering measurable results.",
         ],
         listLabel: "Why It’s Essential:",
         stats: [
@@ -349,17 +350,17 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         eyebrow: "Services",
         title: "Our Low-Code/No-Code Design Services",
         paras: [
-          "At MoogleLabs, we provide end-to-end Low-Code/No-Code Design Services tailored to your business goals. From intuitive interfaces to powerful backends, our expert team ensures every app we build is user-friendly, scalable, and aligned with your digital strategy.",
+          "At MoogleLabs, we provide end-to-end Low-Code/No-Code Design Services suited to your business goals. From intuitive interfaces to powerful backends, our expert team ensures every app we build is user-friendly, scalable, and aligned with your digital strategy.",
         ],
         items: [
           {
             title: "Custom Application Design & Development for High-Impact Solutions",
-            text: "We design and develop powerful web and mobile applications using top low-code/no-code platforms—tailored to your business needs and optimized for performance.",
+            text: "We design and develop powerful web and mobile applications using top low-code/no-code platforms—suited to your business needs and optimized for performance.",
             points: ["Internal dashboards for operational insights", "Customer apps with responsive UI/UX", "MVPs to validate new products rapidly"],
           },
           {
             title: "Workflow Automation & Business Process Optimization to Reducing Manual Effort",
-            text: "We automate repetitive tasks and streamline your workflows to boost operational efficiency.",
+            text: "We automate repetitive tasks and simplify your workflows to boost operational efficiency.",
             points: [
               "Custom workflow setup for HR, sales, finance, and more",
               "Integration with third-party systems (Salesforce, Microsoft 365, etc.)",
@@ -368,10 +369,10 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "UI/UX Design for High-Performance Low-Code Platforms",
-            text: "Our Low-Code UX Design Services are centered on creating seamless, engaging, and high-performing user experiences that are both easy to use and accessible to all.",
+            text: "Our Low-Code UX Design Services are centered on creating smooth, engaging, and high-performing user experiences that are both easy to use and accessible to all.",
             points: [
               "Wireframes, interactive prototypes, and user flows optimized for performance and accessibility.",
-              "Tailored UI components ensuring visual and functional consistency across all devices.",
+              "Custom UI components ensuring visual and functional consistency across all devices.",
               "Proficient in Figma, Webflow, Framer, and other leading design tools.",
             ],
           },
@@ -397,7 +398,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           { title: "Speed", text: "Launch solutions up to 5x faster than traditional development methods." },
           { title: "Cost-Effective", text: "Reduce development costs by up to 50% with LC/NC platforms." },
           { title: "Scalability", text: "Easily adapt and scale solutions as your business grows." },
-          { title: "Accessibility", text: "Empower non-technical teams to manage and update solutions effortlessly." },
+          { title: "Accessibility", text: "Enable non-technical teams to manage and update solutions effortlessly." },
         ],
       },
       {
@@ -439,7 +440,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Proven Track Record",
-            text: "We’ve helped startups and enterprises reduce time-to-market by over 70%, cut costs, and achieve better user engagement through tailored Low-Code/No-Code Design Services.",
+            text: "We’ve helped startups and enterprises reduce time-to-market by over 70%, cut costs, and achieve better user engagement through custom Low-Code/No-Code Design Services.",
           },
           {
             title: "Enterprise-Grade Security",
@@ -451,7 +452,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         kind: "checklist",
         eyebrow: "Compliance",
         title: "Compliance & Security: Built-in Reliability",
-        paras: ["We prioritize compliance and security in all our LCNC solutions, ensuring they are robust and ready to scale."],
+        paras: ["We prioritize compliance and security in all our LCNC solutions, ensuring they are reliable and ready to scale."],
         items: [
           {
             title: "GDPR & HIPAA Compliance (where applicable)",
@@ -476,7 +477,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
       },
       {
         q: "Can LC/NC solutions integrate with existing systems?",
-        a: "Yes, our solutions integrate seamlessly with tools like CRMs, ERPs, and APIs for a unified tech ecosystem.",
+        a: "Yes, our solutions integrate with tools like CRMs, ERPs, and APIs for a unified tech ecosystem.",
       },
       {
         q: "How long does it take to build an LC/NC app?",
@@ -553,7 +554,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         eyebrow: "Services",
         title: "Our Application Modernization Services",
         paras: [
-          "As one of the leading application modernization companies, MoogleLabs offers a comprehensive suite of legacy modernization services tailored for enterprises. Our services encompass consulting, technical transformation, and ongoing support to modernize your applications seamlessly.",
+          "As one of the leading application modernization companies, MoogleLabs offers a comprehensive suite of legacy modernization services suited to enterprises. Our services encompass consulting, technical transformation, and ongoing support to modernize your applications smoothly.",
         ],
         items: [
           {
@@ -562,7 +563,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Cloud Migration & Multi-Cloud Consulting",
-            text: "Seamless legacy app migration to cloud platforms with hybrid and multi-cloud strategies for flexibility.",
+            text: "Smooth legacy app migration to cloud platforms with hybrid and multi-cloud strategies for flexibility.",
           },
           {
             title: "Microservices & Architecture Modernization",
@@ -590,7 +591,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Agile/DevSecOps Transformation",
-            text: "Implement agile methodologies and secure DevOps practices to streamline development.",
+            text: "Implement agile methodologies and secure DevOps practices to simplify development.",
           },
           {
             title: "Security & Compliance Enhancement",
@@ -612,7 +613,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         eyebrow: "Why Modernize",
         title: "Legacy Application Modernization Done Right",
         paras: [
-          "In today’s fast-evolving digital landscape, legacy system modernization is critical for enterprises to stay competitive.",
+          "Legacy system modernization is critical for enterprises to stay competitive.",
           "MoogleLabs’ application modernization solutions address the limitations of outdated systems, enabling scalability, security, and innovation. Our IT modernization strategy ensures your business thrives in a cloud-first, agile world.",
         ],
         listLabel: "It is critical for:",
@@ -633,7 +634,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         eyebrow: "Benefits",
         title: "Benefits of Our Application Modernization Services",
         paras: [
-          "MoogleLabs’ software modernization services empower enterprises to unlock new levels of efficiency, security, and innovation. Discover how our solutions drive tangible business value.",
+          "MoogleLabs’ software modernization services enable enterprises to reach new levels of efficiency, security, and innovation. Discover how our solutions drive tangible business value.",
         ],
         items: [
           {
@@ -667,7 +668,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         eyebrow: "Why MoogleLabs",
         title: "Why MoogleLabs for Application Modernization?",
         paras: [
-          "MoogleLabs leverages AI-driven solutions to modernize applications, enhancing efficiency, scalability, and innovation for enterprises.",
+          "MoogleLabs uses AI-driven solutions to modernize applications, enhancing efficiency, scalability, and innovation for enterprises.",
         ],
         items: [
           {
@@ -677,11 +678,11 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           { title: "Tailored IT Modernization Strategy", text: "AI modernization solutions to meet your unique business needs." },
           {
             title: "Proven Success",
-            text: "Our track record includes successful transformations across industries using cutting-edge technologies.",
+            text: "Our track record includes successful transformations across industries using advanced technologies.",
           },
           {
             title: "Strategic Partnerships",
-            text: "We leverage platforms like AWS, Azure, and Kubernetes to deliver robust software modernization.",
+            text: "We use platforms like AWS, Azure, and Kubernetes to deliver reliable software modernization.",
           },
         ],
       },
@@ -706,11 +707,11 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
       },
       {
         q: "How do you ensure security and regulatory compliance?",
-        a: "Our software modernization services incorporate state-of-the-art security protocols, encryption, and compliance frameworks to meet enterprise regulations and accessibility standards.",
+        a: "Our software modernization services incorporate modern security protocols, encryption, and compliance frameworks to meet enterprise regulations and accessibility standards.",
       },
       {
         q: "Can you modernize applications without downtime?",
-        a: "Yes, MoogleLabs employs strategic planning, cloud migration, and containerization to ensure seamless transitions, minimizing disruptions during legacy system modernization.",
+        a: "Yes, MoogleLabs employs strategic planning, cloud migration, and containerization to ensure smooth transitions, minimizing disruptions during legacy system modernization.",
       },
     ],
     cta: { title: "Let’s Modernize Your Future", button: "Request a Consultation" },
@@ -786,7 +787,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         title: "Seamless Connectivity Made Possible with Our Expert Application Integration Solutions",
         paras: [
           "Modern enterprises operate with a complex web of applications and systems — cloud platforms, legacy software, custom apps, and more. Without integration, this complexity creates barriers that slow operations, fragment data, and hinder decision-making.",
-          "Our Enterprise Application Integration (EAI) Services bridge these gaps, enabling your systems to communicate flawlessly, automate workflows, and deliver unified, real-time data. Experience the power of connected applications and drive superior business outcomes through streamlined IT infrastructure and optimized data flows.",
+          "Our Enterprise Application Integration (EAI) Services bridge these gaps, enabling your systems to communicate flawlessly, automate workflows, and deliver unified, real-time data. Experience the power of connected applications and drive superior business outcomes through simplified IT infrastructure and optimized data flows.",
         ],
       },
       {
@@ -812,15 +813,15 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Point-to-Point & Hub-and-Spoke Integration",
-            text: "Whether connecting a few standalone systems with simple point-to-point integration or using a secure, centralized hub-and-spoke model to streamline complex workflows, our solutions ensure efficient, reliable data management tailored to your business needs.",
+            text: "Whether connecting a few standalone systems with simple point-to-point integration or using a secure, centralized hub-and-spoke model to simplify complex workflows, our solutions ensure efficient, reliable data management suited to your business needs.",
           },
           {
             title: "Software Integration Services",
-            text: "As a trusted system integration company, we specialize in connecting diverse software systems — from legacy applications to SaaS platforms and custom solutions. Using middleware, API gateways, and ESB (Enterprise Service Bus) technologies, we ensure seamless communication, data consistency, and process automation across your entire IT environment.",
+            text: "As a trusted system integration company, we specialize in connecting diverse software systems — from legacy applications to SaaS platforms and custom solutions. Using middleware, API gateways, and ESB (Enterprise Service Bus) technologies, we ensure smooth communication, data consistency, and process automation across your entire IT environment.",
           },
           {
             title: "IT Integration Services",
-            text: "Our IT system integration services bring together your business applications, infrastructure, and platforms into a unified, efficient ecosystem. We connect legacy systems and modern cloud solutions, ensuring seamless, secure communication across your entire IT system.",
+            text: "Our IT system integration services bring together your business applications, infrastructure, and platforms into a unified, efficient ecosystem. We connect legacy systems and modern cloud solutions, ensuring smooth, secure communication across your entire IT system.",
           },
           {
             title: "Integration Requirement Analysis and Design",
@@ -828,7 +829,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Enterprise Custom Application Integration",
-            text: "We deliver bespoke custom application integration frameworks tailored to your proprietary applications, ensuring interoperability with ERP, CRM, and third-party systems. Our approach includes custom connectors, microservices, and event-driven architectures that provide flexible, scalable integration.",
+            text: "We deliver custom application integration frameworks suited to your proprietary applications, ensuring interoperability with ERP, CRM, and third-party systems. Our approach includes custom connectors, microservices, and event-driven architectures that provide flexible, scalable integration.",
           },
           {
             title: "Implementation and Testing Services",
@@ -836,7 +837,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Monitoring and Assessment",
-            text: "Our continuous monitoring solutions track integration performance metrics, error rates, and system health in real-time. Periodic assessments leverage analytics and reporting tools to identify inefficiencies and recommend improvements aligned with evolving business needs.",
+            text: "Our continuous monitoring solutions track integration performance metrics, error rates, and system health in real-time. Periodic assessments use analytics and reporting tools to identify inefficiencies and recommend improvements aligned with evolving business needs.",
           },
           {
             title: "Embracing Continuous Integration",
@@ -879,7 +880,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           { title: "Our Multiple Communication Methods:", points: ["API-Based", "Message/Event-Based", "Batch-Based"] },
         ],
         footnote:
-          "Our team of expert architects and engineers is dedicated to providing comprehensive integration solutions tailored to your unique needs.",
+          "Our team of expert architects and engineers is dedicated to providing comprehensive integration solutions suited to your unique needs.",
       },
       {
         kind: "cards",
@@ -888,7 +889,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         title: "The Impact of Enterprise Application Integration Services on Your Business",
         paras: [
           "We enable companies to modernize processes, enhance collaboration, and reduce operational costs with our comprehensive application Integration Solutions.",
-          "At MoogleLabs, our team empowers your organization to break down data silos, automate processes, and enhance collaboration across teams and systems. Here’s how integration drives measurable business value:",
+          "At MoogleLabs, our team enables your organization to break down data silos, automate processes, and enhance collaboration across teams and systems. Here’s how integration drives measurable business value:",
         ],
         items: [
           {
@@ -897,7 +898,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Enhanced Productivity",
-            text: "Connect third-party, proprietary, and legacy systems for streamlined access to data and functionality through custom application integration.",
+            text: "Connect third-party, proprietary, and legacy systems for simplified access to data and functionality through custom application integration.",
           },
           {
             title: "Improved Decision-making",
@@ -905,7 +906,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Cost Optimization",
-            text: "Reduce IT overhead by minimizing redundant systems and manual interventions. Application integration solutions help maximize your existing technology investments while streamlining maintenance and support.",
+            text: "Reduce IT overhead by minimizing redundant systems and manual interventions. Application integration solutions help maximize your existing technology investments while simplifying maintenance and support.",
           },
           {
             title: "Business Agility",
@@ -927,7 +928,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         eyebrow: "Industries",
         title: "Industries We Empower with Enterprise App Integration Services",
         paras: [
-          "We help businesses across industries modernize operations, connect critical systems, and unlock new opportunities through seamless integration.",
+          "We help businesses across industries modernize operations, connect critical systems, and open up new opportunities through smooth integration.",
         ],
         chips: ["Real Estate", "Retail & E-commerce", "Banking/ Finance", "Education", "Construction", "Healthcare", "Logistics", "Manufacturing"],
       },
@@ -938,7 +939,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         eyebrow: "Why MoogleLabs",
         title: "Why Choose MoogleLabs:",
         paras: [
-          "Transforming your enterprise starts with seamless integration — and that’s exactly what MoogleLabs delivers. Backed by deep industry experience and advanced technology, we create enterprise application integration software solutions that simplify your IT ecosystem and boost efficiency. When you choose MoogleLabs, you choose a partner committed to powering your digital transformation journey with precision and reliability.",
+          "Transforming your enterprise starts with smooth integration — and that’s exactly what MoogleLabs delivers. Backed by deep industry experience and advanced technology, we create enterprise application integration software solutions that simplify your IT ecosystem and boost efficiency. When you choose MoogleLabs, you choose a partner committed to powering your digital transformation journey with precision and reliability.",
         ],
         items: [
           {
@@ -951,11 +952,11 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Future-Ready Solutions",
-            text: "We leverage the latest enterprise integration software, APIs, and middleware to prepare your infrastructure for emerging technologies and expansion.",
+            text: "We use the latest enterprise integration software, APIs, and middleware to prepare your infrastructure for emerging technologies and expansion.",
           },
           {
             title: "End-to-End Support",
-            text: "From consulting and strategy to implementation and ongoing optimization, we manage your integration lifecycle seamlessly.",
+            text: "From consulting and strategy to implementation and ongoing optimization, we manage your integration lifecycle smoothly.",
           },
           {
             title: "Data Security & Compliance",
@@ -991,11 +992,11 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
     faq: [
       {
         q: "What is enterprise application integration?",
-        a: "Enterprise Application Integration (EAI) is the process of connecting disparate software applications within an organization to enable seamless data exchange and unified business processes.",
+        a: "Enterprise Application Integration (EAI) is the process of connecting disparate software applications within an organization to enable smooth data exchange and unified business processes.",
       },
       {
         q: "What is enterprise integration services?",
-        a: "Enterprise integration services facilitate seamless connectivity and communication between various enterprise systems, ensuring efficient data flow and process automation across complex IT environments.",
+        a: "Enterprise integration services facilitate smooth connectivity and communication between various enterprise systems, ensuring efficient data flow and process automation across complex IT environments.",
       },
       {
         q: "What are EAI tools?",
@@ -1007,7 +1008,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
       },
       {
         q: "What is the difference between ERP and EAI?",
-        a: "ERP is a comprehensive software suite managing business operations; EAI focuses on integrating disparate applications to enable data sharing and streamlined workflows across systems.",
+        a: "ERP is a comprehensive software suite managing business operations; EAI focuses on integrating disparate applications to enable data sharing and simplified workflows across systems.",
       },
     ],
   },
@@ -1079,8 +1080,8 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         eyebrow: "Overview",
         title: "Turn Ideas into Functional Prototypes and Market-Ready MVPs",
         paras: [
-          "At MoogleLabs, we specialize in Rapid Prototyping & MVP Development services that are designed to minimize market risk, gather real-world feedback, and ensure smart investments in product ideas. Whether you're a startup aiming to disrupt the market or an established business exploring new digital products, our MVP software development and custom MVP development services empower you to reduce risks and accelerate your time-to-market.",
-          "With a blend of rapid application prototyping and bespoke MVP app development, we deliver user-tested, scalable, and investor-ready products.",
+          "At MoogleLabs, we specialize in Rapid Prototyping & MVP Development services that are designed to minimize market risk, gather real-world feedback, and ensure smart investments in product ideas. Whether you're a startup aiming to disrupt the market or an established business exploring new digital products, our MVP software development and custom MVP development services enable you to reduce risks and accelerate your time-to-market.",
+          "With a blend of rapid application prototyping and custom MVP app development, we deliver user-tested, scalable, and investor-ready products.",
         ],
       },
       {
@@ -1089,7 +1090,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
         eyebrow: "Our MVP Development Services Include:",
         title: "Comprehensive Overview of Our MVP Development Services:",
         paras: [
-          "At MoogleLabs, we specialize in delivering top-tier MVP development services that help startups and enterprises bring their innovative ideas to life quickly and efficiently. As a trusted & best MVP development company in the USA, we focus on building scalable, user-centric solutions with rapid application prototyping tailored to your unique business needs.",
+          "At MoogleLabs, we specialize in delivering top-tier MVP development services that help startups and enterprises bring their innovative ideas to life quickly and efficiently. As a trusted & best MVP development company in the USA, we focus on building scalable, user-centric solutions with rapid application prototyping suited to your unique business needs.",
         ],
         items: [
           {
@@ -1098,7 +1099,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Rapid Prototyping & UI/UX Designing Services",
-            text: "Leverage our rapid MVP prototyping and UI/UX design expertise to create engaging, intuitive, and clickable prototypes. These interactive prototypes enable early user testing and feedback, helping you validate ideas faster while reducing time-to-market and development costs.",
+            text: "Use our rapid MVP prototyping and UI/UX design expertise to create engaging, intuitive, and clickable prototypes. These interactive prototypes enable early user testing and feedback, helping you validate ideas faster while reducing time-to-market and development costs.",
           },
           {
             title: "Pilot MVP Development Services",
@@ -1122,7 +1123,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "MVP Software Development Services",
-            text: "From SaaS platforms to enterprise-grade software, our team delivers efficient, functional MVP software tailored to meet your specific business objectives and technical requirements.",
+            text: "From SaaS platforms to enterprise-grade software, our team delivers efficient, functional MVP software designed to meet your specific business objectives and technical requirements.",
           },
           {
             title: "MVP Product Development Services",
@@ -1224,7 +1225,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Custom Solutions",
-            text: "Our custom MVP development services are tailored to your industry and business goals, ensuring the solution fits your unique market requirements.",
+            text: "Our custom MVP development services are suited to your industry and business goals, ensuring the solution fits your unique market requirements.",
           },
         ],
       },
@@ -1258,7 +1259,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Customer-Centric Approach",
-            text: "We prioritize your business goals and user needs, delivering tailor-made MVP development solutions that align perfectly with your vision.",
+            text: "We prioritize your business goals and user needs, delivering custom MVP development solutions that align perfectly with your vision.",
           },
           {
             title: "Rapid Prototyping & Agile Delivery",
@@ -1266,7 +1267,7 @@ const SMART_APP_PAGES: Record<string, ServicePageData> = {
           },
           {
             title: "Advanced Technologies",
-            text: "We leverage the latest tools and frameworks in MVP app development and software solutions to build scalable, robust products.",
+            text: "We use the latest tools and frameworks in MVP app development and software solutions to build scalable, reliable products.",
           },
           {
             title: "Transparent Communication",

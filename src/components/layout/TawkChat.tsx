@@ -14,13 +14,13 @@ const TAWK_SRC = "https://embed.tawk.to/625512d67b967b11798a449f/1g0e535n0";
 const THEME_ID = "ml-tawk-theme";
 const THEME_CSS = `
 html:root {
-  --tawk-header-background-color: #e8613c !important;
-  --tawk-header-background-color-alpha: #e8613c50 !important;
+  --tawk-header-background-color: #b9401d !important;
+  --tawk-header-background-color-alpha: #b9401d50 !important;
 }
-html .tawk-custom-color { background: #e8613c !important; }
-html .tawk-home-bg { background: linear-gradient(160deg, #e8613c 0%, #ee8a3b 55%, #f2a93b 100%) !important; }
+html .tawk-custom-color { background: #b9401d !important; }
+html .tawk-home-bg { background: #b9401d !important; }
 html .tawk-header-text { background: transparent !important; }
-html .tawk-agent-chat-bubble, html .tawk-agent-chat-bubble-dots { background: #e8613c !important; }
+html .tawk-agent-chat-bubble, html .tawk-agent-chat-bubble-dots { background: #b9401d !important; }
 `;
 
 /** Adds the theme sheet to every Tawk iframe that doesn't have it yet. */

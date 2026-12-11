@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/depin-development-services */
+/** Ported from https://www.mooglelabs.com/depin-development-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -69,7 +69,7 @@ const page: ServicePageData = {
       title: "Decentralizing Infrastructure, Empowering Communities",
       paras: [
         "Step into a new era where decentralized technology redefines physical infrastructure network management.",
-        "With our advanced DePIN services, you can leverage blockchain-powered networks to manage physical infrastructure with unmatched security, efficiency, and transparency. From decentralized wireless networks to smart mobility, energy grids, and IoT ecosystems, DePIN is reshaping global infrastructure operations.",
+        "With our advanced DePIN services, you can use blockchain-powered networks to manage physical infrastructure with unmatched security, efficiency, and transparency. From decentralized wireless networks to smart mobility, energy grids, and IoT ecosystems, DePIN is reshaping global infrastructure operations.",
       ],
     },
     {
@@ -87,11 +87,11 @@ const page: ServicePageData = {
         },
         {
           title: "DePIN Tokenization Services",
-          text: "Transform physical assets into digital tokens with robust tokenization frameworks. We design compliant and interoperable tokens adhering to industry standards (ERC-20, ERC-721, ERC-1155), enabling fractional ownership, liquidity, and transparent asset management on-chain.",
+          text: "Transform physical assets into digital tokens with reliable tokenization frameworks. We design compliant and interoperable tokens adhering to industry standards (ERC-20, ERC-721, ERC-1155), enabling fractional ownership, liquidity, and transparent asset management on-chain.",
         },
         {
           title: "Native Token Development Services",
-          text: "Our blockchain specialists develop bespoke utility and governance tokens tailored to your ecosystem’s economic model. This includes smart contract creation for token issuance, distribution, staking mechanisms, and integration with decentralized finance protocols.",
+          text: "Our blockchain specialists develop custom utility and governance tokens suited to your ecosystem’s economic model. This includes smart contract creation for token issuance, distribution, staking mechanisms, and integration with decentralized finance protocols.",
         },
         {
           title: "Smart Contract Development Services",
@@ -99,7 +99,7 @@ const page: ServicePageData = {
         },
         {
           title: "DePIN dApp Development Services",
-          text: "Our team builds decentralized applications that offer intuitive interfaces for users to interact with your DePIN network. From asset tracking to staking dashboards, our dApps combine seamless UX with robust backend blockchain integration.",
+          text: "Our team builds decentralized applications that offer intuitive interfaces for users to interact with your DePIN network. From asset tracking to staking dashboards, our dApps combine smooth UX with reliable backend blockchain integration.",
         },
         {
           title: "DePIN API Development Services",
@@ -157,7 +157,7 @@ const page: ServicePageData = {
       eyebrow: "Benefits",
       title: "How DePIN Development Company Strengthens and Scales Your Business?",
       paras: [
-        "At MoogleLabs, we empower organizations to decentralize infrastructure, enhance operational efficiency, and capitalize on emerging decentralized economies. Here’s the tangible value we deliver:",
+        "At MoogleLabs, we enable organizations to decentralize infrastructure, enhance operational efficiency, and capitalize on emerging decentralized economies. Here’s the tangible value we deliver:",
       ],
       items: [
         {
@@ -178,11 +178,11 @@ const page: ServicePageData = {
         },
         {
           title: "Trusted, Transparent Operations",
-          text: "Immutable blockchain records and decentralized governance frameworks foster accountability, reduce operational disputes, and streamline global collaborations.",
+          text: "Immutable blockchain records and decentralized governance frameworks foster accountability, reduce operational disputes, and simplify global collaborations.",
         },
         {
           title: "Faster Innovation and Market Adaptability",
-          text: "Open, decentralized ecosystems promote agile development, seamless integration, and rapid deployment of infrastructure upgrades and third-party services.",
+          text: "Open, decentralized ecosystems promote agile development, smooth integration, and rapid deployment of infrastructure upgrades and third-party services.",
         },
       ],
     },
@@ -222,7 +222,7 @@ const page: ServicePageData = {
       items: [
         {
           title: "Proven Blockchain & DePIN Expertise",
-          text: "Our team brings extensive hands-on experience in blockchain protocols, decentralized infrastructure design, tokenomics, and smart contract development, delivering solutions tailored to your business objectives.",
+          text: "Our team brings extensive hands-on experience in blockchain protocols, decentralized infrastructure design, tokenomics, and smart contract development, delivering solutions suited to your business objectives.",
         },
         {
           title: "Enterprise-Grade Security & Compliance",
@@ -230,7 +230,7 @@ const page: ServicePageData = {
         },
         {
           title: "Custom-Built, Scalable Architectures",
-          text: "From tokenized infrastructure to decentralized marketplaces, we craft bespoke DePIN frameworks optimized for performance, scalability, and seamless third-party integrations.",
+          text: "From tokenized infrastructure to decentralized marketplaces, we craft custom DePIN frameworks optimized for performance, scalability, and smooth third-party integrations.",
         },
         {
           title: "Comprehensive Service Suite",
@@ -255,7 +255,7 @@ const page: ServicePageData = {
     },
     {
       q: "Does DePIN have a future?",
-      a: "Yes, DePIN consulting services are rapidly emerging as a transformative infrastructure model. Industries are adopting it for its scalability, security, and token-based incentive structures that reduce reliance on centralized providers.",
+      a: "Yes, DePIN consulting services are rapidly emerging as an important infrastructure model. Industries are adopting it for its scalability, security, and token-based incentive structures that reduce reliance on centralized providers.",
     },
     {
       q: "Why is DePIN important?",
@@ -267,7 +267,7 @@ const page: ServicePageData = {
     },
     {
       q: "Can DePIN integrate with existing infrastructure?",
-      a: "Yes, DePIN solutions can seamlessly interoperate with legacy systems using APIs, middleware, and smart contracts. This ensures a secure, gradual transition without disrupting ongoing operations.",
+      a: "Yes, DePIN solutions can smoothly interoperate with legacy systems using APIs, middleware, and smart contracts. This ensures a secure, gradual transition without disrupting ongoing operations.",
     },
   ],
 };

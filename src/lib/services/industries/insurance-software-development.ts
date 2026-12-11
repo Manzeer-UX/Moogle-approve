@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/insurance-software-development */
+/** Ported from https://www.mooglelabs.com/insurance-software-development. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -13,7 +13,7 @@ const page: ServicePageData = {
   hero: {
     title: "Insurance Software",
     accent: "Development",
-    lede: "Empowering insurance entities across the globe with custom insurance software solutions that take your business to new heights .",
+    lede: "Equipping insurance entities across the globe with custom insurance software solutions that take your business to new heights .",
     button: "Let's Plan A Call",
   },
   flow: {
@@ -64,21 +64,13 @@ const page: ServicePageData = {
   },
   blocks: [
     {
-      kind: "cards",
+      kind: "intro",
       eyebrow: "Services",
       title: "Insurance Software Development Services",
       paras: [
-        "Leverage our personalized insurance software development solutions to enhance your organizational productivity, reduce expenses, and deliver a superior user experience.",
+        "Use our personalized insurance software development solutions to enhance your organizational productivity, reduce expenses, and deliver a superior user experience.",
       ],
       button: "Talk To Us",
-      items: [
-        { title: "Mutually discussing project goals and objectives." },
-        { title: "Converting business requirements into functional specifications." },
-        { title: "Defining the initial architectural vision for the project." },
-        { title: "Fostering a project plan with focus on risks and budgets." },
-        { title: "Pushing a well-defined product strategy & development roadmap." },
-        { title: "Financial Software" },
-      ],
     },
     {
       kind: "cards",
@@ -95,11 +87,11 @@ const page: ServicePageData = {
         },
         {
           title: "Customer Experience Transformation",
-          text: "Revolutionize strategies, workflows, processes, and technologies, bringing about quantum change to your insurance services.",
+          text: "Rethink strategies, workflows, processes, and technologies, bringing about quantum change to your insurance services.",
         },
         {
           title: "Internet of Things (IoT) Integration",
-          text: "Leverage IoT's data abundance to reshape risk assessment, pricing, and limitation, gaining diverse advantages on insurance software solutions.",
+          text: "Use IoT's data abundance to reshape risk assessment, pricing, and limitation, gaining diverse advantages on insurance software solutions.",
         },
         {
           title: "Efficient Big Data Solutions",
@@ -125,7 +117,7 @@ const page: ServicePageData = {
       eyebrow: "Process",
       title: "Our Process To Transform Your Insurance Software Solutions",
       paras: [
-        "Be it end-to-end IT support, operational evolution, or developing some potent insurance software solutions, we have a very well-defined process to deliver tailored, efficient, and knowledgeable solutions.",
+        "Be it end-to-end IT support, operational evolution, or developing some potent insurance software solutions, we have a very well-defined process to deliver custom, efficient, and knowledgeable solutions.",
       ],
       button: "Talk To Us",
       items: [
@@ -134,7 +126,6 @@ const page: ServicePageData = {
         { title: "Defining the initial architectural vision for the project." },
         { title: "Fostering a project plan with focus on risks and budgets." },
         { title: "Pushing a well-defined product strategy & development roadmap." },
-        { title: "Financial Software" },
       ],
     },
     { kind: "cases", tone: "soft" },
@@ -142,15 +133,15 @@ const page: ServicePageData = {
   faq: [
     {
       q: "What insurance sectors does MoogleLabs serve?",
-      a: "MoogleLabs specializes in providing innovative solutions for various insurance sectors, including life, health, property & casualty, and reinsurance.",
+      a: "MoogleLabs specializes in providing new solutions for various insurance sectors, including life, health, property & casualty, and reinsurance.",
     },
     {
       q: "What type of software solutions do you offer for insurance companies?",
-      a: "We offer a range of software solutions tailored to the insurance industry, including policy administration systems, claims management platforms, underwriting tools, and more.",
+      a: "We offer a range of software solutions suited to the insurance industry, including policy administration systems, claims management platforms, underwriting tools, and more.",
     },
     {
       q: "How can MoogleLabs help with legacy system modernization?",
-      a: "Our experts can guide you through the process of modernising legacy systems, ensuring seamless integration with advanced technologies and improved operational efficiency.",
+      a: "Our experts can guide you through the process of modernising legacy systems, ensuring smooth integration with advanced technologies and improved operational efficiency.",
     },
     {
       q: "What is Customer Experience Transformation in the insurance domain?",
@@ -162,7 +153,7 @@ const page: ServicePageData = {
     },
     {
       q: "What advantages does Big Data bring to the insurance industry?",
-      a: "Leveraging Big Data enables insurance companies to analyze large volumes of information, leading to more precise risk assessment, better customer segmentation, and improved operational efficiency.",
+      a: "Using Big Data enables insurance companies to analyze large volumes of information, leading to more precise risk assessment, better customer segmentation, and improved operational efficiency.",
     },
     {
       q: "How does blockchain technology impact transparency in insurance?",
@@ -174,7 +165,7 @@ const page: ServicePageData = {
     },
     {
       q: "What does MoogleLab's full-cycle IT support entail?",
-      a: "Our full-cycle IT support covers every phase of a project, from initial planning and development to ongoing maintenance and support, ensuring seamless and reliable technology solutions.",
+      a: "Our full-cycle IT support covers every phase of a project, from initial planning and development to ongoing maintenance and support, ensuring smooth and reliable technology solutions.",
     },
   ],
   cta: { title: "Cannot Find Your Query Here?", button: "Schedule A Call" },

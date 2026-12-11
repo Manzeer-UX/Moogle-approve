@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/blockchain-audit */
+/** Ported from https://www.mooglelabs.com/blockchain-audit. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -44,7 +44,7 @@ const page: ServicePageData = {
       eyebrow: "Secure Your Smart Contracts. Protect Your Protocol. Build User Trust.",
       title: "What are Blockchain Audits and Why Are They Critical?",
       paras: [
-        "In the decentralized world, even a single line of vulnerable code can cost millions. Leveraging the services of blockchain audit companies are not just optional—they are essential for ensuring the security, functionality, and credibility of your blockchain project.",
+        "In the decentralized world, even a single line of vulnerable code can cost millions. Using the services of blockchain audit companies are not just optional—they are essential for ensuring the security, functionality, and credibility of your blockchain project.",
         "At MoogleLabs, our blockchain audit services help identify vulnerabilities, ensure protocol compliance, and validate performance across ecosystems.",
         "From smart contracts to entire decentralized applications, our audits are designed to safeguard your innovation.",
       ],
@@ -71,11 +71,11 @@ const page: ServicePageData = {
       items: [
         {
           title: "Smart Contract Audit",
-          text: "Identify vulnerabilities, gas inefficiencies, and logic fManufacturings in your Solidity or Vyper smart contracts before deployment.",
+          text: "Identify vulnerabilities, gas inefficiencies, and logic flaws in your Solidity or Vyper smart contracts before deployment.",
         },
         {
           title: "dApp Audit",
-          text: "Audit the entire decentralized application stack—front-end, wallet integration, API calls, and back-end logic—for secure and seamless user interaction.",
+          text: "Audit the entire decentralized application stack—front-end, wallet integration, API calls, and back-end logic—for secure and smooth user interaction.",
         },
         {
           title: "Penetration Testing",
@@ -143,7 +143,7 @@ const page: ServicePageData = {
         },
         { title: "Post-deployment Monitoring", text: "Ongoing support to ensure long-term security." },
         { title: "NDA-backed Confidentiality", text: "Your project’s privacy is our priority." },
-        { title: "Expert Auditors", text: "Web3 and AI experienced auditors for cutting-edge insights." },
+        { title: "Expert Auditors", text: "Web3 and AI experienced auditors for advanced insights." },
         { title: "Actionable Reports", text: "Developer-friendly reports with clear fix recommendations." },
       ],
     },

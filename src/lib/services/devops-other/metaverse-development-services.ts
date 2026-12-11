@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/metaverse-development-services */
+/** Ported from https://www.mooglelabs.com/metaverse-development-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -13,7 +13,7 @@ const page: ServicePageData = {
   hero: {
     title: "Cutting-Edge Metaverse",
     accent: "Development Services",
-    lede: "Are you ready to capitalize on the latest technology with innovative metaverse development services? Partner with MoogleLabs & unlock the full potential of metaverse solutions.",
+    lede: "Are you ready to capitalize on the latest technology with innovative metaverse development services? Partner with MoogleLabs & make full use of metaverse solutions.",
     button: "Schedule a Free Consultation",
   },
   flow: {
@@ -83,7 +83,7 @@ const page: ServicePageData = {
       items: [
         {
           title: "Metaverse Integration",
-          text: "Seamlessly connect your digital presence with the metaverse, enabling immersive and interactive experiences for your audience.",
+          text: "Connect your digital presence with the metaverse, enabling immersive and interactive experiences for your audience.",
         },
         {
           title: "Metaverse 3D Space Development",
@@ -115,7 +115,7 @@ const page: ServicePageData = {
         },
         {
           title: "NFT Integration into Metaverse",
-          text: "Connect your unique digital assets, such as NFTs, seamlessly, offering new avenues for monetization and engagement.",
+          text: "Connect your unique digital assets, such as NFTs, smoothly, offering new avenues for monetization and engagement.",
         },
       ],
     },
@@ -147,7 +147,7 @@ const page: ServicePageData = {
       kind: "intro",
       title: "Our Process",
       paras: [
-        "As a trusted metaverse development company, we follow a structured approach to deliver top-notch metaverse services.",
+        "As a trusted metaverse development company, we follow a structured approach to deliver high-quality metaverse services.",
       ],
     },
     {
@@ -171,7 +171,7 @@ const page: ServicePageData = {
       tone: "dark",
       title: "Why Choose Us?",
       paras: [
-        "At MoogleLabs, we understand that venturing into the metaverse is a transformative experience, and that is precisely why we offer a compelling array of reasons to choose us as your trusted metaverse development company.",
+        "At MoogleLabs, we understand that venturing into the metaverse is a major change, and that is precisely why we offer a compelling array of reasons to choose us as your trusted metaverse development company.",
       ],
       button: "Connect Now",
       items: [
@@ -185,7 +185,7 @@ const page: ServicePageData = {
         },
         {
           title: "Innovation at the Core",
-          text: "Innovation is at the core of everything we do. Our diverse team of experts is committed to delivering innovative metaverse app development services tailored to the unique needs of every client.",
+          text: "Innovation is at the core of everything we do. Our diverse team of experts is committed to delivering innovative metaverse app development services suited to the unique needs of every client.",
         },
         {
           title: "Complete Support",
@@ -193,7 +193,7 @@ const page: ServicePageData = {
         },
         {
           title: "Interoperable Standards",
-          text: "To ensure top-notch 3D elements in metaverse application development, we adhere to interoperable standards for media. This ensures that the created experiences are interactive and compatible across platforms.",
+          text: "To ensure high-quality 3D elements in metaverse application development, we adhere to interoperable standards for media. This ensures that the created experiences are interactive and compatible across platforms.",
         },
       ],
     },
@@ -236,15 +236,15 @@ const page: ServicePageData = {
     },
     {
       q: "What industries can benefit from metaverse solutions?",
-      a: "Metaverse solutions are versatile and can benefit industries such as gaming, real estate, education, healthcare, entertainment, retail, and more. Virtually any business can find value in leveraging the metaverse to engage with their audience and enhance their operations.",
+      a: "Metaverse solutions are versatile and can benefit industries such as gaming, real estate, education, healthcare, entertainment, retail, and more. Virtually any business can find value in using the metaverse to engage with their audience and enhance their operations.",
     },
     {
       q: "Are metaverse services suitable for small businesses, or are they primarily for larger enterprises?",
-      a: "Metaverse services can be tailored to suit small and larger enterprises. Our solutions are scalable and adaptable to various budgets and project sizes, ensuring businesses of all scales benefit from the metaverse's potential.",
+      a: "Metaverse services can be adapted to suit small and larger enterprises. Our solutions are scalable and adaptable to various budgets and project sizes, ensuring businesses of all scales benefit from the metaverse's potential.",
     },
     {
       q: "How do you address data security and user privacy in the metaverse?",
-      a: "At MoogleLabs, we prioritize data security and user privacy. We implement robust encryption, access controls, and compliance with industry standards to protect user data. We are committed to providing a safe and secure environment for metaverse interactions.",
+      a: "At MoogleLabs, we prioritize data security and user privacy. We implement strong encryption, access controls, and compliance with industry standards to protect user data. We are committed to providing a safe and secure environment for metaverse interactions.",
     },
     {
       q: "Do you offer ongoing support and maintenance for metaverse projects?",

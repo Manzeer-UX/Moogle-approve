@@ -66,14 +66,14 @@ export function LifecycleTabs({ stages }: { stages: StageView[] }) {
             tabIndex={i === current ? 0 : -1}
             onClick={() => setCurrent(i)}
           >
-            <span className="st-d">{String(i + 1).padStart(2, "0")}</span>
+            <span className="st-d">{i + 1}</span>
             <b>{s.name}</b>
           </button>
         ))}
       </div>
       <div className="lc-panel" id="lc-panel" role="tabpanel" aria-labelledby={`lc-tab-${current}`}>
         <h3 className="lc-name">
-          {String(current + 1).padStart(2, "0")}. {stages[current].name}
+          Stage {current + 1}: {stages[current].name}
         </h3>
         <div className="lc-c">
           <h4>Focus:</h4>

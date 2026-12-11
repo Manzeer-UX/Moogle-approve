@@ -2,7 +2,7 @@ import "server-only";
 import { REVALIDATE } from "../config";
 import { seg } from "../http";
 import type { Author, Blog, BlogListQuery, BlogListResponse, BlogSummary, Category, FaqGroup } from "../types";
-import { backendGet, backendGetOptional } from "./backend";
+import { backendGet, backendGetOptional, backendMediaExists } from "./backend";
 import { TAGS } from "./tags";
 
 /**
@@ -64,5 +64,11 @@ export async function getAuthor(name: string): Promise<Author | null> {
   if (!data?.author) return null;
   // Keep only the public display fields: the record also carries e-mail addresses.
   const { fullName, designation, description, avatar } = data.author;
-  return { fullName: (fullName || name).replace(/\s+/g, " ").trim(), designation, description, avatar };
+  return {
+    fullName: (fullName || name).replace(/\s+/g, " ").trim(),
+    designation,
+    description,
+    // Some author records point at an avatar file that isn't on the backend: show the initials then.
+    avatar: (await backendMediaExists(avatar)) ? avatar : undefined,
+  };
 }

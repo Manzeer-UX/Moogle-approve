@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/low-code-no-code-audit-services */
+/** Ported from https://www.mooglelabs.com/low-code-no-code-audit-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -46,7 +46,7 @@ const page: ServicePageData = {
       title: "Understanding LCNC Audits: Beyond Compliance, Toward Confidence",
       paras: [
         "Low-code and no-code platforms accelerate development —but they also introduce risks like shadow IT, compliance gaps, and scalability issues.",
-        "MoogleLabs' LCNC Audit Services provide detailed evaluations of architecture, logic, security, and performance—helping you unlock the full potential of your applications.",
+        "MoogleLabs' LCNC Audit Services provide detailed evaluations of architecture, logic, security, and performance—helping you make full use of your applications.",
       ],
     },
     {
@@ -130,7 +130,7 @@ const page: ServicePageData = {
         },
         {
           title: "Stronger Security & Compliance",
-          text: "Detect hidden vulnerabilities, enforce access control best practices, and ensure alignment with industry regulations like GDPR, HIPAA, SOC 2, etc., and data privacy Manufacturings.",
+          text: "Detect hidden vulnerabilities, enforce access control best practices, and ensure alignment with industry regulations like GDPR, HIPAA, SOC 2, etc., and data privacy laws.",
         },
         {
           title: "Enhanced Performance & Efficiency",
@@ -150,7 +150,7 @@ const page: ServicePageData = {
         },
         {
           title: "Data-Driven Optimization Roadmap",
-          text: "Receive a detailed, actionable report highlighting strengths, weaknesses, and clear next steps to elevate platform performance and governance.",
+          text: "Receive a detailed, actionable report highlighting strengths, weaknesses, and clear next steps to improve platform performance and governance.",
         },
       ],
     },
@@ -160,7 +160,7 @@ const page: ServicePageData = {
       eyebrow: "Why MoogleLabs",
       title: "Why Choose MoogleLabs for LCNC Audit Services?",
       paras: [
-        "Empower your LCNC initiatives with the confidence that comes from expert-driven audits, tailored strategies, and deep platform insights.",
+        "Equip your LCNC initiatives with the confidence that comes from expert-driven audits, custom strategies, and deep platform insights.",
       ],
       items: [
         {
@@ -197,7 +197,7 @@ const page: ServicePageData = {
   faq: [
     {
       q: "What is a Low-Code/No-Code (LCNC) Audit?",
-      a: "An LCNC audit is a comprehensive evaluation of your applications and workflows built using low-code or no-code platforms. It assesses areas like design logic, security, performance, governance, and usability to ensure your applications are robust, compliant, and scalable.",
+      a: "An LCNC audit is a comprehensive evaluation of your applications and workflows built using low-code or no-code platforms. It assesses areas like design logic, security, performance, governance, and usability to ensure your applications are reliable, compliant, and scalable.",
     },
     {
       q: "Why should I audit my LCNC applications?",

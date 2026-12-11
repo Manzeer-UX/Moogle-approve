@@ -1,4 +1,5 @@
-// Ported verbatim from https://www.mooglelabs.com/blockchain-services
+// Ported from https://www.mooglelabs.com/blockchain-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer
+// matches the live page word for word.
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -22,7 +23,7 @@ const page: ServicePageData = {
       eyebrow: "Overview",
       title: "Unleash The Power of Blockchain Development Services",
       paras: [
-        "MoogleLabs as one of the leading blockchain development companies that brings you the best of blockchain solutions complementing the business goals surrounding trust and transparency. From enabling brands to walk pathways to novel opportunities to revolutionizing business processes, we deliver on your objectives to hire blockchain developers creating top-notch enterprise blockchain solutions.",
+        "MoogleLabs as one of the leading blockchain development companies that brings you the best of blockchain solutions complementing the business goals surrounding trust and transparency. From enabling brands to walk pathways to novel opportunities to changing business processes, we deliver on your objectives to hire blockchain developers creating high-quality enterprise blockchain solutions.",
       ],
     },
     {
@@ -43,12 +44,12 @@ const page: ServicePageData = {
       eyebrow: "Services",
       title: "Immunizing Business, Data, & More With State Of The Art Blockchain Services",
       paras: [
-        "Our blockchain services are made to redefine both startups and established enterprises in the seamless integration of automation through secure decentralized blockchain solutions. We customize our blockchain technology solutions to address the unique requirements of individual business scenarios through the incorporation of features, system adjustments, and effective implementation strategies.",
+        "Our blockchain services are made to redefine both startups and established enterprises in the smooth integration of automation through secure decentralized blockchain solutions. We customize our blockchain technology solutions to address the unique requirements of individual business scenarios through the incorporation of features, system adjustments, and effective implementation strategies.",
       ],
       items: [
         {
           title: "Blockchain Development Services",
-          text: "Our blockchain development approach delves into the potential benefits of blockchain technology for your enterprise solution, addressing the 'what,' 'why,' and 'how' to instill trust and transparency in your system.",
+          text: "Our blockchain development approach looks into the potential benefits of blockchain technology for your enterprise solution, addressing the 'what,' 'why,' and 'how' to instill trust and transparency in your system.",
         },
         {
           title: "Blockchain-Powered Supply Chain Solutions",
@@ -56,11 +57,11 @@ const page: ServicePageData = {
         },
         {
           title: "Customized Blockchain Software Development",
-          text: "Proficient in diverse blockchain platforms including Tezos, Hyperledger, Polkadot, Tron, Stellar, and EOS, we craft scalable and resilient custom blockchain solutions tailored to meet the needs of both enterprises and startups.",
+          text: "Proficient in diverse blockchain platforms including Tezos, Hyperledger, Polkadot, Tron, Stellar, and EOS, we craft scalable and resilient custom blockchain solutions designed to meet the needs of both enterprises and startups.",
         },
         {
           title: "Decentralized Application (dApps) Development",
-          text: "From conceptualization to design and execution, we let you hire blockchain developers who are trained to create high-caliber decentralized applications tailored to expedite time-to-market and optimize return on investment.",
+          text: "From conceptualization to design and execution, we let you hire blockchain developers who are trained to create high-caliber decentralized applications designed to expedite time-to-market and optimize return on investment.",
         },
         {
           title: "Decentralized Exchange Platforms",
@@ -68,11 +69,11 @@ const page: ServicePageData = {
         },
         {
           title: "Metaverse Development Services",
-          text: "Leveraging extensive expertise in blockchain, NFT, and Crypto wallet development tools, we as a blockchain development company offer comprehensive Metaverse solutions, encompassing NFT marketplaces, social media integration, & 3D gaming.",
+          text: "Using extensive expertise in blockchain, NFT, and Crypto wallet development tools, we as a blockchain development company offer comprehensive Metaverse solutions, encompassing NFT marketplaces, social media integration, & 3D gaming.",
         },
         {
           title: "NFT Marketplace Solutions",
-          text: "We aid businesses in establishing protocol-specific decentralized NFT marketplaces, streamlining NFT trading, bidding, sale of digital assets, and addressing interoperability through cross-chain marketplaces to enable the minting.",
+          text: "We aid businesses in establishing protocol-specific decentralized NFT marketplaces, simplifying NFT trading, bidding, sale of digital assets, and addressing interoperability through cross-chain marketplaces to enable the minting.",
         },
         {
           title: "Smart Contract Development",
@@ -84,7 +85,7 @@ const page: ServicePageData = {
         },
         {
           title: "Blockchain Wallet Application Development",
-          text: "Being a blockchain services company, we build robust, feature-rich web and mobile wallet blockchain applications that facilitate the exchange of diverse digital assets and currencies. Our wallets are integrated with cross-chain token swapping functionality.",
+          text: "Being a blockchain services company, we build reliable, feature-rich web and mobile wallet blockchain applications that facilitate the exchange of diverse digital assets and currencies. Our wallets are integrated with cross-chain token swapping functionality.",
         },
       ],
     },
@@ -164,7 +165,7 @@ const page: ServicePageData = {
       items: [
         {
           title: "AI & IoT Integration",
-          text: "Leveraging Blockchain solutions with Al & loT enhances automation, data integrity, and smart contract execution for custom blockchain services.",
+          text: "Using Blockchain solutions with Al & loT enhances automation, data integrity, and smart contract execution for custom blockchain services.",
         },
         {
           title: "Central Bank Digital Currencies (CBDCs)",
@@ -172,7 +173,7 @@ const page: ServicePageData = {
         },
         {
           title: "Tokenizing Assets",
-          text: "Blockchain empowers businesses to fractionalize real-world assets like real estate, commodities, intellectual property, and unlocking liquidity.",
+          text: "Blockchain enables businesses to fractionalize real-world assets like real estate, commodities, intellectual property, and freeing up liquidity.",
         },
         {
           title: "Smart Contracts",

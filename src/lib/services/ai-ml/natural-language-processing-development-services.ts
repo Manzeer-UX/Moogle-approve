@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/natural-language-processing-development-services */
+/** Ported from https://www.mooglelabs.com/natural-language-processing-development-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -14,7 +14,7 @@ const page: ServicePageData = {
     title: "MoogleLabs",
     accent: "Natural Language Processing Services",
     lede: "Hire MoogleLabs Natural Language Processing Services and Solutions to experience elite services capable of meeting your dynamic business needs effectively.",
-    button: "Get Started",
+    button: "Talk to our NLP team",
   },
   flow: {
     title: "NLP · text to insight",
@@ -68,7 +68,7 @@ const page: ServicePageData = {
       kind: "cards",
       title: "Use NLP services to transform your unstructured data into valuable insights",
       paras: [
-        "NLP Development Company uses a combination of AI, ML, & linguistics to provide natural language processing services & solutions. Our team has the expertise and skills to assist you in integrating NLP services into your apps, bots, & IoT devices. The technologies are proving to be a game-changer as they can help with eliminating complexities & processing documents effectively. Create contextually relevant digital assistants, get tools that understand people’s language, & make better decisions with an NLP development company.",
+        "NLP Development Company uses a combination of AI, ML, & linguistics to provide natural language processing services & solutions. Our team has the expertise and skills to assist you in integrating NLP services into your apps, bots, & IoT devices. The technologies are proving to be a major step forward as they can help with eliminating complexities & processing documents effectively. Create contextually relevant digital assistants, get tools that understand people’s language, & make better decisions with an NLP development company.",
       ],
       items: [
         {
@@ -77,11 +77,11 @@ const page: ServicePageData = {
         },
         {
           title: "Natural Language Processing",
-          text: "NLP services can empower businesses by giving them tools to appropriately process large amounts of natural human language. It can include voice and text. NLP development company can create solutions that allow companies to use language data more effectively by automating everything from processing to sentiment analysis.",
+          text: "NLP services can help businesses by giving them tools to appropriately process large amounts of natural human language. It can include voice and text. NLP development company can create solutions that allow companies to use language data more effectively by automating everything from processing to sentiment analysis.",
         },
         {
           title: "Machine Learning",
-          text: "Embracing machine learningempowers computers to learn from data without direct programming. ML engineers aid in ongoing tasks and innovate operations by leveraging valuable data insights. Ready to transform your company's potential? Let's dive into the world of limitless possibilities together!",
+          text: "Embracing machine learning enables computers to learn from data without direct programming. ML engineers aid in ongoing tasks and innovate operations by using valuable data insights. Ready to transform your company's potential? Let's dive into the world of limitless possibilities together!",
         },
       ],
     },
@@ -101,7 +101,7 @@ const page: ServicePageData = {
         },
         {
           title: "Semantic Search",
-          text: "Empower apps to carry out deep searches by comprehending the user’s intent and context using transformer-based models like BERT.",
+          text: "Enable apps to carry out deep searches by comprehending the user’s intent and context using transformer-based models like BERT.",
         },
         {
           title: "Speech-to-Text (ASR)",
@@ -109,11 +109,11 @@ const page: ServicePageData = {
         },
         {
           title: "Named Entity Recognition (NER)",
-          text: "Extract entities like people, organizations, dates, and locations from unstructured text, by leveraging state-of-the-art NER models to power document indexing, compliance checks and data tagging.",
+          text: "Extract entities like people, organizations, dates, and locations from unstructured text, by using modern NER models to power document indexing, compliance checks and data tagging.",
         },
         {
           title: "Information Extraction & Structuring",
-          text: "Convert unstructured documents like emails, PDFs, documents, and others into structured information by leveraging NLP pipelines that use OCR, entity linking, and relationship extraction.",
+          text: "Convert unstructured documents like emails, PDFs, documents, and others into structured information by using NLP pipelines that use OCR, entity linking, and relationship extraction.",
         },
         {
           title: "Control Spamming & Toxic Content Detection",
@@ -133,7 +133,7 @@ const page: ServicePageData = {
         },
         {
           title: "Text Similarity & Matching",
-          text: "Identify semantic similarity and paraphrased content by leveraging sentence embeddings using SBET, USE, etc., which is helpful in detecting duplication and content clustering.",
+          text: "Identify semantic similarity and paraphrased content with sentence embeddings using SBET, USE, etc., which is helpful in detecting duplication and content clustering.",
         },
         {
           title: "Document Understanding & OCR + NLP",
@@ -141,7 +141,7 @@ const page: ServicePageData = {
         },
         {
           title: "Text Classification",
-          text: "Easy categorization of documents, emails, and support tickets into relevant groups by utilizing NLP models trained on bespoke business taxonomies.",
+          text: "Easy categorization of documents, emails, and support tickets into relevant groups by utilizing NLP models trained on custom business taxonomies.",
         },
         {
           title: "Upgrade and Maintenance",
@@ -226,7 +226,7 @@ const page: ServicePageData = {
     },
     {
       q: "Why do companies need Natural Language Processing?",
-      a: "Natural language processing services are ideal for better data analysis, streamlining processes, improving customer experience, and empowering employees. It can also help automate the tedious work, leaving your employees with more time for creative work.",
+      a: "Natural language processing services are ideal for better data analysis, simplifying processes, improving customer experience, and supporting employees. It can also help automate the tedious work, leaving your employees with more time for creative work.",
     },
     {
       q: "Name the various types of NLP services?",

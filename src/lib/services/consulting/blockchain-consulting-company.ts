@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/blockchain-consulting-company */
+/** Ported from https://www.mooglelabs.com/blockchain-consulting-company. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -68,7 +68,7 @@ const page: ServicePageData = {
       eyebrow: "Overview",
       title: "Turning Vision into Reality – Together",
       paras: [
-        "If you're poised to venture into the dynamic world of blockchain, choosing the right protocol, launching innovative decentralized offerings, or fortifying your market presence, our collaborative approach can make a significant impact. Partner with us for expert guidance. Our specialized blockchain consulting services, tailored for DeFi, NFTs, the Metaverse solutions, decentralized gaming, and web3, are designed to elevate your business's core strengths and enhance technology implementation.",
+        "If you're poised to venture into the dynamic world of blockchain, choosing the right protocol, launching innovative decentralized offerings, or fortifying your market presence, our collaborative approach can make a significant impact. Partner with us for expert guidance. Our specialized blockchain consulting services, suited to DeFi, NFTs, the Metaverse solutions, decentralized gaming, and web3, are designed to improve your business's core strengths and enhance technology implementation.",
       ],
     },
     {
@@ -89,16 +89,16 @@ const page: ServicePageData = {
       eyebrow: "Services",
       title: "Explore Our Blockchain Consulting Services",
       paras: [
-        "Our team of blockchain consultants is well-versed in tailoring solutions to your project's unique requirements. As a blockchain consulting company, we assist in selecting the ideal blockchain protocol for your business scenario, drawing from our experience of aiding over 125 startups and enterprises through training workshops, prototype design, and blockchain proof of concepts.",
+        "Our team of blockchain consultants is well-versed in adapting solutions to your project's unique requirements. As a blockchain consulting company, we assist in selecting the ideal blockchain protocol for your business scenario, drawing from our experience of aiding over 125 startups and enterprises through training workshops, prototype design, and blockchain proof of concepts.",
       ],
       items: [
         {
           title: "Strategy Workshops and Training",
-          text: "Our engaging blockchain workshops and live webinars demystify blockchain technology, showcasing its potential applications and utility. We illustrate how blockchain can revolutionize your industry with real-world project case studies.",
+          text: "Our engaging blockchain workshops and live webinars demystify blockchain technology, showcasing its potential applications and utility. We illustrate how blockchain can change your industry with real-world project case studies.",
         },
         {
           title: "Blockchain Consultancy",
-          text: "We meticulously assess your current setup, pinpointing the necessity for a blockchain-based solution tailored to your business use case. Our analysis focuses on how blockchain can enhance your business's value proposition, with recommendations for the right technology and potential project solutions.",
+          text: "We meticulously assess your current setup, pinpointing the necessity for a blockchain-based solution suited to your business use case. Our analysis focuses on how blockchain can enhance your business's value proposition, with recommendations for the right technology and potential project solutions.",
         },
         {
           title: "Rapid Proof of Concept (PoC)",
@@ -106,7 +106,7 @@ const page: ServicePageData = {
         },
         {
           title: "Blockchain Development",
-          text: "Once you’re convinced of blockchain's suitability for your use case, we seamlessly transition your project into the development phase. As a premier blockchain development company, we specialize in creating and delivering scalable blockchain solutions that drive innovation in your business operations.",
+          text: "Once you’re convinced of blockchain's suitability for your use case, we smoothly transition your project into the development phase. As a premier blockchain development company, we specialize in creating and delivering scalable blockchain solutions that drive innovation in your business operations.",
         },
         {
           title: "Smart Contract Audit",
@@ -114,7 +114,7 @@ const page: ServicePageData = {
         },
         {
           title: "Blockchain Training",
-          text: "Want to learn? Opt for our comprehensive Blockchain Training services tailored for both academic and corporate sectors. It offers in-depth knowledge and hands-on expertise, equipping participants with the skills necessary to navigate the complexities of blockchain technology.",
+          text: "Want to learn? Opt for our comprehensive Blockchain Training services suited to both academic and corporate sectors. It offers in-depth knowledge and hands-on expertise, equipping participants with the skills necessary to work with blockchain technology.",
         },
       ],
     },
@@ -123,12 +123,12 @@ const page: ServicePageData = {
       tone: "soft",
       eyebrow: "Capabilities",
       title: "Our Capabilities",
-      paras: ["We leverage cross-ecosystem expertise to integrate with client’s existing software and cloud solutions"],
+      paras: ["We use cross-ecosystem expertise to integrate with client’s existing software and cloud solutions"],
       items: [
         { title: "Metaverse", text: "Give the virtual world improved security with blockchain technology." },
         {
           title: "Finance",
-          text: "Leverage blockchain and crypto consulting services to revolutionize financial transaction processes.",
+          text: "Use blockchain and crypto consulting services to change financial transaction processes.",
         },
         {
           title: "Social Causes",
@@ -140,7 +140,7 @@ const page: ServicePageData = {
         },
         {
           title: "Supply Chain",
-          text: "Harness the power of blockchain technology to improve supply chain management.",
+          text: "Use blockchain technology to improve supply chain management.",
         },
       ],
     },
@@ -149,8 +149,8 @@ const page: ServicePageData = {
       eyebrow: "Why MoogleLabs",
       title: "Unlock the Future with MoogleLabs Seasoned Blockchain Consultants",
       paras: [
-        "MoogleLabs, a leading enterprise blockchain consulting company, empowers businesses with cutting-edge blockchain solutions that harness the full potential of this transformative technology for their growth and development. Blockchain, with its inherent features of trustworthiness, transparency, and security, yields profound influence across various industries, enabling them to turn their business aspirations into triumphant realities.",
-        "As a prominent player in the world of enterprise blockchain consulting, we house a team of top tier blockchain consultants who tirelessly research, develop, and rigorously test blockchain ecosystems. They are dedicated to presenting innovative ideas for seamlessly integrating blockchain architecture into businesses.",
+        "MoogleLabs, a leading enterprise blockchain consulting company, equips businesses with advanced blockchain solutions that use this technology for their growth and development. Blockchain, with its inherent features of trustworthiness, transparency, and security, yields profound influence across various industries, enabling them to turn their business aspirations into triumphant realities.",
+        "As a prominent player in the world of enterprise blockchain consulting, we house a team of top tier blockchain consultants who tirelessly research, develop, and rigorously test blockchain ecosystems. They are dedicated to presenting innovative ideas for integrating blockchain architecture into businesses.",
       ],
       button: "Experience the Future – Request a Free Demo",
     },
@@ -167,7 +167,7 @@ const page: ServicePageData = {
         },
         {
           title: "Hands-on Training",
-          text: "Empowering clients with essential blockchain knowledge, we provide hands-on training sessions, equipping stakeholders with the skills needed to navigate and leverage blockchain technologies effectively.",
+          text: "Giving clients essential blockchain knowledge, we provide hands-on training sessions, equipping stakeholders with the skills needed to navigate and use blockchain technologies effectively.",
         },
         {
           title: "Prototyping",
@@ -175,11 +175,11 @@ const page: ServicePageData = {
         },
         {
           title: "Solution Design",
-          text: "Building upon the insights gained through prototyping, we craft tailored blockchain solutions, meticulously designing robust architectures that address specific business challenges while optimizing efficiency, security, and scalability.",
+          text: "Building upon the insights gained through prototyping, we craft custom blockchain solutions, meticulously designing reliable architectures that address specific business challenges while optimizing efficiency, security, and scalability.",
         },
         {
           title: "Build & Implementation",
-          text: "With a solid design in place, we begin the process of translating concepts into reality, implementing blockchain solutions with precision and efficiency. It ensures seamless integration and alignment with clients' operational workflows.",
+          text: "With a solid design in place, we begin the process of translating concepts into reality, implementing blockchain solutions with precision and efficiency. It ensures smooth integration and alignment with clients' operational workflows.",
         },
         {
           title: "Ecosystem Management",
@@ -193,7 +193,7 @@ const page: ServicePageData = {
       eyebrow: "History",
       title: "Our History as a Blockchain Consultancy Company",
       paras: [
-        "Since 2020, we have been at the forefront of distributed ledger technology, establishing ourselves as certified blockchain experts with a remarkable track record. MoogleLabs has undertaken hundreds of projects and successfully launched several blockchain solutions. Our team of blockchain business consultants assists companies in achieving ambitious objectives across various industries. We craft practical technology roadmaps and provide comprehensive support for research, development, testing, and the seamless integration of blockchain solutions at a large scale.",
+        "Since 2020, we have been among the leaders in distributed ledger technology, establishing ourselves as certified blockchain experts with a remarkable track record. MoogleLabs has undertaken hundreds of projects and successfully launched several blockchain solutions. Our team of blockchain business consultants assists companies in achieving ambitious objectives across various industries. We craft practical technology roadmaps and provide comprehensive support for research, development, testing, and the smooth integration of blockchain solutions at a large scale.",
       ],
     },
     {
@@ -211,7 +211,7 @@ const page: ServicePageData = {
         },
         {
           title: "Strategic Blockchain Consulting Services",
-          text: "We offer strategic consulting services that go beyond the surface, ensuring that blockchain solutions align seamlessly with your business objectives.",
+          text: "We offer strategic consulting services that go beyond the surface, ensuring that blockchain solutions align smoothly with your business objectives.",
         },
         {
           title: "Advanced Security Measures",
@@ -231,7 +231,7 @@ const page: ServicePageData = {
   faq: [
     {
       q: "What does a blockchain consulting company do?",
-      a: "Blockchain consulting company is responsible for carrying out the activities of strategic implementation of blockchain technology after conducting a thorough analysis of the business. As a Blockchain consulting firm, MoogleLabs offers Blockchain and crypto wallet consulting, along with NFT services, bridges, metaverse, dApps, DEX, and tokens. Companies are using our consulting services to streamline their business operations, offer better security, and improve their return on investment.",
+      a: "Blockchain consulting company is responsible for carrying out the activities of strategic implementation of blockchain technology after conducting a thorough analysis of the business. As a Blockchain consulting firm, MoogleLabs offers Blockchain and crypto wallet consulting, along with NFT services, bridges, metaverse, dApps, DEX, and tokens. Companies are using our consulting services to simplify their business operations, offer better security, and improve their return on investment.",
     },
     {
       q: "How do the Blockchain consultants from the best Blockchain consulting companies work?",

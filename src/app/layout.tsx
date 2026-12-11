@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import { ConsentManager } from "@/components/consent/ConsentManager";
 import { LogoSprite } from "@/components/layout/Logo";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
@@ -10,10 +10,12 @@ import { SITE_URL } from "@/lib/api/config";
 import "./globals.css";
 
 // Self-hosted at build time, preloaded, with metric-matched fallbacks (no layout shift on swap).
-const jakarta = Plus_Jakarta_Sans({
+// Archivo: variable weight and width, so headings use a narrower cut of the same family.
+const sans = Archivo({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-jakarta",
+  axes: ["wdth"],
+  variable: "--font-sans",
 });
 
 const mono = JetBrains_Mono({
@@ -50,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${mono.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} data-scroll-behavior="smooth">
       {/* Browser extensions (e.g. Grammarly) add attributes to <body> before React loads; ignore those. */}
       <body suppressHydrationWarning>
         <LogoSprite />

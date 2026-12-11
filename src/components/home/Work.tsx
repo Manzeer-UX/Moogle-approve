@@ -7,7 +7,9 @@ import { pageHref } from "@/lib/routes";
 
 /**
  * "Work we've delivered": the latest case studies from the backend (no static cards). The newest
- * one gets the full width and a large image; the next two share a row under it.
+ * one is featured across the full width; the next two share a row under it. Each card leads with
+ * its headline result from the case study ("1,800 Calls Handled Per Day") when it has one.
+ * The heading link is stretched over the whole card, so the card is one click target.
  */
 export async function Work() {
   const cases = await optional(listCaseStudyHighlights(3), [], "homepage case studies");
@@ -15,7 +17,12 @@ export async function Work() {
   return (
     <section className="band work" id="work">
       <div className="in">
-        <h2>Work we&apos;ve delivered</h2>
+        <div className="work-h">
+          <h2>Work we&apos;ve delivered</h2>
+          <a className="work-all" href={pageHref("case-study")}>
+            All case studies <span aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
         {cases.length > 0 && (
           <div className="cases">
             {cases.map((c, i) => {
@@ -24,29 +31,37 @@ export async function Work() {
               const lead = i === 0;
               const meta = [c.category, c.industry].filter(Boolean).join(" · ");
               return (
-                <article className={lead ? "case lead" : "case"} key={c.slug}>
-                  <div className="cv" data-media>
-                    {img && (
-                      <CmsImage
-                        src={img}
-                        alt={c.imageAlt ?? ""}
-                        width={lead ? 1200 : 640}
-                        height={lead ? 760 : 360}
-                        sizes={lead ? "(max-width: 1080px) 100vw, 720px" : "(max-width: 1080px) 100vw, 620px"}
-                      />
-                    )}
-                  </div>
-                  <div className="cb">
+                <article className={lead ? "case lead" : "case"} key={c.slug} data-media>
+                  {img && (
+                    <CmsImage
+                      src={img}
+                      alt={c.imageAlt ?? ""}
+                      width={lead ? 1200 : 800}
+                      height={lead ? 900 : 450}
+                      sizes={lead ? "(max-width: 900px) 100vw, 680px" : "(max-width: 900px) 100vw, 610px"}
+                    />
+                  )}
+                  <header>
                     {meta && <p className="case-meta">{meta}</p>}
                     <h3>
-                      <a href={href}>{c.title}</a>
+                      <a className="card-link" href={href}>
+                        {c.title}
+                      </a>
                     </h3>
-                    {c.summary && <p>{c.summary}</p>}
+                  </header>
+                  <div className="case-body">
+                    {c.result && (
+                      <p className="case-result">
+                        <b>{c.result.value}</b>
+                        <span>{c.result.label}</span>
+                      </p>
+                    )}
+                    {c.summary && <p className="case-sum">{c.summary}</p>}
                     <TechChips tech={c.tech} className="case-tech" />
-                    <a className="case-more" href={href} aria-hidden="true" tabIndex={-1}>
-                      Read case study &#8594;
-                    </a>
                   </div>
+                  <footer aria-hidden="true">
+                    <span className="case-more">Read case study &#8594;</span>
+                  </footer>
                 </article>
               );
             })}

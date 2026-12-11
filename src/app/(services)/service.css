@@ -10,16 +10,6 @@ section.band.svc-hero {
   overflow: hidden;
   padding-block: 64px 88px;
 }
-.svc-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  opacity: 0.3;
-  mask-image: radial-gradient(ellipse at 25% 20%, #000, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at 25% 20%, #000, transparent 70%);
-}
 .svc-hero .in {
   position: relative;
   z-index: 1;
@@ -45,7 +35,6 @@ section.band.svc-hero {
 .svc-hero .eyebrow {
   margin-top: 22px;
   color: var(--accent-ink);
-  letter-spacing: 1.6px;
 }
 .svc-hero h1 {
   margin-top: 16px;
@@ -206,11 +195,8 @@ section.band.svc-sec {
 }
 .svc-label {
   margin-top: 28px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--ink-3);
 }
 .svc-dark .svc-label {
@@ -237,10 +223,7 @@ section.band.svc-sec {
   font-size: clamp(26px, 2.6vw, 34px);
   line-height: 1.1;
   letter-spacing: -0.02em;
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-ink);
 }
 .svc-stats span {
   display: block;
@@ -405,10 +388,8 @@ section.band.svc-sec {
   border-radius: 50%;
   background: var(--grad);
   color: var(--on-accent);
-  font-family: var(--mono);
   font-size: 14px;
   font-weight: 700;
-  box-shadow: 0 6px 16px rgba(232, 97, 60, 0.22);
 }
 .svc-steps h3,
 .svc-check h3 {
@@ -583,10 +564,7 @@ section.band.svc-sec {
   font-size: 72px;
   line-height: 1;
   font-weight: 800;
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-ink);
 }
 .svc-quote blockquote {
   margin: 0;
@@ -1007,10 +985,7 @@ section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child)
   font-size: clamp(26px, 2.4vw, 34px);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-ink);
 }
 .svc-fact-sep {
   position: absolute;
@@ -1289,10 +1264,7 @@ section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child)
 
 /* ---------- testimonials page (/testimonial) ---------- */
 .tm-hero h1 .tm-accent {
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
 }
 section.band.tm-hero + section.band.tm-sec {
   padding-top: 0;
@@ -1330,10 +1302,7 @@ section.band.tm-hero + section.band.tm-sec {
   font-size: 56px;
   line-height: 1;
   font-weight: 800;
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-ink);
 }
 /* platform badge: the Upwork / Clutch logos are partly white, so they sit on a dark pill */
 .tm-platform {

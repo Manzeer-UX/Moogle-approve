@@ -1,3 +1,4 @@
+import { Icon } from "@/components/ui/Icon";
 import { CAPABILITIES, INDUSTRIES } from "@/lib/content";
 import { pageHref } from "@/lib/routes";
 import { CapabilitiesExplorer } from "./CapabilitiesExplorer";
@@ -24,7 +25,10 @@ export function Capabilities() {
           <h3>Industries We Serve</h3>
           <ul>
             {INDUSTRIES.map((ind) => (
-              <li key={ind.name}>{ind.name}</li>
+              <li key={ind.name}>
+                <Icon name={ind.icon} />
+                <span>{ind.name}</span>
+              </li>
             ))}
           </ul>
         </div>

@@ -29,6 +29,7 @@ export function ConsentManager() {
   const [consent, setConsent] = useState<ConsentChoice | null>(() => readCachedConsent<ConsentChoice>());
   const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState(false);
+  const [footerInView, setFooterInView] = useState(false);
   const [draft, setDraft] = useState({ analytics: false, marketing: false });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,28 +75,41 @@ export function ConsentManager() {
     if (open && opener.current) dialog.current?.focus();
   }, [open]);
 
-  // While the banner is open, keep whatever gets keyboard focus from ending up underneath it
-  // (WCAG 2.4.11): the browser scrolls a focused element clear of the scroll padding, and the
-  // footer reserves the same room (--cookie-reserve, see globals.css) so the last lines of the
-  // page can be scrolled above the banner too.
+  // Move the banner above the footer controls while they are on screen.
+  useEffect(() => {
+    if (!open) return;
+    const footerEnd = document.querySelector(".sx-foot-b");
+    if (!footerEnd) return;
+    const observer = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting));
+    observer.observe(footerEnd);
+    return () => observer.disconnect();
+  }, [open, pathname]);
+
+  // Keep the browser's focus scrolling clear of whichever edge holds the banner.
   useEffect(() => {
     const el = dialog.current;
     if (!open || !el) return;
     const root = document.documentElement;
     const sync = () => {
-      const reserve = `${Math.ceil(el.getBoundingClientRect().height) + 32}px`;
-      root.style.scrollPaddingBottom = reserve;
-      root.style.setProperty("--cookie-reserve", reserve);
+      const bounds = el.getBoundingClientRect();
+      if (footerInView) {
+        root.style.scrollPaddingTop = `${Math.ceil(bounds.bottom) + 12}px`;
+      } else {
+        const reserve = `${Math.ceil(window.innerHeight - bounds.top) + 16}px`;
+        root.style.scrollPaddingBottom = reserve;
+        root.style.setProperty("--cookie-reserve", reserve);
+      }
     };
     sync();
     const ro = new ResizeObserver(sync);
     ro.observe(el);
     return () => {
       ro.disconnect();
+      root.style.scrollPaddingTop = "";
       root.style.scrollPaddingBottom = "";
       root.style.removeProperty("--cookie-reserve");
     };
-  }, [open, custom]);
+  }, [open, footerInView]);
 
   /** Closes the banner and puts focus back where it came from (the footer link), if anywhere. */
   const close = () => {
@@ -144,7 +158,7 @@ export function ConsentManager() {
   return (
     <section
       ref={dialog}
-      className="cookie"
+      className={footerInView ? "cookie cookie--above-footer" : "cookie"}
       role="dialog"
       aria-labelledby={`${id}-t`}
       aria-describedby={`${id}-d`}

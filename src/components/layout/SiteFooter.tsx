@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { Flag } from "@/components/ui/Flag";
@@ -49,7 +50,7 @@ export async function SiteFooter() {
         </p>
       </div>
 
-      <div className="sx-foot-in">
+      <div className="sx-foot-in" style={{ "--footer-link-columns": columns.length } as CSSProperties}>
         {columns.map((c) => (
           <div key={c.title}>
             <h2>{c.title}</h2>

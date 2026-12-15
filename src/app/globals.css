@@ -559,9 +559,7 @@ p {
 .sx-foot {
   background: #fff;
   border-top: 1px solid var(--line);
-  /* --cookie-reserve is set while the cookie banner is open (ConsentManager): the page then ends
-     with room for the banner, so the footer's last lines can be scrolled clear of it. */
-  padding: 56px max(16px, env(safe-area-inset-right, 0px)) calc(40px + var(--cookie-reserve, 0px))
+  padding: 56px max(16px, env(safe-area-inset-right, 0px)) max(40px, env(safe-area-inset-bottom, 0px))
     max(16px, env(safe-area-inset-left, 0px));
   color: var(--ink);
 }
@@ -573,7 +571,7 @@ p {
   max-width: 1240px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 0.9fr 0.8fr 1.25fr 0.8fr 1.25fr;
+  grid-template-columns: repeat(var(--footer-link-columns), minmax(0, 1fr)) minmax(0, 1.25fr);
   gap: 32px;
 }
 /* Let's Talk: e-mail and phone, newsletter signup, social icons */

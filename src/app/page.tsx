@@ -15,12 +15,12 @@ export default function HomePage() {
     <>
       <main id="main" className="home">
         <Hero />
+        <Capabilities />
         <Work />
         <Platforms />
-        <Capabilities />
         <Lifecycle />
-        <OperatingModel />
         <Why />
+        <OperatingModel />
         <Faq />
         <Talk />
       </main>

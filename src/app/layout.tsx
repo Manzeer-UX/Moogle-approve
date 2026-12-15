@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ConsentManager } from "@/components/consent/ConsentManager";
 import { LogoSprite } from "@/components/layout/Logo";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
@@ -10,11 +10,10 @@ import { SITE_URL } from "@/lib/api/config";
 import "./globals.css";
 
 // Self-hosted at build time, preloaded, with metric-matched fallbacks (no layout shift on swap).
-// Archivo: variable weight and width, so headings use a narrower cut of the same family.
-const sans = Archivo({
+const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
-  axes: ["wdth"],
+  weight: "variable",
   variable: "--font-sans",
 });
 

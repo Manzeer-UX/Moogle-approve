@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
+import { Icon, type IconName } from "@/components/ui/Icon";
 
 export interface ExplorerCategory {
   title: string;
+  icon: IconName;
   text: string;
   items: { title: string; text: string; href: string }[];
 }
@@ -12,7 +14,7 @@ export interface ExplorerCategory {
 const ACCORDION = "(max-width: 900px)";
 
 /**
- * Capabilities explorer: pick a category, see its solutions as a ruled list.
+ * Capabilities explorer: pick a category, see its services.
  * Desktop: the categories are tabs across the top and one panel below (all panels share a grid
  * row, so switching never changes the page height). 900px and below: the same markup is an
  * accordion. Every panel is in the server HTML, so all ten solutions stay crawlable.
@@ -75,9 +77,12 @@ export function CapabilitiesExplorer({ categories }: { categories: ExplorerCateg
               onClick={() => select(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
             >
-              <span className="t">{cat.title}</span>
-              <span className="c">
-                {cat.items.length} {cat.items.length === 1 ? "service" : "services"}
+              <span className="capx-icon">
+                <Icon name={cat.icon} />
+              </span>
+              <span className="capx-label">
+                <span className="capx-count">Category {i + 1}:</span>
+                <span className="capx-title">{cat.title}</span>
               </span>
             </button>
           </h3>,
@@ -95,8 +100,8 @@ export function CapabilitiesExplorer({ categories }: { categories: ExplorerCateg
                 <li key={s.href}>
                   <a className="cap-it" href={s.href}>
                     <b>{s.title}</b>
-                    <span className="cd">{s.text}</span>
-                    <span className="ar" aria-hidden="true">
+                    <span className="cap-it-desc">{s.text}</span>
+                    <span className="cap-it-arrow" aria-hidden="true">
                       &#8594;
                     </span>
                   </a>

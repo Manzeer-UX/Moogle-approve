@@ -7,22 +7,20 @@ import { CapabilitiesExplorer } from "./CapabilitiesExplorer";
 export function Capabilities() {
   const categories = CAPABILITIES.map((cat) => ({
     title: cat.title,
+    icon: cat.icon,
     text: cat.text,
     items: cat.items.map((s) => ({ title: s.title, text: s.text, href: pageHref(s.slug) })),
   }));
-  const total = categories.reduce((n, c) => n + c.items.length, 0);
-
   return (
     <section className="band" id="capabilities">
       <div className="in">
-        <h2>
-          {total} AI services in {categories.length} groups
-        </h2>
+        <h2>Capabilities &amp; Solutions</h2>
 
         <CapabilitiesExplorer categories={categories} />
 
         <div className="ind-line">
           <h3>Industries We Serve</h3>
+          <p className="lede">Intelligence built around how your sector actually operates.</p>
           <ul>
             {INDUSTRIES.map((ind) => (
               <li key={ind.name}>

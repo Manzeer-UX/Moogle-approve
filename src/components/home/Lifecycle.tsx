@@ -17,8 +17,7 @@ export function Lifecycle() {
         <h2>The 7 Delivery Stages</h2>
         <LifecycleTabs stages={stages} />
         <p className="islc">
-          <b>Governance runs in all seven stages.</b> Security, data and AI governance checks happen at each one, not
-          just at the end.
+          <b>Governed end to end.</b> Security, data and AI governance checks run at every stage, not just at the end.
         </p>
       </div>
     </section>

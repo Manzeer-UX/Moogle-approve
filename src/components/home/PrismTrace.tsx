@@ -14,9 +14,10 @@ interface TraceRow {
 /** PRISM AI trace: when it scrolls into view the spans draw in as a waterfall and the timings count up. */
 export function PrismTrace({ rows }: { rows: TraceRow[] }) {
   const [ref, phase] = useArmedReveal<HTMLDivElement>(0.35);
+  const motion = phase === "armed" ? " armed" : phase === "play" ? " on" : "";
 
   return (
-    <div ref={ref} className={phase === "armed" ? "ptr armed" : "ptr"}>
+    <div ref={ref} className={"ptr" + motion}>
       <div className="ptr-h">
         <span>Trace &#183; customer assistant</span>
         <em>&#9679; Passed</em>
@@ -34,7 +35,7 @@ export function PrismTrace({ rows }: { rows: TraceRow[] }) {
         <div>
           <small>Groundedness</small>
           <b>
-            <CountUp to={0.94} decimals={2} phase={phase} delay={0.6} />
+            <CountUp to={0.94} decimals={2} phase={phase} delay={0.9} />
           </b>
         </div>
         <div>
@@ -44,7 +45,7 @@ export function PrismTrace({ rows }: { rows: TraceRow[] }) {
         <div>
           <small>Cost</small>
           <b>
-            <CountUp to={0.004} decimals={3} prefix="$" phase={phase} delay={0.6} />
+            <CountUp to={0.004} decimals={3} prefix="$" phase={phase} delay={1.1} />
           </b>
         </div>
       </div>

@@ -19,12 +19,18 @@ export function Hero() {
       <div className="in">
         <div className="h-grid">
           <div>
+            <div className="eyebrow">Enterprise AI Engineering</div>
             <h1 className="split">
-              <SplitText parts={[{ text: "We take enterprise AI from pilot to production." }]} />
+              <SplitText
+                parts={[
+                  { text: "From Experimental AI to" },
+                  { text: "Production Intelligence", className: "hero-emphasis" },
+                ]}
+              />
             </h1>
             <p className="lede">
-              Secure, governed, cost-efficient AI platforms built inside your core operational stack, with every stage
-              measured in PRISM AI, our own observability platform.
+              We bridge the gap between AI pilots and live deployment by engineering secure, governed, cost-efficient
+              platforms inside your core operational stack.
             </p>
             <div className="ctas">
               <a className="btn" href={pageHref(CONTACT_PAGE)}>

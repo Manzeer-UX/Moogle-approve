@@ -15,7 +15,7 @@ button{cursor:pointer;background:none;border:0}
 .in{max-width:1240px;margin:0 auto}
 section.band{padding-block:92px}
 .eyebrow{font-size:15px;font-weight:600;color:var(--ink-3)}
-h1,h2,h3{margin:0;text-wrap:balance;font-weight:700;font-variation-settings:"wdth" 88}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:700}
 h2{font-size:var(--fs-h2);line-height:1.06;letter-spacing:-.02em;margin-top:10px}
 .lede{color:var(--ink-2);font-size:18px;margin:14px 0 0;max-width:62ch}
 .grad{color:inherit}

@@ -13,7 +13,9 @@ export function Faq() {
           {FAQS.map((f, i) => (
             <details className="faq-q" name="faq" open={i === 0} key={f.q}>
               <summary>
-                <span className="faq-t">{f.q}</span>
+                <span className="faq-t">
+                  {i + 1}. {f.q}
+                </span>
                 <span className="faq-i" aria-hidden="true" />
               </summary>
               <p>{f.a}</p>

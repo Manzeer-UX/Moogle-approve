@@ -1,22 +1,31 @@
+import { Icon } from "@/components/ui/Icon";
 import { DIFFERENTIATORS } from "@/lib/content";
 
-/**
- * Why MoogleLabs: a ruled list, title beside its one-line proof. The "operating model"
- * differentiator is left out here: the operating model section just above makes that case in full.
- */
 export function Why() {
-  const items = DIFFERENTIATORS.filter((d) => d.title !== "From one use case to an operating model");
-
   return (
     <section className="band" id="why">
-      <div className="in">
-        <div className="eyebrow">Why MoogleLabs</div>
-        <h2>We do not sell headcount or prototypes. We deliver operational capability.</h2>
+      <div className="in why-layout">
+        <header className="why-intro">
+          <div className="eyebrow">Why MoogleLabs</div>
+          <h2>We do not sell headcount or prototypes. We deliver operational capability.</h2>
+          <p className="lede">
+            An end-to-end transformation partner, taking ownership from the business problem to secure, governed, and
+            scalable AI/ML solutions.
+          </p>
+        </header>
         <dl className="why-list">
-          {items.map((d) => (
-            <div className="wy" key={d.title}>
-              <dt>{d.title}</dt>
+          {DIFFERENTIATORS.map((d) => (
+            <div className="why-item" key={d.title}>
+              <dt>
+                <span className="why-icon">
+                  <Icon name={d.icon} />
+                </span>
+                {d.title}
+              </dt>
               <dd>{d.text}</dd>
+              <dd>
+                <b>Differentiator:</b> {d.short}
+              </dd>
             </div>
           ))}
         </dl>

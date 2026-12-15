@@ -27,7 +27,9 @@ export function useArmedReveal<T extends Element>(threshold = 0.25): [RefObject<
       ([entry]) => {
         if (first) {
           first = false;
-          if (entry.boundingClientRect.top < window.innerHeight) {
+          const { height, top } = entry.boundingClientRect;
+          // A descendant of a skipped content-visibility section reports an empty rect.
+          if (height > 0 && top < window.innerHeight) {
             io.disconnect(); // already visible on load: keep the final state
             return;
           }

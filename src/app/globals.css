@@ -45,7 +45,7 @@
   /* Former gradient tokens, kept so existing rules resolve: now the flat brand colour and ink. */
   --grad: #b9401d;
   --grad-text: #16141a;
-  --f: var(--font-sans), Archivo, "Segoe UI", system-ui, sans-serif;
+  --f: var(--font-sans), "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   /* Labels use the text face; the coding face (--code) is only for code and numeric data. */
   --mono: var(--f);
   --code: var(--font-mono), "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
@@ -138,7 +138,6 @@ h3 {
   margin: 0;
   text-wrap: balance;
   font-weight: 700;
-  font-variation-settings: "wdth" 88;
 }
 h2 {
   font-size: var(--fs-h2);

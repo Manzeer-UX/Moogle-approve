@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/infrastructure-audit */
+/** Ported from https://www.mooglelabs.com/infrastructure-audit. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -14,7 +14,7 @@ const page: ServicePageData = {
   hero: {
     title: "Infrastructure",
     accent: "Audit Services",
-    lede: "Unlock the full potential of your IT infrastructure. Achieve Growth by Implementing Insights-Driven Actions!",
+    lede: "Make full use of your IT infrastructure. Achieve Growth by Implementing Insights-Driven Actions!",
     button: "Discover more today",
   },
   flow: {
@@ -77,11 +77,11 @@ const page: ServicePageData = {
       items: [
         {
           title: "Preliminary Assessment",
-          text: "Our process commences with a comprehensive conversation, during which we delve into your unique requirements & priorities, establish clear auditing objectives, & identify specific areas & facets for scrutiny.",
+          text: "Our process commences with a comprehensive conversation, during which we look into your unique requirements & priorities, establish clear auditing objectives, & identify specific areas & facets for scrutiny.",
         },
         {
           title: "Benchmarking and Integration",
-          text: "The Infrastructure Audit Stages formally commence with benchmarking to evaluate the overall system performance, followed by the seamless integration of a customized audit framework.",
+          text: "The Infrastructure Audit Stages formally commence with benchmarking to evaluate the overall system performance, followed by the smooth integration of a customized audit framework.",
         },
         {
           title: "Software Examination",
@@ -89,7 +89,7 @@ const page: ServicePageData = {
         },
         {
           title: "Findings & Guidance",
-          text: "The Infrastructure Audit Stages culminate with the delivery of detailed reports & insightful recommendations aimed at streamlining your path to market success.",
+          text: "The Infrastructure Audit Stages culminate with the delivery of detailed reports & insightful recommendations aimed at simplifying your path to market success.",
         },
       ],
     },
@@ -129,7 +129,7 @@ const page: ServicePageData = {
         },
         {
           title: "Benchmarking and Integration",
-          text: "In the subsequent stage, the existing system is assessed, followed by the integration of a tailored audit infrastructure framework.",
+          text: "In the subsequent stage, the existing system is assessed, followed by the integration of a custom audit infrastructure framework.",
         },
         {
           title: "Thorough Infrastructure Audit",
@@ -137,7 +137,7 @@ const page: ServicePageData = {
         },
         {
           title: "Final Audit Infrastructure Reports & Suggestions",
-          text: "Concluding the process, we provide a detailed Infrastructure Audit Report outlining the current infrastructure, along with comprehensive recommendations, to empower your path to success.",
+          text: "Concluding the process, we provide a detailed Infrastructure Audit Report outlining the current infrastructure, along with comprehensive recommendations, to support your path to success.",
         },
       ],
     },
@@ -171,7 +171,7 @@ const page: ServicePageData = {
       eyebrow: "Why MoogleLabs",
       title: "Why Choose Us?",
       paras: [
-        "At MoogleLabs, our team of DevOps experts specializes in delivering top-notch Infrastructure Audit Services. We ensure seamless collaboration and implement changes that align with your performance objectives. Our comprehensive audit report will be your roadmap to success.",
+        "At MoogleLabs, our team of DevOps experts specializes in delivering high-quality Infrastructure Audit Services. We ensure smooth collaboration and implement changes that align with your performance objectives. Our comprehensive audit report will be your roadmap to success.",
       ],
       button: "Connect with us today",
     },
@@ -193,7 +193,7 @@ const page: ServicePageData = {
     },
     {
       q: "How much Infrastructure Audit Services cost?",
-      a: "The cost of Infrastructure Audit Services can vary widely based on factors such as the complexity of your infrastructure, the scope of the audit, and the specific requirements of your organization. Our software experts at MoogleLabs will provide a customized quote for you to get an accurate pricing estimate tailored to your needs.",
+      a: "The cost of Infrastructure Audit Services can vary widely based on factors such as the complexity of your infrastructure, the scope of the audit, and the specific requirements of your organization. Our software experts at MoogleLabs will provide a customized quote for you to get an accurate pricing estimate suited to your needs.",
     },
     {
       q: "How does an infrastructure audit report help build a sustainable business?",

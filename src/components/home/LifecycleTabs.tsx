@@ -2,6 +2,10 @@
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
+function stageNumber(index: number): string {
+  return String(index + 1).padStart(2, "0");
+}
+
 export interface StageView {
   name: string;
   focus: string;
@@ -15,8 +19,7 @@ export function LifecycleTabs({ stages }: { stages: StageView[] }) {
   const [current, setCurrent] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // Every stage's text is stacked in the same grid cell and only the current one is visible, so
-  // each card is as tall as its longest stage: switching stages never moves the page below.
+  // Stack each field so that changing stages keeps the panel height steady.
   const stack = (render: (s: StageView) => ReactNode) => (
     <div className="lc-stack">
       {stages.map((s, i) => (
@@ -49,7 +52,7 @@ export function LifecycleTabs({ stages }: { stages: StageView[] }) {
   };
 
   return (
-    <>
+    <div className="lc-module">
       <div className="lc-track" role="tablist" aria-label="Lifecycle stages" onKeyDown={onKeyDown}>
         {stages.map((s, i) => (
           <button
@@ -66,14 +69,14 @@ export function LifecycleTabs({ stages }: { stages: StageView[] }) {
             tabIndex={i === current ? 0 : -1}
             onClick={() => setCurrent(i)}
           >
-            <span className="st-d">{String(i + 1).padStart(2, "0")}</span>
+            <span className="st-d">{stageNumber(i)}</span>
             <b>{s.name}</b>
           </button>
         ))}
       </div>
       <div className="lc-panel" id="lc-panel" role="tabpanel" aria-labelledby={`lc-tab-${current}`}>
         <h3 className="lc-name">
-          {String(current + 1).padStart(2, "0")}. {stages[current].name}
+          {stageNumber(current)}. {stages[current].name}
         </h3>
         <div className="lc-c">
           <h4>Focus:</h4>
@@ -85,25 +88,23 @@ export function LifecycleTabs({ stages }: { stages: StageView[] }) {
             <p className="lc-x">{s.execution}</p>
           ))}
         </div>
-        <div className="lc-c">
+        <div className="lc-c lc-outcome">
           <h4>Enterprise Outcome:</h4>
           {stack((s) => (
             <p>{s.outcome}</p>
           ))}
-        </div>
-        <div className="lc-c">
-          <h4>Solves:</h4>
+          <h4 className="lc-sub">Solves:</h4>
           {stack((s) => (
             <div className="lc-links">
               {s.links.map((l) => (
                 <a key={l.label} href={l.href}>
-                  {l.label} &#8594;
+                  {l.label} <span aria-hidden="true">&#8594;</span>
                 </a>
               ))}
             </div>
           ))}
         </div>
       </div>
-    </>
+    </div>
   );
 }

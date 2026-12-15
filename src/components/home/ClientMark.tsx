@@ -16,9 +16,14 @@ export function ClientMark({ client, hidden = false }: { client: Client; hidden?
       className={logoClass(logo)}
       src={withBase(logo.src)}
       alt={hidden ? "" : name}
+      // The marquee's second copy: marked so reduced-motion styles (.marq [aria-hidden]) drop it,
+      // as they do for the text names. Without it every logo showed twice when motion is reduced.
+      aria-hidden={hidden || undefined}
       width={logo.width}
       height={logo.height}
       decoding="async"
+      // Low priority: React would otherwise preload all twelve ahead of the page's CSS and scripts.
+      fetchPriority="low"
     />
   );
 }
@@ -29,7 +34,7 @@ export function clientsHtml(clients: Client[]): string {
   return clients
     .map(({ name, logo }) =>
       logo
-        ? `<img class="${logoClass(logo)}" src="${esc(withBase(logo.src))}" alt="${esc(name)}" width="${logo.width}" height="${logo.height}" decoding="async">`
+        ? `<img class="${logoClass(logo)}" src="${esc(withBase(logo.src))}" alt="${esc(name)}" width="${logo.width}" height="${logo.height}" decoding="async" fetchpriority="low">`
         : `<span>${esc(name)}</span>`,
     )
     .join("");

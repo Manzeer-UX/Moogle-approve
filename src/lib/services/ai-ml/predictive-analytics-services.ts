@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/predictive-analytics-services */
+/** Ported from https://www.mooglelabs.com/predictive-analytics-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -74,11 +74,11 @@ const page: ServicePageData = {
       kind: "cards",
       tone: "soft",
       title: "Our Offerings As The Top Predictive Analytics Company",
-      paras: ["We create bespoke solutions that meet all the business needs of our clients."],
+      paras: ["We create custom solutions that meet all the business needs of our clients."],
       items: [
         {
           title: "Predictive Analytics Consulting",
-          text: "We provide expert guidance to help you identify opportunities for predictive analytics services and solutions, developing tailored strategies to achieve your business objectives. The strategic guidance includes designing analytics roadmap, assessing data maturity, and recommending suitable architecture and tools such as Databricks, Snowflake, and ML flow.",
+          text: "We provide expert guidance to help you identify opportunities for predictive analytics services and solutions, developing custom strategies to achieve your business objectives. The strategic guidance includes designing analytics roadmap, assessing data maturity, and recommending suitable architecture and tools such as Databricks, Snowflake, and ML flow.",
         },
         {
           title: "Predictive Analytics Software Development",
@@ -86,7 +86,7 @@ const page: ServicePageData = {
         },
         {
           title: "Machine Learning Model Deployment",
-          text: "Production-Ready integration for real-time decisions becomes possible with our predictive analytics services. It includes implementation of CI/CD pipelines for ML with Docker, Kubernetes, and model registries and deployment via REST APIs endpoints for seamless access to predictive insights in your systems.",
+          text: "Production-Ready integration for real-time decisions becomes possible with our predictive analytics services. It includes implementation of CI/CD pipelines for ML with Docker, Kubernetes, and model registries and deployment via REST APIs endpoints for smooth access to predictive insights in your systems.",
         },
         {
           title: "Machine learning Model Development",
@@ -98,7 +98,7 @@ const page: ServicePageData = {
         },
         {
           title: "Data Understanding & Feature Management",
-          text: "We work closely with your team to gain a deep understanding of your data, identifying key variables and relationships that can be leveraged for predictive analysis. Building on this foundation for high-quality predictive models, we perform data profiling, exploratory analysis, and correlation studies. Then, we build and manage features with tools like Tecton and Feast to enable scalable, reusable ML inputs.",
+          text: "We work closely with your team to gain a deep understanding of your data, identifying key variables and relationships that can be used for predictive analysis. Building on this foundation for high-quality predictive models, we perform data profiling, exploratory analysis, and correlation studies. Then, we build and manage features with tools like Tecton and Feast to enable scalable, reusable ML inputs.",
         },
       ],
     },
@@ -133,7 +133,7 @@ const page: ServicePageData = {
         },
         {
           title: "Demand Forecasting",
-          text: "Leverage the time series models to accurately predict customer demand using ARIMA, Prophet, or LSTM networks to forecast sales, inventory needs, and seasonal demand. Integrate external signal analysis with Whisper-based sentiment detection for higher accuracy.",
+          text: "Use the time series models to accurately predict customer demand using ARIMA, Prophet, or LSTM networks to forecast sales, inventory needs, and seasonal demand. Integrate external signal analysis with Whisper-based sentiment detection for higher accuracy.",
         },
         {
           title: "Predictive Maintenance",
@@ -178,15 +178,15 @@ const page: ServicePageData = {
         },
         {
           title: "Develop a Strategy",
-          text: "We'll create a tailored plan that aligns with your business objectives and leverages the latest predictive analytics techniques.",
+          text: "We'll create a custom plan that aligns with your business objectives and uses the latest predictive analytics techniques.",
         },
         {
           title: "Build Custom Solutions",
-          text: "Our team of experts will develop innovative solutions that meet your specific needs and deliver actionable insights.",
+          text: "Our team of experts will develop new solutions that meet your specific needs and deliver actionable insights.",
         },
         {
           title: "Deploy and Manage",
-          text: "We'll ensure seamless integration of your predictive models into your existing systems and provide ongoing support and maintenance.",
+          text: "We'll ensure smooth integration of your predictive models into your existing systems and provide ongoing support and maintenance.",
         },
         {
           title: "Measure Success",
@@ -199,12 +199,12 @@ const page: ServicePageData = {
       tone: "dark",
       title: "Why Do Companies Choose Us?",
       paras: [
-        "With several predictive analytics companies in the market, we understand the importance of standing out and that means offering the best services to every client. Businesses leverage our services because:",
+        "With several predictive analytics companies in the market, we understand the importance of standing out and that means offering the best services to every client. Businesses use our services because:",
       ],
       items: [
         {
           title: "Deep domain expertise",
-          text: "Our team possesses extensive experience in a wide range of industries, allowing us to tailor our solutions to your specific needs.",
+          text: "Our team possesses extensive experience in a wide range of industries, allowing us to adapt our solutions to your specific needs.",
         },
         {
           title: "Proven track record",
@@ -212,7 +212,7 @@ const page: ServicePageData = {
         },
         {
           title: "Commitment to innovation",
-          text: "We stay at the forefront of predictive analytics technology to provide you with the most advanced solutions.",
+          text: "We stay up to date with predictive analytics technology to provide you with the most advanced solutions.",
         },
         {
           title: "Customer-centric approach",
@@ -232,7 +232,7 @@ const page: ServicePageData = {
   faq: [
     {
       q: "Why is predictive analytics important?",
-      a: "Predictive analytics services is a tool for businesses that want to gain insights to create customer-centric strategy. It helps them leverage business data to comprehend customer behavior and personalize services for long-term retention.",
+      a: "Predictive analytics services is a tool for businesses that want to gain insights to create customer-centric strategy. It helps them use business data to comprehend customer behavior and personalize services for long-term retention.",
     },
     {
       q: "What are the four pillars of predictive analytics?",
@@ -240,7 +240,7 @@ const page: ServicePageData = {
     },
     {
       q: "What are some examples of predictive analytics?",
-      a: "Businesses leverage predictive analytics for predictions of all sorts, including churn prediction, demand forecasting, marketing campaign optimization, and so much more. Machine learning Predictive analytics consulting services are the perfect tool to assist you in finding the best application of the technology for your business operations.",
+      a: "Businesses use predictive analytics for predictions of all sorts, including churn prediction, demand forecasting, marketing campaign optimization, and so much more. Machine learning Predictive analytics consulting services are the perfect tool to assist you in finding the best application of the technology for your business operations.",
     },
     {
       q: "How much does the predictive analytics project cost?",
@@ -248,7 +248,7 @@ const page: ServicePageData = {
     },
     {
       q: "Can predictive analytics platform play a role in real-time decision-making?",
-      a: "Predictive analytics services and platforms have a huge role in real-time decision-making. This software leverage machine learning and artificial intelligence to get real-time insights from current data and provides insights to optimize operations and improve outcomes.",
+      a: "Predictive analytics services and platforms have a huge role in real-time decision-making. This software uses machine learning and artificial intelligence to get real-time insights from current data and provides insights to optimize operations and improve outcomes.",
     },
   ],
 };

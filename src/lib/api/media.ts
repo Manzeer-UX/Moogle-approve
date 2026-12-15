@@ -5,9 +5,10 @@ import { PUBLIC_API_BASE, SITE_URL } from "./config";
  *   /uploads/...                      -> served by the backend (proxied here, or PUBLIC_API_BASE)
  *   /api/uploads/...                  -> same file, normalised to /uploads/...
  *   /logo/testimonial-platforms/...   -> backend-hosted platform logos
+ *   /images/...                       -> backend-hosted images that older articles reference
  *   https://...                       -> used as is
  */
-const BACKEND_MEDIA = /^\/(uploads|logo\/testimonial-platforms)\//;
+const BACKEND_MEDIA = /^\/(uploads|logo\/testimonial-platforms|images)\//;
 
 export function mediaUrl(src: string | null | undefined): string | undefined {
   const value = src?.trim();

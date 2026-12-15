@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/manufacturing-software-development */
+/** Ported from https://www.mooglelabs.com/manufacturing-software-development. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -68,7 +68,7 @@ const page: ServicePageData = {
       eyebrow: "Overview",
       title: "Infusing AI Solutions Into Manufacturing",
       paras: [
-        "Developing software solutions for manufacturing giants across the globe, MoogleLabs enables you to meet your long-term revenue goals. From automating operations to advanced supply chain management, we help you yield robust and reliable productivity solutions. From added transparency to improved asset management, we help you yield the best of web, desktop, and mobile solutions.",
+        "Developing software solutions for manufacturing giants across the globe, MoogleLabs enables you to meet your long-term revenue goals. From automating operations to advanced supply chain management, we help you yield reliable productivity solutions. From added transparency to improved asset management, we help you yield the best of web, desktop, and mobile solutions.",
       ],
     },
     {
@@ -84,7 +84,7 @@ const page: ServicePageData = {
         },
         {
           title: "Order & Inventory Management Software",
-          text: "From streamlining your orders to improved operational efficiency, we help you with comprehensive order and inventory management software solutions.",
+          text: "From simplifying your orders to improved operational efficiency, we help you with comprehensive order and inventory management software solutions.",
         },
         {
           title: "Customer Behavior Analysis",
@@ -120,15 +120,15 @@ const page: ServicePageData = {
       items: [
         {
           title: "Industry Expertise",
-          text: "Specialized in crafting solutions tailored to manufacturing needs, we bring a wealth of industry expertise to optimize processes and drive growth.",
+          text: "Specialized in crafting solutions suited to manufacturing needs, we bring a wealth of industry expertise to optimize processes and drive growth.",
         },
         {
           title: "Innovative Approach",
-          text: "Guided by innovation, MoogleLabs helps you to stay ahead with the latest technologies, ensuring all our software solutions are at the forefront of industry trends.",
+          text: "Guided by innovation, MoogleLabs helps you to stay ahead with the latest technologies, ensuring all our software solutions are up to date with industry trends.",
         },
         {
           title: "Tailored to Your Business",
-          text: "We take a personalised approach, working closely to understand your unique requirements, ensuring seamless integration and maximum impact on your workflows.",
+          text: "We take a personalised approach, working closely to understand your unique requirements, ensuring smooth integration and maximum impact on your workflows.",
         },
         {
           title: "Proven Success",
@@ -140,7 +140,7 @@ const page: ServicePageData = {
   faq: [
     {
       q: "How does custom manufacturing software benefit my business?",
-      a: "Custom manufacturing software streamlines operations, enhances efficiency, reduces errors, and provides tailored solutions for optimized performance.",
+      a: "Custom manufacturing software simplifies operations, enhances efficiency, reduces errors, and provides custom solutions for optimized performance.",
     },
     {
       q: "What is the typical timeline for developing manufacturing software?",

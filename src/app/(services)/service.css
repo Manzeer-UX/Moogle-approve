@@ -10,26 +10,6 @@ section.band.svc-hero {
   overflow: hidden;
   padding-block: 64px 88px;
 }
-.svc-hero::before {
-  content: "";
-  position: absolute;
-  width: 820px;
-  height: 820px;
-  border-radius: 50%;
-  right: -300px;
-  top: -360px;
-  background: radial-gradient(circle, rgba(242, 169, 59, 0.18), rgba(232, 97, 60, 0.07) 42%, transparent 68%);
-}
-.svc-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  opacity: 0.3;
-  mask-image: radial-gradient(ellipse at 25% 20%, #000, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at 25% 20%, #000, transparent 70%);
-}
 .svc-hero .in {
   position: relative;
   z-index: 1;
@@ -46,7 +26,7 @@ section.band.svc-hero {
   color: var(--ink-3);
 }
 .crumb a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .crumb b {
   color: var(--ink-2);
@@ -54,8 +34,7 @@ section.band.svc-hero {
 }
 .svc-hero .eyebrow {
   margin-top: 22px;
-  color: var(--accent);
-  letter-spacing: 1.6px;
+  color: var(--accent-ink);
 }
 .svc-hero h1 {
   margin-top: 16px;
@@ -159,7 +138,7 @@ section.band.svc-hero {
   margin-top: 14px;
   font-size: 14px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ---------- sections ---------- */
@@ -174,16 +153,6 @@ section.band.svc-sec {
   overflow: hidden;
   background: var(--night);
   color: #fff;
-}
-.svc-dark::before {
-  content: "";
-  position: absolute;
-  width: 640px;
-  height: 640px;
-  border-radius: 50%;
-  right: -240px;
-  top: -300px;
-  background: radial-gradient(circle, rgba(232, 97, 60, 0.3), transparent 65%);
 }
 .svc-dark .in {
   position: relative;
@@ -202,7 +171,7 @@ section.band.svc-sec {
 }
 .svc-head .eyebrow,
 .svc-intro .eyebrow {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .svc-dark .svc-head .eyebrow,
 .svc-dark .svc-intro .eyebrow {
@@ -226,11 +195,8 @@ section.band.svc-sec {
 }
 .svc-label {
   margin-top: 28px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--ink-3);
 }
 .svc-dark .svc-label {
@@ -257,10 +223,7 @@ section.band.svc-sec {
   font-size: clamp(26px, 2.6vw, 34px);
   line-height: 1.1;
   letter-spacing: -0.02em;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-ink);
 }
 .svc-stats span {
   display: block;
@@ -325,7 +288,7 @@ section.band.svc-sec {
   height: 40px;
   border-radius: 12px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 700;
@@ -424,11 +387,9 @@ section.band.svc-sec {
   height: 48px;
   border-radius: 50%;
   background: var(--grad);
-  color: #fff;
-  font-family: var(--mono);
+  color: var(--on-accent);
   font-size: 14px;
   font-weight: 700;
-  box-shadow: 0 6px 16px rgba(232, 97, 60, 0.22);
 }
 .svc-steps h3,
 .svc-check h3 {
@@ -497,6 +458,17 @@ section.band.svc-sec {
   font-weight: 600;
 }
 
+/* Inside a dark band everything inherits the band's white text. The checklist cards and the
+   chips stay light there, so their titles and labels were white on white (invisible); the steps
+   have no card, so their dark-grey descriptions sat on the dark background (2:1). */
+.svc-dark .svc-check li,
+.svc-dark .svc-chips li {
+  color: var(--ink);
+}
+.svc-dark .svc-steps p {
+  color: var(--night-ink);
+}
+
 /* a section's own button; a heading-only intro spans the full width */
 .svc-btn {
   margin-top: 28px;
@@ -506,7 +478,7 @@ section.band.svc-sec {
 }
 .svc-sec .svc-btn:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .svc-dark .svc-btn {
   background: transparent;
@@ -592,10 +564,7 @@ section.band.svc-sec {
   font-size: 72px;
   line-height: 1;
   font-weight: 800;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-ink);
 }
 .svc-quote blockquote {
   margin: 0;
@@ -657,7 +626,8 @@ section.band.svc-sec {
   position: absolute;
   right: 24px;
   top: 22px;
-  color: var(--orange);
+  /* 3:1 on white: the stars are the only visible form of the rating here */
+  color: #c67410;
   font-size: 15px;
   letter-spacing: 2px;
 }
@@ -713,7 +683,7 @@ section.band.svc-sec {
   padding-top: 14px;
   font-style: normal;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ---------- case studies ---------- */
@@ -735,7 +705,7 @@ section.band.svc-sec {
 }
 .svc-tabs button:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .svc-tabs button[aria-pressed="true"] {
   background: var(--ink);
@@ -812,7 +782,7 @@ section.band.blog-hero.svc-hero + section.band.svc-sec {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 700;
@@ -831,7 +801,7 @@ section.band.blog-hero.svc-hero + section.band.svc-sec {
 }
 
 .svc-cases h3 a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 /* tech stack chips under a case study's description (the backend's `chips`): the case study
    grid and the "Similar Case study" cards. ul.svc-tech > li outranks .svc-cases li. */
@@ -859,14 +829,14 @@ ul.svc-tech > li {
   padding-top: 14px;
   font-size: 14px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .svc-all {
   margin-top: 28px;
 }
 .svc-sec .svc-all:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ---------- insights ---------- */
@@ -885,7 +855,7 @@ ul.svc-tech > li {
   background: var(--card);
 }
 .svc-insights h3 a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .svc-insights time {
   display: block;
@@ -918,19 +888,8 @@ section.band.svc-banner-s:has(+ section.svc-soft, + section.svc-dark) {
   gap: 32px;
   padding: 40px 48px;
   border-radius: 24px;
-  background: linear-gradient(140deg, var(--night) 30%, #3a2018);
+  background: var(--night);
   color: #fff;
-}
-.svc-banner::before {
-  content: "";
-  position: absolute;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  left: -160px;
-  bottom: -260px;
-  background: rgba(232, 97, 60, 0.3);
-  filter: blur(70px);
 }
 .svc-banner > * {
   position: relative;
@@ -1026,10 +985,7 @@ section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child)
   font-size: clamp(26px, 2.4vw, 34px);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-ink);
 }
 .svc-fact-sep {
   position: absolute;
@@ -1177,7 +1133,7 @@ section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child)
   height: 36px;
   border-radius: 10px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 700;
@@ -1185,7 +1141,7 @@ section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child)
 }
 .svc-tc-list button[aria-selected="true"] .svc-tc-n {
   background: var(--grad);
-  color: #fff;
+  color: var(--on-accent);
 }
 .svc-tc-label {
   grid-area: label;
@@ -1249,7 +1205,7 @@ section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child)
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 1px;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .svc-tc-cards h4 {
   margin: 10px 0 0;
@@ -1308,10 +1264,7 @@ section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child)
 
 /* ---------- testimonials page (/testimonial) ---------- */
 .tm-hero h1 .tm-accent {
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
 }
 section.band.tm-hero + section.band.tm-sec {
   padding-top: 0;
@@ -1349,10 +1302,7 @@ section.band.tm-hero + section.band.tm-sec {
   font-size: 56px;
   line-height: 1;
   font-weight: 800;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-ink);
 }
 /* platform badge: the Upwork / Clutch logos are partly white, so they sit on a dark pill */
 .tm-platform {
@@ -1419,7 +1369,8 @@ section.band.tm-hero + section.band.tm-sec {
   font-weight: 500;
 }
 .tm-stars {
-  color: var(--orange);
+  /* 3:1 on white (and 5:1 on the dark featured card) */
+  color: #c67410;
   letter-spacing: 2px;
 }
 .tm-stars span {
@@ -1434,10 +1385,18 @@ section.band.tm-hero + section.band.tm-sec {
   font: inherit;
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+  position: relative;
+}
+/* The text is 21px tall: this widens the area that takes a tap to 25px without moving anything
+   (WCAG 2.5.8 asks for 24px). */
+.tm-more::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
 }
 .tm-more:hover {
   color: var(--ink);
@@ -1445,7 +1404,7 @@ section.band.tm-hero + section.band.tm-sec {
 /* the hero's review: larger, on a dark card like the live page */
 .tm-featured {
   padding: 64px 32px 28px;
-  background: linear-gradient(140deg, var(--night) 30%, #3a2018);
+  background: var(--night);
   border-color: var(--night-line);
   box-shadow: 0 34px 70px rgba(22, 20, 26, 0.18);
 }
@@ -1573,7 +1532,7 @@ section.band.tm-hero + section.band.tm-sec {
   font-weight: 700;
   letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .svc-cards.compact .svc-points {
   margin-top: 10px;
@@ -1872,8 +1831,20 @@ section.band.tm-hero + section.band.tm-sec {
   transition: color 0.15s;
 }
 .svc-faq summary:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .svc-faq details:not([open]):hover {
   border-color: rgba(232, 97, 60, 0.35);
+}
+/* Dark surfaces: muted, accent and status text use the lighter values that stay readable on dark. */
+.svc-dark,
+.svc-banner,
+.tm-platform,
+.tm-featured {
+  --ink-3:#b5aeb9;
+  --accent-ink:#f4966f;
+  --orange-ink:#f2a93b;
+  --green-ink:#5fe0ad;
+  --bad-ink:#ff8a7a;
+  --grad-text:var(--grad);
 }

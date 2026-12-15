@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/supply-chain-and-logistics */
+/** Ported from https://www.mooglelabs.com/supply-chain-and-logistics. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -13,7 +13,7 @@ const page: ServicePageData = {
   hero: {
     title: "Redefining Logistics &",
     accent: "Supply Chain Industry",
-    lede: "MoogleLabs leverages IoT for real-time monitoring, Big Data for game-changing insights, and AR/VR for immersive training and operations.",
+    lede: "MoogleLabs uses IoT for real-time monitoring, Big Data for valuable insights, and AR/VR for immersive training and operations.",
     button: "Let's Connect",
   },
   flow: {
@@ -81,11 +81,11 @@ const page: ServicePageData = {
       items: [
         {
           title: "Blockchain Technology & Smart Contracts",
-          text: "Ensure secure and transparent transactions within your supply chain with cutting-edge blockchain technology and automated smart contracts.",
+          text: "Ensure secure and transparent transactions within your supply chain with advanced blockchain technology and automated smart contracts.",
         },
         {
           title: "Intelligent Warehousing Solutions",
-          text: "Optimize storage, retrieval, and inventory management processes with state-of-the-art technology-driven warehousing solutions.",
+          text: "Optimize storage, retrieval, and inventory management processes with modern technology-driven warehousing solutions.",
         },
         {
           title: "Real-time Vehicle Fleet Management",
@@ -93,11 +93,11 @@ const page: ServicePageData = {
         },
         {
           title: "Supply Chain Management Systems",
-          text: "Streamline and optimize end-to-end supply chain processes for seamless operations, enhanced visibility, and improved decision-making.",
+          text: "Simplify and optimize end-to-end supply chain processes for smooth operations, enhanced visibility, and improved decision-making.",
         },
         {
           title: "Tailored IoT Solutions",
-          text: "Leverage custom-built Internet of Things (IoT) solutions to collect, analyze, and act on valuable data points within your supply chain.",
+          text: "Use custom-built Internet of Things (IoT) solutions to collect, analyze, and act on valuable data points within your supply chain.",
         },
       ],
     },
@@ -106,7 +106,7 @@ const page: ServicePageData = {
       eyebrow: "Challenges",
       title: "Overcome All Your Conventional Supply Chain Management Challenges",
       paras: [
-        "The conventional supply chain management systems are plagued by numerous inefficiencies From isolated information to tracking of assets, we help you streamline all the laborious processes for added productivity.",
+        "The conventional supply chain management systems are plagued by numerous inefficiencies From isolated information to tracking of assets, we help you simplify all the laborious processes for added productivity.",
       ],
       items: [
         {
@@ -115,7 +115,7 @@ const page: ServicePageData = {
         },
         {
           title: "Costly Data Reconciliation Processes",
-          text: "Integrate a unified data platform to automate & streamline reconciliation processes, reducing costs.",
+          text: "Integrate a unified data platform to automate & simplify reconciliation processes, reducing costs.",
         },
         {
           title: "Disconnected Supply Chain Participants",
@@ -141,7 +141,7 @@ const page: ServicePageData = {
       eyebrow: "Data",
       title: "Get The Power of Data For Your Supply Chain System",
       paras: [
-        "At MoogleLabs, we help you employ advanced automotive and logistics software solutions infused with the capabilities of Big Data and Machine Learning. We help you gain insights that are seamlessly consolidated onto a unified dashboard, providing you with a competitive edge through advanced decision-making.",
+        "At MoogleLabs, we help you employ advanced automotive and logistics software solutions infused with the capabilities of Big Data and Machine Learning. We help you gain insights that are smoothly consolidated onto a unified dashboard, providing you with a competitive edge through advanced decision-making.",
       ],
       items: [
         { title: "AI/ML Solutions" },
@@ -152,46 +152,11 @@ const page: ServicePageData = {
     },
     { kind: "cases" },
     {
-      kind: "checklist",
-      tone: "dark",
-      eyebrow: "Challenges",
-      title: "Management Challenges",
-      paras: [
-        "The conventional supply chain management systems are plagued by numerous inefficiencies From isolated information to tracking of assets, we help you streamline all the laborious processes for added productivity.",
-      ],
-      items: [
-        {
-          title: "Lack of Security & Transparency",
-          text: "Implement blockchain technology to ensure secure and transparent transactions in the supply chain.",
-        },
-        {
-          title: "Costly Data Reconciliation Processes",
-          text: "Integrate a unified data platform to automate & streamline reconciliation processes, reducing costs.",
-        },
-        {
-          title: "Disconnected Supply Chain Participants",
-          text: "Utilize a cloud-based collaborative platform to connect and synchronize all stakeholders in the supply chain.",
-        },
-        {
-          title: "Complicated & Manual Record Keeping Methods",
-          text: "Adopt digital record-keeping systems and automated documentation processes for simplicity and efficiency.",
-        },
-        {
-          title: "Inefficient Asset Traceability",
-          text: "Deploy IoT-based tracking solutions to enable real-time and precise tracking of assets throughout the supply chain.",
-        },
-        {
-          title: "Error-prone & Delayed Business Operations",
-          text: "Implement AI-powered systems to automate processes, minimize errors, and accelerate operations.",
-        },
-      ],
-    },
-    {
       kind: "chips",
       eyebrow: "Technology",
       title: "In-Vehicle Connectivity For Your Logistics",
       paras: [
-        "Being an AI ML development company, we help you enhance the overall ecosystem experience for vehicles by integrating automotive software solutions tailored to major auto platforms.",
+        "Being an AI ML development company, we help you enhance the overall ecosystem experience for vehicles by integrating automotive software solutions suited to major auto platforms.",
       ],
       chips: ["Android Auto", "Apple CarPlay", "Custom Automotive Software Solutions", "Embedded Software Development"],
     },
@@ -199,15 +164,15 @@ const page: ServicePageData = {
   faq: [
     {
       q: "What specific software solutions does MoogleLabs offer for the Supply Chain & Logistics industry?",
-      a: "MoogleLabs provides a range of tailored software solutions including intelligent warehousing, real-time fleet management, blockchain-powered supply chain systems, and more.",
+      a: "MoogleLabs provides a range of custom software solutions including intelligent warehousing, real-time fleet management, blockchain-powered supply chain systems, and more.",
     },
     {
       q: "How can MoogleLabs solutions enhance security in the supply chain?",
-      a: "Our solutions utilize cutting-edge technologies like blockchain and secure authentication methods to ensure data integrity and transparency, safeguarding against potential breaches.",
+      a: "Our solutions utilize advanced technologies like blockchain and secure authentication methods to ensure data integrity and transparency, safeguarding against potential breaches.",
     },
     {
       q: "Can MoogleLabs integrate with existing supply chain management systems?",
-      a: "Yes, our software solutions are designed to seamlessly integrate with existing systems, ensuring a smooth transition without disrupting your current operations.",
+      a: "Yes, our software solutions are designed to integrate with existing systems, ensuring a smooth transition without disrupting your current operations.",
     },
     {
       q: "How do MoogleLabs' IoT solutions address inefficiencies in asset traceability?",

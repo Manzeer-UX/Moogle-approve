@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/real-estate-app-development */
+/** Ported from https://www.mooglelabs.com/real-estate-app-development. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -13,7 +13,7 @@ const page: ServicePageData = {
   hero: {
     title: "Real Estate",
     accent: "Software Development Solutions",
-    lede: "Discover a new era in real estate with MoogleLabs’ AI/ML solutions, streamlining property management and finance with cutting-edge automation.",
+    lede: "Discover a new era in real estate with MoogleLabs’ AI/ML solutions, simplifying property management and finance with advanced automation.",
     button: "Connect Now",
   },
   flow: {
@@ -68,7 +68,7 @@ const page: ServicePageData = {
       eyebrow: "Overview",
       title: "Infusing AI and ML in Real Estate Software Development",
       paras: [
-        "In the dynamic world of real estate, staying ahead requires cutting-edge technology. As Artificial Intelligence (AI) and Machine Learning (ML) are two indispensable tools for revolutionizing how we approach real estate software development, MoogleLabs is all set to transform the way the world experiences real estate. From predictive analytics to personalized customer experiences, we are on a mission to transform the entire real estate industry for unbelievable user experience and productivity.",
+        "In the dynamic world of real estate, staying ahead requires advanced technology. As Artificial Intelligence (AI) and Machine Learning (ML) are two indispensable tools for changing how we approach real estate software development, MoogleLabs is all set to transform the way the world experiences real estate. From predictive analytics to personalized customer experiences, we are on a mission to transform the entire real estate industry for unbelievable user experience and productivity.",
       ],
     },
     {
@@ -84,21 +84,21 @@ const page: ServicePageData = {
       items: [
         {
           title: "Customized CRM Solutions",
-          text: "Tailored customer relationship management systems to streamline your operations.",
+          text: "Custom customer relationship management systems to simplify your operations.",
         },
-        { title: "Predictive Analytics", text: "Leverage data-driven insights for informed decision-making." },
+        { title: "Predictive Analytics", text: "Use data-driven insights for informed decision-making." },
         {
           title: "Property Management Platforms",
           text: "Optimize property operations and enhance user experiences.",
         },
         {
           title: "AI-Powered Search Engines",
-          text: "Empower users with intelligent property search functionalities.",
+          text: "Equip users with intelligent property search functionalities.",
         },
         { title: "Mobile Applications", text: "Extend your reach with intuitive and feature-rich mobile apps." },
         {
           title: "Blockchain Integration",
-          text: "Ensure secure and transparent transactions with cutting-edge blockchain solutions.",
+          text: "Ensure secure and transparent transactions with advanced blockchain solutions.",
         },
       ],
     },
@@ -127,7 +127,7 @@ const page: ServicePageData = {
         },
         {
           title: "Innovation",
-          text: "We embrace the latest technologies to deliver cutting-edge solutions that set you apart.",
+          text: "We embrace the latest technologies to deliver advanced solutions that set you apart.",
         },
         {
           title: "Client-Centric Approach",
@@ -135,7 +135,7 @@ const page: ServicePageData = {
         },
         {
           title: "Data Security",
-          text: "We prioritize the security and confidentiality of your data, implementing robust measures at every stage.",
+          text: "We prioritize the security and confidentiality of your data, implementing reliable measures at every stage.",
         },
         {
           title: "Proven Track Record",
@@ -155,11 +155,11 @@ const page: ServicePageData = {
     },
     {
       q: "How do you ensure data security in real estate software?",
-      a: "We implement robust encryption, secure authentication, and regular security audits to safeguard your data.",
+      a: "We implement strong encryption, secure authentication, and regular security audits to safeguard your data.",
     },
     {
       q: "Can you integrate third-party tools into the software?",
-      a: "Yes, our development process allows seamless integration with various third-party tools to enhance functionality.",
+      a: "Yes, our development process allows smooth integration with various third-party tools to enhance functionality.",
     },
     {
       q: "What ongoing support do you provide after deployment?",

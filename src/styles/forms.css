@@ -30,7 +30,7 @@
   display: block;
   width: 100%;
   padding: 11px 13px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   border-radius: 10px;
   background: var(--bg);
   color: var(--ink);
@@ -40,11 +40,11 @@
 .cform textarea {
   resize: vertical;
 }
+/* Keyboard focus keeps the site's focus ring (the global :focus-visible outline). */
 .cform input:focus,
 .cform select:focus,
 .cform textarea:focus {
-  outline: none;
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
 }
 .cform [aria-invalid="true"] {
   border-color: #b3261e;

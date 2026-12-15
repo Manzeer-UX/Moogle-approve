@@ -36,6 +36,8 @@ const BACKEND_PATHS = [
   "/api/location/country",
   "/uploads/:path*",
   "/logo/testimonial-platforms/:path*",
+  // Backend-hosted images that older articles reference (/images/icons/..., company logos).
+  "/images/:path*",
 ];
 
 const nextConfig: NextConfig = {

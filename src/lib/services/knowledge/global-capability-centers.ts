@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/global-capability-centers */
+/** Ported from https://www.mooglelabs.com/global-capability-centers. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { Item, ServicePageData } from "@/lib/service-types";
 
 const story = (
@@ -228,7 +228,7 @@ const page: ServicePageData = {
         },
         {
           title: "Hybrid / Co-Managed",
-          text: "Shared responsibility model leveraging our operational backbone while you lead technical strategy and business direction.",
+          text: "Shared responsibility model using our operational backbone while you lead technical strategy and business direction.",
           points: ["Shared Risk Profile", "Flexible Staffing"],
         },
       ],

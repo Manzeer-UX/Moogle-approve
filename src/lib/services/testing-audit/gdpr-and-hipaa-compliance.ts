@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/gdpr-and-hipaa-compliance */
+/** Ported from https://www.mooglelabs.com/gdpr-and-hipaa-compliance. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -56,7 +56,7 @@ const page: ServicePageData = {
         },
         {
           title: "Importance of GDPR and HIPAA in AI/ML solutions",
-          text: "As artificial intelligence and machine learning solutions leverage data, a protected entity under Manufacturings from various countries, with EU being the strictest, following the right protocols is necessary when using these products. GDPR compliance solutions are necessary non-compliance can cause up to EUR 20 million (USD $22 million) or 4% of company’s global annual revenue, whichever is higher. In addition, the client’s loss of trust in such instances will be massive, and the overall repercussions will be massive.",
+          text: "As artificial intelligence and machine learning solutions use data, a protected entity under laws from various countries, with EU being the strictest, following the right protocols is necessary when using these products. GDPR compliance solutions are necessary non-compliance can cause up to EUR 20 million (USD $22 million) or 4% of company’s global annual revenue, whichever is higher. In addition, the client’s loss of trust in such instances will be massive, and the overall repercussions will be massive.",
         },
       ],
     },
@@ -69,7 +69,7 @@ const page: ServicePageData = {
       items: [
         {
           title: "GDPR Compliance",
-          text: "We implement data anonymization, Manufacturingful processing, and robust user consent handling using advanced GDPR compliance software. This ensures EU data protection standards are met seamlessly.",
+          text: "We implement data anonymization, lawful processing, and reliable user consent handling using advanced GDPR compliance software. This ensures EU data protection standards are met smoothly.",
         },
         {
           title: "HIPAA Compliance",
@@ -77,7 +77,7 @@ const page: ServicePageData = {
         },
         {
           title: "End-to-End Encryption",
-          text: "All data transmissions are secured with cutting-edge encryption protocols, ensuring no vulnerabilities in transit.",
+          text: "All data transmissions are secured with advanced encryption protocols, ensuring no vulnerabilities in transit.",
         },
         {
           title: "Data Retention and Destruction Policies",
@@ -89,7 +89,7 @@ const page: ServicePageData = {
         },
       ],
       footnote:
-        "These commitments reflect our role as a leader among cybersecurity compliance companies, delivering GDPR solutions and HIPAA compliance solutions tailored to your needs.",
+        "These commitments reflect our role as a leader among cybersecurity compliance companies, delivering GDPR solutions and HIPAA compliance solutions suited to your needs.",
     },
     {
       kind: "cards",
@@ -102,9 +102,9 @@ const page: ServicePageData = {
         {
           title: "GDPR-Focused Practices",
           points: [
-            "Data Subject Rights Management: We empower users with tools to access, rectify, or delete their data, ensuring compliance with GDPR’s data subject rights.",
+            "Data Subject Rights Management: We equip users with tools to access, rectify, or delete their data, ensuring compliance with GDPR’s data subject rights.",
             "GDPR Gap Analysis: Comprehensively review organization’s existing data protection policies and procedures to determine areas of improvement for GDPR compliance.",
-            "EU Data Processing Addendum: Our contracts include addendums that align with EU data protection Manufacturings, safeguarding cross-border data transfers.",
+            "EU Data Processing Addendum: Our contracts include addendums that align with EU data protection laws, safeguarding cross-border data transfers.",
             "Consent Management Tools: Our GDPR compliance solutions feature intuitive consent management systems, making it easy for users to control their data preferences.",
           ],
         },
@@ -118,7 +118,7 @@ const page: ServicePageData = {
         },
       ],
       footnote:
-        "These practices, supported by our expertise as GDPR compliance companies and HIPAA compliance service providers, ensure robust protection across regulatory frameworks.",
+        "These practices, supported by our expertise as GDPR compliance companies and HIPAA compliance service providers, ensure strong protection across regulatory frameworks.",
     },
     {
       kind: "intro",
@@ -126,7 +126,7 @@ const page: ServicePageData = {
       eyebrow: "AI-Driven Compliance",
       title: "Streamline GDPR & HIPAA Compliance with AI",
       paras: [
-        "MoogleLabs leverages AI-driven solutions to enhance GDPR and HIPAA compliance. Our advanced tools analyze your systems, identifying gaps in data protection, privacy policies, and incident response protocols.",
+        "MoogleLabs uses AI-driven solutions to enhance GDPR and HIPAA compliance. Our advanced tools analyze your systems, identifying gaps in data protection, privacy policies, and incident response protocols.",
         "We conduct thorough compliance reviews, verifying privacy assessments, data protection officer roles, and breach reporting procedures for both GDPR and HIPAA. With actionable guidance, we provide practical recommendations to address gaps, ensuring regulatory excellence.",
         "Avoid penalties, build trust, and focus on your core objectives with MoogleLabs’ AI-powered solutions, designed to safeguard your business and ensure GDPR and HIPAA compliance.",
       ],
@@ -188,7 +188,7 @@ const page: ServicePageData = {
       ],
       items: [
         { title: "ISO 27001", text: "Demonstrates our adherence to international information security standards." },
-        { title: "SOC 2", text: "Reflects our robust controls for data security and privacy (if applicable)." },
+        { title: "SOC 2", text: "Reflects our reliable controls for data security and privacy (if applicable)." },
         { title: "HIPAA Seal", text: "Confirms our compliance with HIPAA through signed BAAs with partners." },
         {
           title: "EU-U.S. Data Privacy Framework",

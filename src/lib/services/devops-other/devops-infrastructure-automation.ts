@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/devops-infrastructure-automation */
+/** Ported from https://www.mooglelabs.com/devops-infrastructure-automation. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -108,8 +108,8 @@ const page: ServicePageData = {
       tone: "soft",
       title: "Why You Must Pursue DevOps Infrastructure Automation Services With MoogeLabs?",
       paras: [
-        "Being at the forefront of DevOps and Automation services, we at MoogleLabs bring you a team of experts ready to guide you in integrating Infrastructure Automation Services and Solutions into your business operations, yielding high-quality outcomes. From finding the optimal level of automation within the DevOps culture to avoiding both under and over-automation, we only do measure assessment and implementation when working on Automated Infrastructure Services.",
-        "In our DevOps infrastructure automation services, we prioritize each phase with the selection of platforms, tools, and techniques that ensure seamless automation. Seize this opportunity to unlock substantial value and enhance your agility through Infrastructure Automation and DevOps.",
+        "As one of the leaders in DevOps and Automation services, we at MoogleLabs bring you a team of experts ready to guide you in integrating Infrastructure Automation Services and Solutions into your business operations, yielding high-quality outcomes. From finding the optimal level of automation within the DevOps culture to avoiding both under and over-automation, we only do measure assessment and implementation when working on Automated Infrastructure Services.",
+        "In our DevOps infrastructure automation services, we prioritize each phase with the selection of platforms, tools, and techniques that ensure smooth automation. Seize this opportunity to gain substantial value and enhance your agility through Infrastructure Automation and DevOps.",
       ],
       items: [
         { title: "Achieve a 10X acceleration in software deployment, and of course a faster time to" },
@@ -134,7 +134,7 @@ const page: ServicePageData = {
   faq: [
     {
       q: "What is DevOps Infrastructure Automation?",
-      a: "DevOps Infrastructure Automation Services refers to the practice of utilizing automated tools and processes to efficiently manage and deploy infrastructure, ensuring seamless integration between development and operations teams.",
+      a: "DevOps Infrastructure Automation Services refers to the practice of utilizing automated tools and processes to efficiently manage and deploy infrastructure, ensuring smooth integration between development and operations teams.",
     },
     {
       q: "How does Infrastructure Automation contribute to cost savings?",
@@ -142,11 +142,11 @@ const page: ServicePageData = {
     },
     {
       q: "How can Automated Infrastructure Services benefit my organization?",
-      a: "Automated Infrastructure Services streamline the provisioning, configuration, and management of IT resources, leading to faster deployments, reduced errors, and increased overall operational efficiency.",
+      a: "Automated Infrastructure Services simplify the provisioning, configuration, and management of IT resources, leading to faster deployments, reduced errors, and increased overall operational efficiency.",
     },
     {
       q: "Can I customize Automated Infrastructure Services to suit my specific requirements?",
-      a: "Yes, Automated Infrastructure Services can be tailored to align with your organization's unique needs and preferences, providing a flexible and scalable solution.",
+      a: "Yes, Automated Infrastructure Services can be adapted to align with your organization's unique needs and preferences, providing a flexible and scalable solution.",
     },
   ],
 };

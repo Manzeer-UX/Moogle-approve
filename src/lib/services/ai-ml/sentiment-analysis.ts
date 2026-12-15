@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/sentiment-analysis */
+/** Ported from https://www.mooglelabs.com/sentiment-analysis. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -69,8 +69,8 @@ const page: ServicePageData = {
       paras: [
         "In the digital age, where online interactions are becoming increasingly prevalent, understanding the nuances of human sentiment is crucial for businesses. While humans can intuitively grasp the underlying emotions and intentions behind communication, computers require explicit training to decipher these subtleties.",
         "Sentiment analysis is a powerful natural language processing (NLP) technique that bridges this gap. By analyzing unstructured text data, sentiment analysis algorithms can identify the sentiment polarity of a given text, categorizing it as positive, negative, or neutral. This capability is particularly valuable in the context of online conversations, where emojis, punctuation, and images are often used to convey emotions that may not be immediately apparent to computers.",
-        "The significance of sentiment analysis cannot be overstated in today's competitive landscape. With 89% of companies vying for customer satisfaction, traditional survey methods are often inadequate for capturing the full spectrum of customer sentiment. Sentiment analysis offers a more comprehensive and timely approach by extracting insights from vast amounts of online data.",
-        "By leveraging the power of artificial intelligence and machine learning, businesses can harness sentiment analysis to gain a deeper understanding of their audience. This knowledge can inform marketing strategies, product development, and customer support initiatives, ultimately leading to improved customer satisfaction and loyalty.",
+        "The significance of sentiment analysis cannot be overstated in a competitive market. With 89% of companies vying for customer satisfaction, traditional survey methods are often inadequate for capturing the full spectrum of customer sentiment. Sentiment analysis offers a more comprehensive and timely approach by extracting insights from vast amounts of online data.",
+        "By using the power of artificial intelligence and machine learning, businesses can harness sentiment analysis to gain a deeper understanding of their audience. This knowledge can inform marketing strategies, product development, and customer support initiatives, ultimately leading to improved customer satisfaction and loyalty.",
       ],
     },
     {
@@ -78,12 +78,12 @@ const page: ServicePageData = {
       tone: "soft",
       title: "Cutting-Edge Sentiment Analysis Services",
       paras: [
-        "Unlock the power of data-driven insights with MoogleLabs’ cutting-edge sentiment analysis services. Our AI-powered solutions empower businesses, from startups to global enterprises, to understand public opinion, enhance customer experiences, and stay ahead of the competition.",
+        "Make full use of data-driven insights with MoogleLabs’ advanced sentiment analysis services. Our AI-powered solutions support businesses, from startups to global enterprises, to understand public opinion, enhance customer experiences, and stay ahead of the competition.",
       ],
       items: [
         {
           title: "Advanced Sentiment Analysis Algorithms",
-          text: "Our state-of-the-art algorithms go beyond basic sentiment classification, capturing nuanced emotions and complex language patterns. Gain deeper insights into customer perceptions with unparalleled accuracy.",
+          text: "Our modern algorithms go beyond basic sentiment classification, capturing nuanced emotions and complex language patterns. Gain deeper insights into customer perceptions with unparalleled accuracy.",
         },
         {
           title: "Real-time Sentiment Analysis",
@@ -95,7 +95,7 @@ const page: ServicePageData = {
         },
         {
           title: "Customized Sentiment Scoring",
-          text: "Tailored to your industry, our sentiment scoring models align with your unique business goals. Receive precise, actionable insights customized to your specific needs.",
+          text: "Suited to your industry, our sentiment scoring models align with your unique business goals. Receive precise, actionable insights customized to your specific needs.",
         },
         {
           title: "Social Media Sentiment Analysis",
@@ -124,7 +124,7 @@ const page: ServicePageData = {
       tone: "soft",
       title: "Why Businesses Need Sentiment Analysis?",
       paras: [
-        "Sentiment analysis is a way for businesses to leverage data overload in a way that improves their business. The AI services can assess the heaps of customer feedback accumulated using social media, and other platforms, offering unbiased insights.",
+        "Sentiment analysis is a way for businesses to use data overload in a way that improves their business. The AI services can assess the heaps of customer feedback accumulated using social media, and other platforms, offering unbiased insights.",
       ],
       label: "Sentiment analysis tools can assist businesses in a variety of ways, including:",
       items: [
@@ -138,7 +138,7 @@ const page: ServicePageData = {
         },
         {
           title: "Get a Competitive Advantage",
-          text: "Leverage insights by tracking public sentiments about competitors and industry trends and outperform competitors. Using tools like Hugging Face models and semantic search to discover opportunities and stay in the market.",
+          text: "Use insights by tracking public sentiments about competitors and industry trends and outperform competitors. Using tools like Hugging Face models and semantic search to discover opportunities and stay in the market.",
         },
         {
           title: "Crisis Prevention",
@@ -176,7 +176,7 @@ const page: ServicePageData = {
         },
         {
           title: "Human Resource",
-          text: "The HR section of businesses can leverage sentiment analysis technology to measure employee satisfaction, analyze job candidates, and identify areas of improvement in employee performance. Use sentiment analysis in surveys, interviews, and performance reviews to improve workplace culture.",
+          text: "The HR section of businesses can use sentiment analysis technology to measure employee satisfaction, analyze job candidates, and identify areas of improvement in employee performance. Use sentiment analysis in surveys, interviews, and performance reviews to improve workplace culture.",
         },
         {
           title: "Marketing & Advertising",
@@ -203,7 +203,7 @@ const page: ServicePageData = {
         },
         {
           title: "Accuracy & Reliability",
-          text: "We can create advanced algorithms and offer continuous improvement to ensure a solution that stays accurate in the world of ever-evolving language patterns.",
+          text: "We can create advanced algorithms and offer continuous improvement to ensure a solution that stays accurate in the world of changing language patterns.",
         },
         {
           title: "Scalability & Flexibility",
@@ -249,11 +249,11 @@ const page: ServicePageData = {
     },
     {
       q: "How do your sentiment analysis services work?",
-      a: "Our sentiment analysis services use advanced machine learning algorithms to process text data and extract sentiment information. We leverage natural language processing techniques to understand the nuances of language and provide accurate results. We can help you create bespoke sentiment analysis tools for your business.",
+      a: "Our sentiment analysis services use advanced machine learning algorithms to process text data and extract sentiment information. We use natural language processing techniques to understand the nuances of language and provide accurate results. We can help you create custom sentiment analysis tools for your business.",
     },
     {
       q: "Does your service offer real-time sentiment analysis?",
-      a: "Yes, our service offers real-time sentiment analysis, allowing you to monitor and analyze sentiment as it happens. This can be particularly useful for tracking social media trends and responding to customer feedback promptly. The tool we create can leverage incoming data to give accurate sentiment analysis at all times.",
+      a: "Yes, our service offers real-time sentiment analysis, allowing you to monitor and analyze sentiment as it happens. This can be particularly useful for tracking social media trends and responding to customer feedback promptly. The tool we create can use incoming data to give accurate sentiment analysis at all times.",
     },
     {
       q: "What is the best model for sentiment analysis?",

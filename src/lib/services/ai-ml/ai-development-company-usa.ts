@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/ai-development-company-usa */
+/** Ported from https://www.mooglelabs.com/ai-development-company-usa. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -91,7 +91,7 @@ const page: ServicePageData = {
           items: [
             {
               title: "AI Consulting Services",
-              text: "Upgrade your business strategy with our end-to-end AI consulting services. We help enterprises identify high-impact use cases, build a secure tech stack, and deploy transformative AI solutions. From roadmap creation to implementation, our goal is to drive efficiency, scalability, and sustainable growth.",
+              text: "Upgrade your business strategy with our end-to-end AI consulting services. We help enterprises identify high-impact use cases, build a secure tech stack, and deploy AI solutions. From roadmap creation to implementation, our goal is to drive efficiency, scalability, and sustainable growth.",
             },
             {
               title: "AI Integration",
@@ -107,7 +107,7 @@ const page: ServicePageData = {
             },
             {
               title: "AI Governance & Compliance Consulting",
-              text: "Leverage our consulting services to establish a well-connected, end-to-end process for responsible AI, including integrating governance, managing associated risks, and facilitating collaboration across relevant stakeholders.",
+              text: "Use our consulting services to establish a well-connected, end-to-end process for responsible AI, including integrating governance, managing associated risks, and facilitating collaboration across relevant stakeholders.",
             },
           ],
         },
@@ -116,15 +116,15 @@ const page: ServicePageData = {
           items: [
             {
               title: "Generative AI",
-              text: "Unlock the power of generative technologies with our expertise in GPT‑4, DALL‑E, Midjourney, RAG, and Multimodal LLMs. Leverage them to enhance creativity, automate workflows, and power business innovation, across design, marketing, and data-driven operations.",
+              text: "Make full use of generative technologies with our expertise in GPT‑4, DALL‑E, Midjourney, RAG, and Multimodal LLMs. Use them to enhance creativity, automate workflows, and power business innovation, across design, marketing, and data-driven operations.",
             },
             {
               title: "Tailored LLMs for Enterprises",
-              text: "Empower your organization with custom-trained LLMs optimized for internal data and workflows. Using Retrieval-Augmented Generation (RAG) and continuous learning pipelines, we ensure your enterprise AI remains current, secure, and performance-focused.",
+              text: "Equip your organization with custom-trained LLMs optimized for internal data and workflows. Using Retrieval-Augmented Generation (RAG) and continuous learning pipelines, we ensure your enterprise AI remains current, secure, and performance-focused.",
             },
             {
               title: "Custom AI Development",
-              text: "Our AI engineers design tailor-made AI solutions that fit your unique requirements. Whether it’s an AI-driven application, a recommendation engine, or NLP-powered software. Using frameworks like TensorFlow, PyTorch, and Scikit-learn, we deliver enterprise-grade performance and integration.",
+              text: "Our AI engineers design custom AI solutions that fit your unique requirements. Whether it’s an AI-driven application, a recommendation engine, or NLP-powered software. Using frameworks like TensorFlow, PyTorch, and Scikit-learn, we deliver enterprise-grade performance and integration.",
             },
             {
               title: "Computer Vision",
@@ -132,7 +132,7 @@ const page: ServicePageData = {
             },
             {
               title: "Natural Language Processing (NLP)",
-              text: "Make sense of unstructured text through cutting-edge NLP. From entity recognition and sentiment analysis to statistical and linguistic modeling, we enable smarter automation and better decision-making across your business ecosystem.",
+              text: "Make sense of unstructured text through advanced NLP. From entity recognition and sentiment analysis to statistical and linguistic modeling, we enable smarter automation and better decision-making across your business ecosystem.",
             },
             {
               title: "AI Audio Intelligence",
@@ -148,15 +148,15 @@ const page: ServicePageData = {
             },
             {
               title: "AI Agent & Copilot Development",
-              text: "Boost productivity with AI Agents and Copilots designed to automate workflows, assist with decision-making, and optimize operations. Built on platforms like Cursor, Replit, and Bubble.io, these intelligent copilots integrate seamlessly into daily business processes.",
+              text: "Boost productivity with AI Agents and Copilots designed to automate workflows, assist with decision-making, and optimize operations. Built on platforms like Cursor, Replit, and Bubble.io, these intelligent copilots integrate into daily business processes.",
             },
             {
               title: "AI Solutions for Mobile Apps",
-              text: "Future-proof your mobile applications by embedding AI into their core. We design AI-powered mobile solutions that personalize experiences, automate responses, and provide top-tier security while maintaining a sleek user experience.",
+              text: "Prepare your mobile applications for the future by embedding AI into their core. We design AI-powered mobile solutions that personalize experiences, automate responses, and provide top-tier security while maintaining a sleek user experience.",
             },
             {
               title: "Enterprise AI Development",
-              text: "Strengthen your organization’s AI backbone with scalable, enterprise-level solutions. We design and deploy domain-specific AI systems that enhance operations, streamline decision-making, and accelerate digital transformation across departments.",
+              text: "Strengthen your organization’s AI backbone with scalable, enterprise-level solutions. We design and deploy domain-specific AI systems that enhance operations, simplify decision-making, and accelerate digital transformation across departments.",
             },
           ],
         },
@@ -177,7 +177,7 @@ const page: ServicePageData = {
             },
             {
               title: "Smart AI Assistants & Chatbots",
-              text: "Transform customer engagement with intelligent chatbots and voice assistants featuring advanced intent detection, emotional tone recognition, and seamless voice/text integration. We build cross-platform conversational AI that enriches user experience and adds measurable business value.",
+              text: "Transform customer engagement with intelligent chatbots and voice assistants featuring advanced intent detection, emotional tone recognition, and smooth voice/text integration. We build cross-platform conversational AI that enriches user experience and adds measurable business value.",
             },
             {
               title: "Prompt Engineering",
@@ -190,7 +190,7 @@ const page: ServicePageData = {
           items: [
             {
               title: "Data Engineering",
-              text: "Empower your AI systems with clean, structured, and reliable data pipelines. Our data engineering services support semantic search, vector databases, and efficient data orchestration, providing a robust foundation for analytics and machine learning.",
+              text: "Equip your AI systems with clean, structured, and reliable data pipelines. Our data engineering services support semantic search, vector databases, and efficient data orchestration, providing a reliable foundation for analytics and machine learning.",
             },
             {
               title: "AI Security",
@@ -198,7 +198,7 @@ const page: ServicePageData = {
             },
             {
               title: "Recommendation Engines",
-              text: "Deliver personalized recommendations that improve engagement and drive conversions. Our team builds precision-focused recommendation systems, leveraging advanced analytics and ML algorithms to boost customer satisfaction and revenue growth.",
+              text: "Deliver personalized recommendations that improve engagement and drive conversions. Our team builds precision-focused recommendation systems, using advanced analytics and ML algorithms to boost customer satisfaction and revenue growth.",
             },
             {
               title: "Fine-Tuning LLMs",
@@ -230,7 +230,7 @@ const page: ServicePageData = {
         },
         {
           title: "AI for Cybersecurity",
-          text: "Leveraging artificial intelligence to put your services to test against real world threats, automating threat detection, and improving response time.",
+          text: "Using artificial intelligence to put your services to test against real world threats, automating threat detection, and improving response time.",
         },
         {
           title: "Neural Search & Vector Databases",
@@ -247,7 +247,7 @@ const page: ServicePageData = {
       tone: "soft",
       title: "Leverage AI Across Verticals",
       paras: [
-        "MoogleLabs delivers tailored AI and ML solutions designed to meet the unique challenges of key industries across the United States:",
+        "MoogleLabs delivers custom AI and ML solutions designed to meet the unique challenges of key industries across the United States:",
       ],
       chips: [
         "Healthcare",
@@ -280,7 +280,7 @@ const page: ServicePageData = {
         },
         {
           title: "Proven Expertise",
-          text: "Certified specialists with 15+ years' enterprise experience create tailored solutions focused on business impact and ROI.",
+          text: "Certified specialists with 15+ years' enterprise experience create custom solutions focused on business impact and ROI.",
         },
         {
           title: "Industry recognition",
@@ -432,7 +432,7 @@ const page: ServicePageData = {
   faq: [
     {
       q: "What types of AI/ML solutions does MoogleLabs provide?",
-      a: "MoogleLabs delivers a full spectrum of AI and Machine Learning solutions including custom AI development, predictive analytics, natural language processing, computer vision, automation, and generative AI. We tailor solutions to meet specific business needs across industries like healthcare, finance, manufacturing, and more.",
+      a: "MoogleLabs delivers a full spectrum of AI and Machine Learning solutions including custom AI development, predictive analytics, natural language processing, computer vision, automation, and generative AI. We adapt solutions to meet specific business needs across industries like healthcare, finance, manufacturing, and more.",
     },
     {
       q: "How long does an AI/ML project typically take?",
@@ -440,7 +440,7 @@ const page: ServicePageData = {
     },
     {
       q: "Can MoogleLabs integrate AI with existing systems?",
-      a: "Yes, our AI/ML solutions are designed for seamless integration with your existing software infrastructure, including ERPs, CRMs, and legacy systems, ensuring smooth adoption without disrupting current operations.",
+      a: "Yes, our AI/ML solutions are designed for smooth integration with your existing software infrastructure, including ERPs, CRMs, and legacy systems, ensuring smooth adoption without disrupting current operations.",
     },
     {
       q: "How does MoogleLabs ensure data privacy and compliance?",
@@ -452,7 +452,7 @@ const page: ServicePageData = {
     },
     {
       q: "How customizable are the AI models you build?",
-      a: "Our AI models can be fine-tuned and customized extensively using your proprietary data to better align with your industry's unique requirements, enhancing accuracy and providing tailored business insights.",
+      a: "Our AI models can be fine-tuned and customized extensively using your proprietary data to better align with your industry's unique requirements, enhancing accuracy and providing custom business insights.",
     },
     {
       q: "What industries does MoogleLabs serve in the USA?",

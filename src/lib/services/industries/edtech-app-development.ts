@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/edtech-app-development */
+/** Ported from https://www.mooglelabs.com/edtech-app-development. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -67,7 +67,7 @@ const page: ServicePageData = {
       eyebrow: "Overview",
       title: "Adding A Touch Of Innovation To Education",
       paras: [
-        "We're on a mission to transform learning experiences and empower educators and students alike. Our cutting-edge educational technology solutions seamlessly integrate with traditional teaching methods, creating a dynamic and engaging environment for all.",
+        "We're on a mission to transform learning experiences and support educators and students alike. Our advanced educational technology solutions integrate with traditional teaching methods, creating a dynamic and engaging environment for all.",
       ],
     },
     {
@@ -76,7 +76,7 @@ const page: ServicePageData = {
       eyebrow: "Services",
       title: "Solutions Tailored for You",
       paras: ["Our Edtech App Development Services"],
-      button: "Learn More",
+      button: "Ask about our EdTech services",
       items: [
         {
           title: "SmartClass+",
@@ -92,7 +92,7 @@ const page: ServicePageData = {
         },
         {
           title: "AI-Powered Assessments",
-          text: "Revolutionize the assessment process with our AI-driven tools, providing real-time feedback and personalized learning paths for students.",
+          text: "Change the assessment process with our AI-driven tools, providing real-time feedback and personalized learning paths for students.",
         },
       ],
     },
@@ -111,11 +111,11 @@ const page: ServicePageData = {
       items: [
         {
           title: "Innovative Solutions",
-          text: "We develop and implement state-of-the-art educational solutions that leverage the latest advancements in technology, including AI, VR, and interactive learning platforms.",
+          text: "We develop and implement modern educational solutions that use the latest advancements in technology, including AI, VR, and interactive learning platforms.",
         },
         {
           title: "Tailored Platforms",
-          text: "MoogleLabs offers customizable platforms to meet the unique needs of educational institutions, ensuring a seamless integration of technology into the learning process.",
+          text: "MoogleLabs offers customizable platforms to meet the unique needs of educational institutions, ensuring a smooth integration of technology into the learning process.",
         },
         {
           title: "Engaging Content",
@@ -123,7 +123,7 @@ const page: ServicePageData = {
         },
         {
           title: "Professional Development",
-          text: "MoogleLabs provides educators with the tools and training needed to navigate the digital learning landscape effectively. We believe in supporting educators to empower students.",
+          text: "MoogleLabs provides educators with the tools and training needed to navigate the digital learning landscape effectively. We believe in supporting educators to support students.",
         },
       ],
     },
@@ -139,7 +139,7 @@ const page: ServicePageData = {
         },
         {
           title: "Data-Driven Insights",
-          text: "Leverage powerful analytics to understand student performance, identify areas for improvement, and tailor teaching strategies for optimal outcomes.",
+          text: "Use powerful analytics to understand student performance, identify areas for improvement, and adapt teaching strategies for optimal outcomes.",
         },
         {
           title: "Continuous Support",

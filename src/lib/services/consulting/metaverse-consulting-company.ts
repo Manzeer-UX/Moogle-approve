@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/metaverse-consulting-company */
+/** Ported from https://www.mooglelabs.com/metaverse-consulting-company. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -69,7 +69,7 @@ const page: ServicePageData = {
       eyebrow: "Overview",
       title: "Create Incredible Realities with Proficient Metaverse Consultants",
       paras: [
-        "Our team of seasoned metaverse consultants possesses deep industry expertise and a comprehensive understanding of metaverse technologies, trends, and best practices. We collaborate closely with you to develop a tailored, data-driven approach that unlocks the metaverse's potential for your unique business goals. Companies that want to leverage technology to achieve more success. Our team can assist you by offering invaluable suggestions and guiding you in finding the best possible solutions to benefit your business.",
+        "Our team of seasoned metaverse consultants possesses deep industry expertise and a comprehensive understanding of metaverse technologies, trends, and best practices. We collaborate closely with you to develop a custom, data-driven approach that realizes the metaverse's potential for your unique business goals. Companies that want to use technology to achieve more success. Our team can assist you by offering invaluable suggestions and guiding you in finding the best possible solutions to benefit your business.",
       ],
     },
     {
@@ -93,11 +93,11 @@ const page: ServicePageData = {
       items: [
         {
           title: "Multiplatform Expertise, Zero Bias",
-          text: "We are platform-agnostic and experienced across leading LCNC tools, including Webflow, Appgyver, Glide, and more. This allows us to offer truly tailored solutions.",
+          text: "We are platform-agnostic and experienced across leading LCNC tools, including Webflow, Appgyver, Glide, and more. This allows us to offer truly custom solutions.",
         },
         {
           title: "Accelerated Digital Transformation",
-          text: "Our agile playbook helps you unlock results 3x faster than traditional development without sacrificing quality or governance.",
+          text: "Our agile playbook helps you get results 3x faster than traditional development without sacrificing quality or governance.",
         },
         {
           title: "Full-Stack Innovation with LCNC",
@@ -117,7 +117,7 @@ const page: ServicePageData = {
         },
         {
           title: "Culture of Enablement",
-          text: "We empower your teams to build, innovate, and scale with confidence, ensuring a culture of continuous improvement and adaptability.",
+          text: "We enable your teams to build, innovate, and scale with confidence, ensuring a culture of continuous improvement and adaptability.",
         },
       ],
     },
@@ -174,7 +174,7 @@ const page: ServicePageData = {
       eyebrow: "Why MoogleLabs",
       title: "Why Choose MoogleLabs Blockchain Consulting Agency?",
       paras: [
-        "MoogleLabs is a leading blockchain consulting firm. We empower businesses to transform their operations by seamlessly integrating blockchain into their workflows. We cater to your unique needs, helping you unlock the full potential of this revolutionary technology.",
+        "MoogleLabs is a leading blockchain consulting firm. We enable businesses to transform their operations by integrating blockchain into their workflows. We cater to your unique needs, helping you make full use of this revolutionary technology.",
       ],
       button: "Connect Now",
       items: [
@@ -196,11 +196,11 @@ const page: ServicePageData = {
         },
         {
           title: "Custom Solutions",
-          text: "We specialize in tailoring metaverse solutions that perfectly align with your specific vision and requirements..",
+          text: "We specialize in adapting metaverse solutions that perfectly align with your specific vision and requirements..",
         },
         {
           title: "Peace of Mind in Blockchain",
-          text: "Our robust security protocols, built on industry best practices, safeguard your digital assets.",
+          text: "Our strong security protocols, built on industry best practices, safeguard your digital assets.",
         },
         {
           title: "Cost-Effective Solutions",
@@ -232,12 +232,8 @@ const page: ServicePageData = {
           text: "With the metaverse, businesses may provide users with immersive experiences, allowing them to build an atmosphere appealing to them.",
         },
         {
-          title: "Offering Completely Immersive Environments",
-          text: "With the metaverse, businesses may provide users with immersive experiences, allowing them to build an atmosphere appealing to them.",
-        },
-        {
           title: "Training & skill delivery that is seamless",
-          text: "Businesses from a variety of industries can benefit from Metaverse's assistance in seamlessly onboarding new hires with training and skill delivery.",
+          text: "Businesses from a variety of industries can benefit from Metaverse's assistance in smoothly onboarding new hires with training and skill delivery.",
         },
         {
           title: "Establishing Digital Twins",
@@ -255,7 +251,7 @@ const page: ServicePageData = {
   faq: [
     {
       q: "What is Metaverse Consulting?",
-      a: "Metaverse consulting helps businesses prepare for the emerging world of interconnected virtual spaces. They advise on strategy, user experiences, and how to leverage the metaverse for your industry.",
+      a: "Metaverse consulting helps businesses prepare for the emerging world of interconnected virtual spaces. They advise on strategy, user experiences, and how to use the metaverse for your industry.",
     },
     {
       q: "What is the Role of a Metaverse Consultant?",
@@ -263,7 +259,7 @@ const page: ServicePageData = {
     },
     {
       q: "Do You Offer Metaverse Consulting and Development Services for Different Industries?",
-      a: "Our metaverse consulting process is designed to be comprehensive and tailored to your needs. We start with a deep dive into your business goals, current challenges, and target audience. From there, we develop a strategy that integrates the metaverse into your existing operations, ensuring a smooth transition and maximum impact.",
+      a: "Our metaverse consulting process is designed to be comprehensive and suited to your needs. We start with a deep dive into your business goals, current challenges, and target audience. From there, we develop a strategy that integrates the metaverse into your existing operations, ensuring a smooth transition and maximum impact.",
     },
   ],
 };

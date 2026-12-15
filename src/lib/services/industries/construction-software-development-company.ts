@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/construction-software-development-company */
+/** Ported from https://www.mooglelabs.com/construction-software-development-company. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -68,9 +68,9 @@ const page: ServicePageData = {
       eyebrow: "Overview",
       title: "Transform Your Construction Projects with Our Software Solutions",
       paras: [
-        "As a premier construction software development company, we specialize in delivering enterprise-grade solutions tailored to the complex needs of large-scale construction firms.",
-        "Our cutting-edge platforms optimize project delivery, enhance efficiency, and drive measurable ROI for global enterprises. By leveraging AI in construction and advanced construction software development, we empower organizations to manage multi-billion-dollar projects with precision.",
-        "Our solutions seamlessly integrate with existing systems, ensuring scalability, security, and compliance with industry standards. Partner with us to transform your project lifecycle and maintain a competitive edge in the global market.",
+        "As a premier construction software development company, we specialize in delivering enterprise-grade solutions suited to the complex needs of large-scale construction firms.",
+        "Our advanced platforms optimize project delivery, enhance efficiency, and drive measurable ROI for global enterprises. By using AI in construction and advanced construction software development, we enable organizations to manage multi-billion-dollar projects with precision.",
+        "Our solutions integrate with existing systems, ensuring scalability, security, and compliance with industry standards. Partner with us to transform your project lifecycle and maintain a competitive edge in the global market.",
       ],
     },
     {
@@ -80,12 +80,12 @@ const page: ServicePageData = {
       title: "Unleash Project Potential with Our Comprehensive Construction Software Suite",
       paras: [
         "Our construction software development services are designed to address the unique challenges of enterprise-level construction projects. From megaprojects to global portfolios, our construction software solutions provide end-to-end visibility and control.",
-        "Explore our 12 specialized services tailored for enterprise success:",
+        "Explore our 12 specialized services designed for enterprise success:",
       ],
       items: [
         {
           title: "Project Management Software",
-          text: "Streamline project oversight with real-time tracking, resource allocation, and milestone management.",
+          text: "Simplify project oversight with real-time tracking, resource allocation, and milestone management.",
         },
         {
           title: "Inspection Management Software",
@@ -97,7 +97,7 @@ const page: ServicePageData = {
         },
         {
           title: "ERP Software Integration",
-          text: "Seamlessly integrate construction ERP systems for unified financial and operational workflows.",
+          text: "Integrate construction ERP systems for unified financial and operational workflows.",
         },
         {
           title: "Cost Estimation Software",
@@ -121,7 +121,7 @@ const page: ServicePageData = {
         },
         {
           title: "Building Information Modeling",
-          text: "Leverage BIM software for enhanced design, visualization, and project coordination.",
+          text: "Use BIM software for enhanced design, visualization, and project coordination.",
         },
         {
           title: "Predictive Analytics & Reporting",
@@ -129,7 +129,7 @@ const page: ServicePageData = {
         },
         {
           title: "Project Onboarding & Integrations",
-          text: "Ensure smooth adoption with tailored training and system integrations.",
+          text: "Ensure smooth adoption with custom training and system integrations.",
         },
       ],
     },
@@ -156,14 +156,14 @@ const page: ServicePageData = {
       ],
       items: [
         { title: "Industry Expertise", text: "Decades of experience in construction and software development." },
-        { title: "Custom Solutions", text: "Tailored construction software solutions to fit your business needs." },
+        { title: "Custom Solutions", text: "Custom construction software solutions to fit your business needs." },
         {
           title: "Cutting-Edge Technology",
-          text: "Leveraging AI in construction and modern development frameworks.",
+          text: "Using AI in construction and modern development frameworks.",
         },
         { title: "24/7 Support", text: "Dedicated support to ensure your software runs smoothly." },
         { title: "Proven Results", text: "Trusted by construction firms worldwide for measurable ROI." },
-        { title: "Scalable Architecture", text: "Future-proof solutions designed for growth and adaptability." },
+        { title: "Scalable Architecture", text: "Lasting solutions designed for growth and adaptability." },
       ],
     },
   ],

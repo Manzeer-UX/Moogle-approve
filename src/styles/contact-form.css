@@ -3,6 +3,27 @@
  * backend: phone with country code, attachments, and error messages. The base field styles
  * (.fl, .two, .sub, .done) come from each template's stylesheet.
  */
+/* The form is a one-column grid. Left to size itself, that column grew to the Send button's
+   one-line label (about 319px on the homepage), so on phones narrower than about 390px every
+   field ran past the panel's edge and was cut off there (WCAG 1.4.10; and at wider sizes with a
+   visitor's own text spacing, 1.4.12). The column now never exceeds the panel, and the label
+   wraps when, and only when, it cannot fit on one line: the button is a flex item that shrinks
+   only if it alone is wider than the row. */
+.cta form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cta form .sub .btn {
+  white-space: normal;
+  text-align: center;
+}
+/* At 390 px the label shared by the service pages is 0.9 px wider than the room the 22 px side
+   padding leaves, so it wrapped. Two pixels less padding on narrow screens keeps it on one line
+   there, as it was; it still wraps when it truly cannot fit (narrower screens, larger spacing). */
+@media (max-width: 400px) {
+  .cta form .sub .btn {
+    padding-inline: 20px;
+  }
+}
 .fl-phone {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
@@ -92,7 +113,7 @@
 .fl label.fl-drop small {
   font-size: 12.5px;
   font-weight: 500;
-  color: #8c8590;
+  color: var(--ink-3);
 }
 .fl-drop em {
   font-style: normal;
@@ -118,7 +139,7 @@
 }
 .fl label small {
   font-weight: 500;
-  color: #8c8590;
+  color: var(--ink-3);
 }
 .fl [aria-invalid="true"] {
   border-color: #ff8a7a;
@@ -127,6 +148,21 @@
    Send button from jumping when it appears */
 .fl-captcha {
   min-height: 60px;
+}
+/* Field edges on the dark panel: at least 3:1 against it, so each field can be seen (WCAG 1.4.11).
+   "form" lifts these above the templates' own .fl rules whatever order the stylesheets load in. */
+form .fl input,
+form .fl select,
+form .fl textarea,
+form .fl-cc span {
+  border-color: rgba(255, 255, 255, 0.42);
+}
+form .fl label.fl-drop {
+  border-color: rgba(255, 255, 255, 0.46);
+}
+form .fl [aria-invalid="true"],
+form .fl:has(.fl-drop-in[aria-invalid="true"]) .fl-drop {
+  border-color: #ff8a7a;
 }
 .fl-err,
 .form-err {
@@ -144,4 +180,13 @@
   opacity: 0.7;
   cursor: progress;
   transform: none;
+}
+/* Dark surfaces: muted, accent and status text use the lighter values that stay readable on dark. */
+.fl-cc span {
+  --ink-3:#b5aeb9;
+  --accent-ink:#f4966f;
+  --orange-ink:#f2a93b;
+  --green-ink:#5fe0ad;
+  --bad-ink:#ff8a7a;
+  --grad-text:var(--grad);
 }

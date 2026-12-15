@@ -1,4 +1,5 @@
-// Ported verbatim from https://www.mooglelabs.com/nft-development-services
+// Ported from https://www.mooglelabs.com/nft-development-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer
+// matches the live page word for word.
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -14,7 +15,7 @@ const page: ServicePageData = {
     eyebrow: "NFT Development Services",
     title: "to Earn from",
     accent: "Your Digital Assets",
-    lede: "Collaborate with us and leverage our NFT services to turn art into a source of income.",
+    lede: "Collaborate with us and use our NFT services to turn art into a source of income.",
     button: "Schedule Consultation",
   },
   flow: {
@@ -83,22 +84,22 @@ const page: ServicePageData = {
       ],
       items: [
         { title: "NFT Exchange Development", text: "Create a customized platform for trading, buying, and selling non-fungible tokens (NFTs) securely and efficiently." },
-        { title: "Social Token Development", text: "Develop unique tokens that empower communities, influencers, and content creators to engage and reward their followers." },
+        { title: "Social Token Development", text: "Develop unique tokens that support communities, influencers, and content creators to engage and reward their followers." },
         { title: "NFT Smart Contract Development", text: "Design and deploy smart contracts that underpin NFTs, ensuring transparency and security." },
         { title: "NFT Marketplace Development", text: "Build a digital marketplace for artists and collectors to showcase, buy, and trade NFTs." },
         { title: "NFT Wallet", text: "Craft secure and user-friendly wallets for managing and storing NFT assets." },
-        { title: "White-Label NFT Marketplace", text: "Offer a customizable NFT marketplace solution that allows branding and tailored features." },
+        { title: "White-Label NFT Marketplace", text: "Offer a customizable NFT marketplace solution that allows branding and custom features." },
         { title: "NFT Art Marketplace Development", text: "Create an online platform exclusively for buying and selling NFT art pieces." },
         { title: "NFT Music Marketplace Development", text: "Develop a marketplace dedicated to NFT music assets, enabling artists and collectors to connect." },
-        { title: "NFT Sports Marketplace Development", text: "Build a marketplace tailored for NFTs related to sports collectibles, memorabilia, and events." },
+        { title: "NFT Sports Marketplace Development", text: "Build a marketplace suited to NFTs related to sports collectibles, memorabilia, and events." },
         { title: "DAO Enabled NFT Marketplace", text: "Integrate DAO features into NFT marketplaces for community governance." },
         { title: "Physical Assets NFT Marketplace", text: "Extend NFTs beyond digital assets to include real-world physical items and assets." },
         { title: "Utility NFT Marketplace", text: "Create NFTs with utility beyond collectibles, such as access rights, in-game assets, and more" },
-        { title: "NFT Real-Estate Marketplace", text: "Facilitate the trading of real estate properties through NFTs, streamlining property transactions." },
+        { title: "NFT Real-Estate Marketplace", text: "Facilitate the trading of real estate properties through NFTs, simplifying property transactions." },
         { title: "NFT Ticketing Marketplace", text: "Offer a solution for buying and selling event tickets as NFTs, reducing fraud and ensuring traceability." },
         { title: "Social Media NFT Marketplace", text: "Enable social media users to monetize their content by selling NFTs to their followers." },
         { title: "Community-Centric NFT Marketplace", text: "Develop a marketplace focused on building strong, engaged NFT communities." },
-        { title: "NFT Marketplace with Governance Token", text: "Incorporate governance tokens to empower users in decision-making within the NFT marketplace." },
+        { title: "NFT Marketplace with Governance Token", text: "Incorporate governance tokens to support users in decision-making within the NFT marketplace." },
         { title: "Non-Fungible Token Development", text: "Create unique digital assets indivisible and verifiable on the blockchain." },
         { title: "Semi-Fungible Token", text: "Develop tokens with a blend of fungibility and non-fungibility, ideal for various applications." },
         { title: "NFT Staking Platform", text: "Establish a platform where users can stake NFTs to earn rewards or participate in DeFi activities." },
@@ -135,8 +136,8 @@ const page: ServicePageData = {
       eyebrow: "Partnership",
       title: "Partner with A Dedicated NFT Development Services Company",
       paras: [
-        "MoogleLabs is committed to delivering innovative NFT development services tailored to your unique needs. Partnering with us means collaborating with a dedicated team of experts passionate about NFT technology's potential. Whether you're an artist, a business looking to monetize assets, or an entrepreneur exploring the world of blockchain and NFTs, we are here to guide you at every step of your NFT journey.",
-        "With a proven track record, a security-first approach, and a deep understanding of blockchain services ecosystems, we're poised to help you unleash the full potential of NFTs in your projects with our NFT marketplace development solutions. Partner with us today to bring your NFT vision to life and make a mark in the world of decentralized digital assets.",
+        "MoogleLabs is committed to delivering innovative NFT development services suited to your unique needs. Partnering with us means collaborating with a dedicated team of experts passionate about NFT technology's potential. Whether you're an artist, a business looking to monetize assets, or an entrepreneur exploring the world of blockchain and NFTs, we are here to guide you at every step of your NFT journey.",
+        "With a proven track record, a security-first approach, and a deep understanding of blockchain services ecosystems, we're poised to help you make full use of NFTs in your projects with our NFT marketplace development solutions. Partner with us today to bring your NFT vision to life and make a mark in the world of decentralized digital assets.",
       ],
     },
     {
@@ -173,7 +174,7 @@ const page: ServicePageData = {
       items: [
         {
           title: "Technical Process",
-          text: "Our team has skilled professionals who offer bespoke NFT development services leveraging their experience and knowledge.",
+          text: "Our team has skilled professionals who offer custom NFT development services using their experience and knowledge.",
         },
         {
           title: "Innovative Outcomes",
@@ -209,7 +210,7 @@ const page: ServicePageData = {
     },
     {
       q: "What sets MoogleLabs apart in NFT development?",
-      a: "MoogleLabs stands out with its experienced team, proven track record, security-first approach, and the ability to deliver tailored NFT token development services. We prioritize your project's unique requirements and objectives.",
+      a: "MoogleLabs stands out with its experienced team, proven track record, security-first approach, and the ability to deliver custom NFT token development services. We prioritize your project's unique requirements and objectives.",
     },
     {
       q: "Do you provide guidance on NFT use cases and monetization strategies?",
@@ -221,7 +222,7 @@ const page: ServicePageData = {
     },
     {
       q: "Can you assist with the minting, auction, and sale of NFTs?",
-      a: "Yes, we provide comprehensive NFT services for minting NFTs, setting up NFT auctions, and managing the sale of NFTs, ensuring a seamless process.",
+      a: "Yes, we provide comprehensive NFT services for minting NFTs, setting up NFT auctions, and managing the sale of NFTs, ensuring a smooth process.",
     },
     {
       q: "Do you offer post-development support for NFT projects?",

@@ -9,10 +9,15 @@ import type { InterlinkRule } from "../types";
  * Stored HTML from the backend (articles, FAQ answers), made safe and local:
  *  - sanitised: only content tags, no scripts, styles, event handlers or unknown iframes;
  *  - images point at the backend media proxy (see lib/api/media.ts) and load lazily;
- *  - links to mooglelabs.com pages that exist here stay on this site;
+ *  - links to mooglelabs.com pages that exist here stay on this site; relative links ("../x")
+ *    resolve against the page they are on instead of losing their destination;
+ *  - every image has an alt attribute, and an image that is the only content of a link names the
+ *    link; embedded players have a title; empty headings are dropped and heading levels never
+ *    skip (the outline assistive technology reads), without changing how they look;
  *  - the page's interlinking rules are applied to its text.
  */
 
+const SITE_ORIGIN = "https://www.mooglelabs.com";
 const SITE_HOSTS = new Set(["www.mooglelabs.com", "mooglelabs.com"]);
 const IFRAME_HOSTS = ["www.youtube.com", "youtube.com", "www.youtube-nocookie.com", "player.vimeo.com"];
 const REL_TOKENS = new Set(["nofollow", "noopener", "noreferrer", "sponsored", "ugc", "external"]);
@@ -21,7 +26,7 @@ const REL_TOKENS = new Set(["nofollow", "noopener", "noreferrer", "sponsored", "
 function localHref(href: string): string | null {
   let url: URL;
   try {
-    url = new URL(href, "https://www.mooglelabs.com");
+    url = new URL(href, SITE_ORIGIN);
   } catch {
     return null;
   }
@@ -42,49 +47,155 @@ function articleImageSrc(src: string): string {
   return `${BASE_PATH}/_next/image?url=${encodeURIComponent(src)}&w=1080&q=75`;
 }
 
-/** http(s), mailto, tel, root-relative or in-page links only. */
-function safeHref(href: string | undefined): string | undefined {
+/**
+ * http(s), mailto, tel, root-relative or in-page links only. A relative link ("../machine-learning",
+ * as older articles have) resolves against the page it is on (`pagePath`, "/blog/<slug>"): to the
+ * local page when this site has it, otherwise to that page on mooglelabs.com.
+ */
+function safeHref(href: string | undefined, pagePath = "/"): string | undefined {
   const value = href?.trim();
   if (!value) return undefined;
   if (value.startsWith("#")) return value;
-  return localHref(value) ?? (/^(https?:|mailto:|tel:)/i.test(value) || /^\/(?!\/)/.test(value) ? value : undefined);
+  const local = localHref(value);
+  if (local) return local;
+  if (/^(https?:|mailto:|tel:)/i.test(value) || /^\/(?!\/)/.test(value)) return value;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value) || value.startsWith("//")) return undefined; // javascript:, data:, //host
+  try {
+    const url = new URL(value, SITE_ORIGIN + (pagePath.startsWith("/") ? pagePath : `/${pagePath}`));
+    return localHref(url.href) ?? url.href;
+  } catch {
+    return undefined;
+  }
 }
 
-const SANITIZE: sanitizeHtml.IOptions = {
-  // Defaults minus <span> (editor highlight wrappers) plus media. Disallowed tags keep their text.
-  allowedTags: [...sanitizeHtml.defaults.allowedTags.filter((t) => t !== "span"), "img", "iframe"],
-  allowedAttributes: {
-    a: ["href", "title", "target", "rel"],
-    img: ["src", "alt", "title", "width", "height", "loading", "decoding"],
-    iframe: ["src", "title", "width", "height", "allow", "allowfullscreen", "loading"],
-    th: ["colspan", "rowspan", "scope"],
-    td: ["colspan", "rowspan"],
-    ol: ["start", "type"],
-    "*": ["id"],
-  },
-  allowedSchemes: ["http", "https", "mailto", "tel"],
-  allowedSchemesByTag: { img: ["http", "https"] },
-  allowedIframeHostnames: IFRAME_HOSTS,
-  allowProtocolRelative: false,
-  transformTags: {
-    // The page title is the only <h1>.
-    h1: "h2",
-    a: (tagName, attribs) => {
-      const href = safeHref(attribs.href);
-      const out: sanitizeHtml.Attributes = { ...attribs };
-      if (href) out.href = href;
-      else delete out.href;
-      if (out.target === "_blank") out.rel = "noopener noreferrer";
-      else delete out.target;
-      return { tagName, attribs: out };
-    },
-    img: (tagName, attribs) => ({
-      tagName,
-      attribs: { ...attribs, src: articleImageSrc(mediaUrl(attribs.src) ?? ""), loading: "lazy", decoding: "async" },
-    }),
-    iframe: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: "lazy" } }),
-  },
+/** Editors sometimes leave attribute debris in the alt ("width=", "undefined"): not a description. */
+const cleanAlt = (alt: string | undefined) => {
+  const value = alt?.replace(/\s+/g, " ").trim() ?? "";
+  return /^(width|height|src|class|style)\s*=|^(undefined|null|image|img)$/i.test(value) ? "" : value;
 };
+
+/** "Contact us" for "/contact-us"; the host for a link that leaves the site. */
+function linkLabel(href: string): string {
+  try {
+    const url = new URL(href.replace(/&amp;/g, "&"), SITE_ORIGIN);
+    if (!SITE_HOSTS.has(url.hostname)) return `Visit ${url.hostname.replace(/^www\./, "")}`;
+    const last = decodeURIComponent(url.pathname.split("/").filter(Boolean).pop() ?? "");
+    const words = last.replace(/\.html$/, "").replace(/[-_]+/g, " ").trim();
+    return words ? words[0].toUpperCase() + words.slice(1) : "MoogleLabs home";
+  } catch {
+    return "Open link";
+  }
+}
+
+/**
+ * An image that is a link's only content is the link's name. Where the CMS has no alt for it, the
+ * link would be announced as just "link": name it after where it goes.
+ */
+function nameImageLinks(html: string): string {
+  return html.replace(/(<a\b[^>]*\shref="([^"]*)"[^>]*>\s*)(<img\b[^>]*>)(\s*<\/a>)/g, (all, open: string, href: string, img: string, close: string) => {
+    if (/\salt="[^"]+"/.test(img)) return all;
+    const alt = escapeAttr(linkLabel(href));
+    const named = /\salt="/.test(img) ? img.replace(/\salt=""/, ` alt="${alt}"`) : img.replace(/^<img/, `<img alt="${alt}"`);
+    return open + named + close;
+  });
+}
+
+/**
+ * Header rows the editor left as ordinary cells in bold. With no header cells a screen reader
+ * reads a table as loose values, with nothing to say which column a value belongs to (WCAG
+ * 1.3.1). When a table has no <th> at all and every cell of its first row holds only bold text,
+ * that row becomes the column headers. Anything else is left exactly as stored.
+ */
+function headerRows(html: string): string {
+  return html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/g, (table) => {
+    if (/<th\b/.test(table) || (table.match(/<tr\b/g) ?? []).length < 2) return table;
+    const first = table.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/)?.[0];
+    if (!first) return table;
+    const cells = [...first.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1].replace(/<\/?p>/g, "").trim());
+    if (cells.length < 2 || !cells.every((c) => /^<(strong|b)>[\s\S]*<\/\1>$/.test(c))) return table;
+    return table.replace(first, first.replace(/<td\b/g, '<th scope="col"').replace(/<\/td>/g, "</th>"));
+  });
+}
+
+const HEADING = /^h([1-6])$/;
+
+/** Options for one piece of stored HTML shown on `pagePath` (they keep per-document state). */
+function sanitizeOptions(pagePath: string): sanitizeHtml.IOptions {
+  // The page title is the h1, so content starts at h2, and a heading sits one level below the
+  // nearest earlier heading that outranks it. Where the CMS skips levels (h2 -> h4) or starts
+  // deeper than h2, aria-level carries that outline level for assistive technology; the tag (and
+  // so the look) stays as the editor chose, and equal headings in a section get equal levels.
+  const open: { own: number; level: number }[] = [];
+  const heading = (tagName: string, attribs: sanitizeHtml.Attributes) => {
+    const tag = tagName === "h1" ? "h2" : tagName;
+    const own = Number(tag[1]);
+    while (open.length && open[open.length - 1].own >= own) open.pop();
+    const level = open.length ? open[open.length - 1].level + 1 : 2;
+    open.push({ own, level });
+    const out: sanitizeHtml.Attributes = { ...attribs };
+    delete out["aria-level"];
+    if (level !== own) out["aria-level"] = String(level);
+    return { tagName: tag, attribs: out };
+  };
+
+  return {
+    // Defaults minus <span> (editor highlight wrappers) plus media. Disallowed tags keep their text.
+    allowedTags: [...sanitizeHtml.defaults.allowedTags.filter((t) => t !== "span"), "img", "iframe"],
+    allowedAttributes: {
+      a: ["href", "title", "target", "rel"],
+      img: ["src", "alt", "title", "width", "height", "loading", "decoding"],
+      iframe: ["src", "title", "width", "height", "allow", "allowfullscreen", "loading"],
+      th: ["colspan", "rowspan", "scope"],
+      td: ["colspan", "rowspan"],
+      ol: ["start", "type"],
+      h2: ["aria-level"],
+      h3: ["aria-level"],
+      h4: ["aria-level"],
+      h5: ["aria-level"],
+      h6: ["aria-level"],
+      "*": ["id"],
+    },
+    allowedSchemes: ["http", "https", "mailto", "tel"],
+    allowedSchemesByTag: { img: ["http", "https"] },
+    allowedIframeHostnames: IFRAME_HOSTS,
+    allowProtocolRelative: false,
+    // A heading with no text (a stray empty line in the editor) is noise in the page outline.
+    exclusiveFilter: (frame) => HEADING.test(frame.tag) && !frame.text.trim() && !frame.mediaChildren.length,
+    transformTags: {
+      h1: heading,
+      h2: heading,
+      h3: heading,
+      h4: heading,
+      h5: heading,
+      h6: heading,
+      a: (tagName, attribs) => {
+        const href = safeHref(attribs.href, pagePath);
+        const out: sanitizeHtml.Attributes = { ...attribs };
+        if (href) out.href = href;
+        else delete out.href;
+        if (out.target === "_blank") out.rel = "noopener noreferrer";
+        else delete out.target;
+        return { tagName, attribs: out };
+      },
+      // Always an alt attribute: without one, screen readers read out the file's URL instead.
+      img: (tagName, attribs) => ({
+        tagName,
+        attribs: {
+          ...attribs,
+          src: articleImageSrc(mediaUrl(attribs.src) ?? ""),
+          alt: cleanAlt(attribs.alt),
+          loading: "lazy",
+          decoding: "async",
+        },
+      }),
+      // Only video hosts are allowed (IFRAME_HOSTS), so an untitled frame is an embedded video.
+      iframe: (tagName, attribs) => ({
+        tagName,
+        attribs: { ...attribs, title: attribs.title?.trim() || "Embedded video", loading: "lazy" },
+      }),
+    },
+  };
+}
 
 /* ---------- interlinking ---------- */
 
@@ -95,8 +206,8 @@ const escapeAttr = (s: string) => escapeText(s).replace(/"/g, "&quot;");
 const beforeOk = (text: string, ctx: string) => !ctx || text.endsWith(ctx) || ctx.endsWith(text);
 const afterOk = (text: string, ctx: string) => !ctx || text.startsWith(ctx) || ctx.startsWith(text);
 
-function linkTag(rule: InterlinkRule, label: string): string | null {
-  const href = safeHref(rule.url);
+function linkTag(rule: InterlinkRule, label: string, pagePath: string): string | null {
+  const href = safeHref(rule.url, pagePath);
   if (!href) return null;
   const rel = (rule.rel ?? "")
     .split(/\s+/)
@@ -109,7 +220,7 @@ function linkTag(rule: InterlinkRule, label: string): string | null {
  * Wraps each rule's text in a link, once per rule, outside existing links. Runs on sanitised
  * HTML, where every literal "<" in text is escaped, so splitting on tags is reliable.
  */
-function applyInterlinks(html: string, rules: InterlinkRule[]): string {
+function applyInterlinks(html: string, rules: InterlinkRule[], pagePath: string): string {
   const pending = rules
     .filter((r) => r.selectedText?.trim() && r.url)
     .map((r) => ({
@@ -138,7 +249,7 @@ function applyInterlinks(html: string, rules: InterlinkRule[]): string {
           const end = at + p.text.length;
           if (hits.some((h) => at < h.end && end > h.at)) continue;
           if (!beforeOk(part.slice(0, at), p.before) || !afterOk(part.slice(end), p.after)) continue;
-          const tag = linkTag(p.rule, p.text);
+          const tag = linkTag(p.rule, p.text, pagePath);
           if (tag) hits.push({ at, end, tag });
           pending.splice(i--, 1);
           break;
@@ -157,10 +268,13 @@ function applyInterlinks(html: string, rules: InterlinkRule[]): string {
     .join("");
 }
 
-/** Article or FAQ HTML, ready for dangerouslySetInnerHTML. */
-export function renderStoredHtml(html: string | undefined, interlinks: InterlinkRule[] = []): string {
+/**
+ * Article or FAQ HTML, ready for dangerouslySetInnerHTML. `pagePath` is the public path of the
+ * page showing it ("/blog/<slug>"): relative links in the content resolve against it.
+ */
+export function renderStoredHtml(html: string | undefined, interlinks: InterlinkRule[] = [], pagePath = "/"): string {
   if (!html) return "";
-  return applyInterlinks(sanitizeHtml(html, SANITIZE), interlinks);
+  return applyInterlinks(headerRows(nameImageLinks(sanitizeHtml(html, sanitizeOptions(pagePath)))), interlinks, pagePath);
 }
 
 const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };

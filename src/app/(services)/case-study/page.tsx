@@ -46,7 +46,7 @@ export default async function CaseStudyIndexPage() {
           {/* Names the card list for the page outline (h1 -> h2 -> card h3) without changing the layout. */}
           <h2 className="visually-hidden">All case studies</h2>
           {items.length ? (
-            <CaseStudies items={items} showAll={false} />
+            <CaseStudies items={items} showAll={false} firstScreen />
           ) : (
             <p className="lede">Case studies can&apos;t be loaded right now. Please try again shortly.</p>
           )}

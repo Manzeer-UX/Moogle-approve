@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/devops-consulting-company */
+/** Ported from https://www.mooglelabs.com/devops-consulting-company. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -13,7 +13,7 @@ const page: ServicePageData = {
   hero: {
     title: "The Ultimate",
     accent: "DevOps Consulting Company",
-    lede: "Leverage our DevOps consulting services to significantly speed up and optimize your work processes by utilizing the best automation, development, and implementation methods as per your requirements. Our hands-on experience in assisting the development and operations teams collaborate makes us the perfect partner for your success.",
+    lede: "Use our DevOps consulting services to significantly speed up and optimize your work processes by utilizing the best automation, development, and implementation methods as per your requirements. Our hands-on experience in assisting the development and operations teams collaborate makes us the perfect partner for your success.",
     button: "Book Your Consultation Today",
   },
   flow: {
@@ -89,7 +89,7 @@ const page: ServicePageData = {
         },
         {
           title: "Enviable Digital Transformation",
-          text: "Our team guides you on how to leverage technologies such as cloud, IoT, AI, and ML to streamline your business processes and improve customer experiences. The DevOps services cater to creating innovative solutions for a successful digital transformation that meets evolving market needs.",
+          text: "Our team guides you on how to use technologies such as cloud, IoT, AI, and ML to simplify your business processes and improve customer experiences. The DevOps services cater to creating new solutions for a successful digital transformation that meets evolving market needs.",
         },
         {
           title: "Accelerated Software Delivery",
@@ -101,7 +101,7 @@ const page: ServicePageData = {
         },
         {
           title: "Stable Software Development",
-          text: "Utilizing continuous integration/continuous delivery (CI/CD) practices allows our engineers to create software changes without errors. It allows us to offer seamless software delivery and integration while lowering organizational friction.",
+          text: "Utilizing continuous integration/continuous delivery (CI/CD) practices allows our engineers to create software changes without errors. It allows us to offer smooth software delivery and integration while lowering organizational friction.",
         },
         {
           title: "Resources Optimization",
@@ -109,7 +109,7 @@ const page: ServicePageData = {
         },
         {
           title: "DevOps Training",
-          text: "Our experts love sharing their information with your team, allowing them to gain more knowledge they could leverage in the future with DevOps methodologies. In addition to our general DevOps services, we aim to provide your team with enough expertise to leverage the technology well.",
+          text: "Our experts love sharing their information with your team, allowing them to gain more knowledge they could use in the future with DevOps methodologies. In addition to our general DevOps services, we aim to provide your team with enough expertise to use the technology well.",
         },
         {
           title: "Building for Scale",
@@ -118,15 +118,12 @@ const page: ServicePageData = {
       ],
     },
     {
-      // The live page shows this as a vertical timeline; the first two entries share one heading.
+      // The live page shows this as a vertical timeline. Its first two entries shared one heading and
+      // were both lead-ins; the shorter one was dropped so the heading appears once.
       kind: "steps",
       eyebrow: "Services",
       title: "DevOps Consulting Services",
       items: [
-        {
-          title: "MoogleLabs DevOps Consulting Services",
-          text: "We offer an array of DevOps consulting solutions based on the needs of your business, including:",
-        },
         {
           title: "MoogleLabs DevOps Consulting Services",
           text: "We have business-defining DevOps consulting services, assisting your business with optimization and expansion while saving costs. We offer the following services to help you reach your goals:",
@@ -141,7 +138,7 @@ const page: ServicePageData = {
         },
         {
           title: "DevSecOps Consulting",
-          text: "While helping you create the best software, we also assist you with integrating the best security measures at all stages, allowing for seamless interaction among people, processes, and technologies.",
+          text: "While helping you create the best software, we also assist you with integrating the best security measures at all stages, allowing for smooth interaction among people, processes, and technologies.",
         },
         {
           title: "Project Recovery Consulting",
@@ -163,8 +160,8 @@ const page: ServicePageData = {
       eyebrow: "Why MoogleLabs",
       title: "Success Awaits with MoogleLabs DevOps Consulting Services",
       paras: [
-        "MoogleLabs is your trusted partner for achieving DevOps excellence. Our expert consultants provide tailored solutions to streamline your software delivery pipeline, enhance collaboration, and accelerate time-to-market.",
-        "By leveraging industry best practices and cutting-edge tools, we empower your organization to achieve operational efficiency, reduce costs, and deliver high-quality software products. With MoogleLabs, success is within reach.",
+        "MoogleLabs is your trusted partner for achieving DevOps excellence. Our expert consultants provide custom solutions to simplify your software delivery pipeline, enhance collaboration, and accelerate time-to-market.",
+        "By using industry best practices and advanced tools, we enable your organization to achieve operational efficiency, reduce costs, and deliver high-quality software products. With MoogleLabs, success is within reach.",
       ],
       button: "Experience the Future – Request a Free Demo",
     },
@@ -174,7 +171,7 @@ const page: ServicePageData = {
       eyebrow: "Why MoogleLabs",
       title: "Why Opt for MoogleLabs DevOps Consulting Services?",
       paras: [
-        "Choose MoogleLabs for DevOps consulting services that deliver exceptional results. Our team of seasoned experts provides comprehensive solutions tailored to your specific needs, ensuring seamless software delivery and operational excellence. Benefit from our:",
+        "Choose MoogleLabs for DevOps consulting services that deliver exceptional results. Our team of seasoned experts provides comprehensive solutions suited to your specific needs, ensuring smooth software delivery and operational excellence. Benefit from our:",
       ],
       items: [
         {
@@ -187,11 +184,11 @@ const page: ServicePageData = {
         },
         {
           title: "Customized Approach",
-          text: "We work closely with you to understand your unique requirements and develop a tailored strategy that aligns with your business objectives.",
+          text: "We work closely with you to understand your unique requirements and develop a custom strategy that aligns with your business objectives.",
         },
         {
           title: "Cutting-Edge Tools and Technologies",
-          text: "Leveraging the latest tools and technologies allows us to optimize your DevOps pipeline and drive innovation.",
+          text: "Using the latest tools and technologies allows us to optimize your DevOps pipeline and drive innovation.",
         },
         {
           title: "Collaborative Partnerships",
@@ -206,7 +203,7 @@ const page: ServicePageData = {
       eyebrow: "Technology",
       title: "Tools, Technologies, & Platforms",
       paras: [
-        "Delivering impactful DevOps solutions requires the seamless integration of tools, technologies, and platforms. At MoogleLabs, we offer a wide array of technologies and tool expertise to ensure your choice of a DevOps solutions provider is fully supported, enabling you to create winning technologies that drive success.",
+        "Delivering impactful DevOps solutions requires the smooth integration of tools, technologies, and platforms. At MoogleLabs, we offer a wide array of technologies and tool expertise to ensure your choice of a DevOps solutions provider is fully supported, enabling you to create winning technologies that drive success.",
       ],
       chips: [
         "Containerization Tools",

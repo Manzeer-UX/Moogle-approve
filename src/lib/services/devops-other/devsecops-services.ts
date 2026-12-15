@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/devsecops-services */
+/** Ported from https://www.mooglelabs.com/devsecops-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -67,8 +67,8 @@ const page: ServicePageData = {
       title: "A DevSecOps Services Company You Need",
       paras: [
         "Accelerate Your Digital Journey With MoogleLabs",
-        "Maximize the potential of the DevSecOps services across diverse cloud platforms to enhance agility and efficiency, along with comprehensive end-to-end security. Since the imperative of digital transformation is now fundamental for enterprises worldwide, shifting to Azure DevSecOps services entails the integration of DevOps methodologies and cutting-edge cloud technologies.",
-        "Our DevSecOps services encompass a suite of tools & security best practices that seamlessly meld software development (Dev) with IT operations (Ops). It significantly empowers organizations to expedite app deployment & deliver services with greater speed. Overall, DevSecOps as a service is swiftly becoming standard practice in the realm of app development, with a growing number of organizations embracing the paradigm. The evolution of IT, including the advent of cloud computing, has rendered a performance-oriented and consistently practical approach to DevSecOps adaptation.",
+        "Maximize the potential of the DevSecOps services across diverse cloud platforms to enhance agility and efficiency, along with comprehensive end-to-end security. Since the imperative of digital transformation is now fundamental for enterprises worldwide, shifting to Azure DevSecOps services entails the integration of DevOps methodologies and advanced cloud technologies.",
+        "Our DevSecOps services encompass a suite of tools & security best practices that smoothly meld software development (Dev) with IT operations (Ops). It significantly enables organizations to expedite app deployment & deliver services with greater speed. Overall, DevSecOps as a service is swiftly becoming standard practice in app development, with a growing number of organizations embracing the approach. The evolution of IT, including the advent of cloud computing, has rendered a performance-oriented and consistently practical approach to DevSecOps adaptation.",
       ],
     },
     {
@@ -87,11 +87,11 @@ const page: ServicePageData = {
         },
         {
           title: "Monitoring Tools",
-          text: "Maximize the benefits of DevSecOps monitoring tools to promptly access essential information. These tools keep a vigilant eye on applications, deployments, infrastructure, and users while empowering you to seamlessly scale software for evolving requirements.",
+          text: "Maximize the benefits of DevSecOps monitoring tools to promptly access essential information. These tools keep a vigilant eye on applications, deployments, infrastructure, and users while enabling you to smoothly scale software for evolving requirements.",
         },
         {
           title: "Threat Modeling Tools",
-          text: "Harness the power of threat modeling tools with our DevSecOps as a service solutions that help you effectively manage security vulnerabilities throughout the software development life cycle, employed in progressive DevOps stages to pinpoint and mitigate potential threats.",
+          text: "Use threat modeling tools with our DevSecOps as a service solutions that help you effectively manage security vulnerabilities throughout the software development life cycle, employed in progressive DevOps stages to pinpoint and mitigate potential threats.",
         },
       ],
     },
@@ -118,7 +118,7 @@ const page: ServicePageData = {
       eyebrow: "Dive Through Our Expertise",
       title: "In DevSecOps Services",
       paras: [
-        "We specialize in seamlessly integrating your development and security teams, fostering a collaborative DevSecOps culture, and implementing top-tier DevSecOps services. Whether you're a dynamic enterprise or an ambitious startup, we'll tailor a DevSecOps model to meet your unique needs.",
+        "We specialize in integrating your development and security teams, fostering a collaborative DevSecOps culture, and implementing top-tier DevSecOps services. Whether you're a dynamic enterprise or an ambitious startup, we'll adapt a DevSecOps model to meet your unique needs.",
       ],
       items: [
         {
@@ -135,7 +135,7 @@ const page: ServicePageData = {
         },
         {
           title: "CloudOps Security Management",
-          text: "Leverage the DevSecOps SDLC to assess data security policies and application infrastructure in the cloud. Implement the right security practices for managing delivery, optimization, and workload performance, resulting in streamlined cloud-based processes.",
+          text: "Use the DevSecOps SDLC to assess data security policies and application infrastructure in the cloud. Implement the right security practices for managing delivery, optimization, and workload performance, resulting in simplified cloud-based processes.",
         },
         {
           title: "Dynamic Application Security Testing (DAST)",
@@ -147,11 +147,11 @@ const page: ServicePageData = {
         },
         {
           title: "Static Application Security Testing (SAST)",
-          text: "Our DevSecOps services excel in SAST, which identifies critical security fManufacturings like SQL injection and buffer overflow. This significantly reduces the potential for vulnerabilities and leads to cleaner, more maintainable code.",
+          text: "Our DevSecOps services excel in SAST, which identifies critical security flaws like SQL injection and buffer overflow. This significantly reduces the potential for vulnerabilities and leads to cleaner, more maintainable code.",
         },
         {
           title: "SBOM Adoption and Generation",
-          text: "Develop a comprehensive software bill of materials that traces the origins of each component, verifies their security status, and promptly addresses any known vulnerabilities or risks. This empowers you to make informed decisions and construct robust cybersecurity defenses.",
+          text: "Develop a comprehensive software bill of materials that traces the origins of each component, verifies their security status, and promptly addresses any known vulnerabilities or risks. This enables you to make informed decisions and construct reliable cybersecurity defenses.",
         },
       ],
     },
@@ -166,7 +166,7 @@ const page: ServicePageData = {
         },
         {
           title: "Change Management",
-          text: "It empowers users to propose changes that enhance efficiency and speed. Additionally, it plays a crucial role in helping security teams assess the impact of these changes.",
+          text: "It enables users to propose changes that enhance efficiency and speed. Additionally, it plays a crucial role in helping security teams assess the impact of these changes.",
         },
         {
           title: "Threat Investigation",
@@ -199,15 +199,15 @@ const page: ServicePageData = {
         },
         {
           title: "Enhanced Collaboration",
-          text: "Foster increased collaboration among the development, security, and operations teams for added productivity and streamlined development, security, and operations.",
+          text: "Foster increased collaboration among the development, security, and operations teams for added productivity and simplified development, security, and operations.",
         },
         {
           title: "Innovation in Experience",
-          text: "We bring you the most secure and managed DevSecOps services, backed by top-tier disaster recovery and cutting-edge threat management strategies to help you transform your business.",
+          text: "We bring you the most secure and managed DevSecOps services, backed by top-tier disaster recovery and advanced threat management strategies to help you transform your business.",
         },
         {
           title: "Quality, Agility, & Consistency",
-          text: "Provide a holistic user experience with an accelerated time-to-market while maintaining the highest quality consistently through reporting of bugs and security incidents.",
+          text: "Provide a complete user experience with an accelerated time-to-market while maintaining the highest quality consistently through reporting of bugs and security incidents.",
         },
         {
           title: "Zero Security Threats",
@@ -227,7 +227,7 @@ const page: ServicePageData = {
     },
     {
       q: "How do you ensure compliance with industry standards and regulations?",
-      a: "We have expertise in ensuring compliance with various industry standards such as GDPR, PCI DSS, and ISO Certifications. Our services are tailored to meet specific regulatory requirements.",
+      a: "We have expertise in ensuring compliance with various industry standards such as GDPR, PCI DSS, and ISO Certifications. Our services are designed to meet specific regulatory requirements.",
     },
     {
       q: "What tools and technologies do you use for DevSecOps?",
@@ -239,7 +239,7 @@ const page: ServicePageData = {
     },
     {
       q: "What is included in your Static Application Security Testing (SAST) service?",
-      a: "Our SAST service involves in-depth analysis to identify critical security fManufacturings in your code, such as SQL injection and buffer overflow, leading to more secure and maintainable code.",
+      a: "Our SAST service involves in-depth analysis to identify critical security flaws in your code, such as SQL injection and buffer overflow, leading to more secure and maintainable code.",
     },
     {
       q: "Can you provide case studies or examples of successful DevSecOps implementations?",

@@ -1,11 +1,12 @@
 /* Cookie banner (components/consent/ConsentManager) and the footer's "Cookie settings" link. */
 .cookie {
+  --cookie-bottom: max(16px, env(safe-area-inset-bottom, 0px), min(var(--cookie-footer-clearance, 0px), 50dvh));
   position: fixed;
   left: max(16px, env(safe-area-inset-left, 0px));
-  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  bottom: var(--cookie-bottom);
   z-index: 90;
   width: min(440px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - var(--cookie-bottom) - max(16px, env(safe-area-inset-top, 0px)));
   overflow-y: auto;
   padding: 22px;
   border: 1px solid var(--line);
@@ -97,5 +98,5 @@
   transition: color 0.15s;
 }
 .cookie-link:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }

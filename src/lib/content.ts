@@ -115,6 +115,7 @@ export const ALL_SOLUTIONS = SOLUTION_GROUPS.flatMap((g) => g.items);
 /* ------------------------------------------------------------------ */
 
 export interface Capability {
+  icon: IconName;
   title: string;
   text: string;
   tone: "accent" | "violet" | "green" | "orange";
@@ -126,6 +127,7 @@ export const CAPABILITIES: Capability[] = [
     title: "Build & Scale AI",
     text: "Transform models from lab experiments into resilient, revenue-generating enterprise software with our AI/ML services.",
     tone: "accent",
+    icon: "rocket",
     items: [
       {
         title: "AI Implementation Services",
@@ -157,6 +159,7 @@ export const CAPABILITIES: Capability[] = [
     title: "Data Engineering & Cloud Infrastructure",
     text: "Build the high-throughput, governed pipelines through specialized data engineering services and resilient cloud architectures.",
     tone: "violet",
+    icon: "database",
     items: [
       {
         title: "AI-Ready Data Foundation",
@@ -176,6 +179,7 @@ export const CAPABILITIES: Capability[] = [
     title: "Trust, Quality & Verification",
     text: "De-risk deployment through comprehensive compliance, model security, and quality assurance.",
     tone: "green",
+    icon: "shieldCheck",
     items: [
       {
         title: "AI Security & Governance",
@@ -201,6 +205,7 @@ export const CAPABILITIES: Capability[] = [
     title: "Decentralized Architecture",
     text: "Ensure tamper-proof provenance, data sovereignty, and distributed execution.",
     tone: "orange",
+    icon: "blocks",
     items: [
       {
         title: "Web3 & Decentralized AI",

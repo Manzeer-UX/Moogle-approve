@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/government-software-development */
+/** Ported from https://www.mooglelabs.com/government-software-development. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -98,7 +98,7 @@ const page: ServicePageData = {
         { title: "Manual Processes", text: "Staff spend thousands of hours on tasks AI handles in seconds." },
         {
           title: "Poor Citizen Experience",
-          text: "People expect seamless digital services. Most government portals aren't close.",
+          text: "People expect smooth digital services. Most government portals aren't close.",
         },
         {
           title: "Compliance Burden",

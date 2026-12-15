@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { fetchVisitorCountry, getFirstPage, submitConsultation } from "@/lib/api/client";
 import { DEFAULT_COUNTRY, DIAL_CODES, findCountry } from "./dial-codes";
 import { failureMessage, isEmail, isPhone } from "./validation";
@@ -25,6 +26,7 @@ export function ConsultationForm({ source, title = "Talk to an expert" }: { sour
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<Errors>({});
   const [country, setCountry] = useState<string>(DEFAULT_COUNTRY);
+  const doneRef = useRef<HTMLDivElement>(null);
 
   // Preselect the visitor's country when the backend can tell; keep the default otherwise.
   useEffect(() => {
@@ -41,10 +43,17 @@ export function ConsultationForm({ source, title = "Talk to an expert" }: { sour
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status.kind === "sending") return;
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const found = validate(form);
-    setErrors(found);
-    if (Object.keys(found).length) return;
+    // Shown before focus moves, so the field is announced together with its message.
+    flushSync(() => setErrors(found));
+    const firstInvalid = (["name", "email", "phone"] as const).find((k) => found[k]);
+    if (firstInvalid) {
+      // Keyboard and screen-reader users land on the first field to fix.
+      formEl.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+      return;
+    }
 
     const dial = DIAL_CODES.find((d) => d.iso === country)?.dial ?? "";
     const text = (k: string) => String(form.get(k) ?? "").trim();
@@ -59,7 +68,9 @@ export function ConsultationForm({ source, title = "Talk to an expert" }: { sour
         blogcontactform: source,
         firstPage: getFirstPage(),
       });
-      setStatus({ kind: "sent", message });
+      flushSync(() => setStatus({ kind: "sent", message }));
+      // Focus the confirmation: it is announced, and focus is not lost with the removed form.
+      doneRef.current?.focus();
     } catch (err) {
       setStatus({ kind: "error", message: failureMessage(err) });
     }
@@ -67,7 +78,7 @@ export function ConsultationForm({ source, title = "Talk to an expert" }: { sour
 
   if (status.kind === "sent") {
     return (
-      <div className="cform cform-done" role="status">
+      <div className="cform cform-done" role="status" tabIndex={-1} ref={doneRef}>
         <b>Thank you.</b>
         <p>{status.message}</p>
       </div>
@@ -101,7 +112,7 @@ export function ConsultationForm({ source, title = "Talk to an expert" }: { sour
       <div className="cform-f">
         <label htmlFor={`${id}-phone`}>Phone *</label>
         <div className="cform-phone">
-          <select aria-label="Country code" value={country} onChange={(e) => setCountry(e.target.value)}>
+          <select aria-label="Country code" autoComplete="tel-country-code" value={country} onChange={(e) => setCountry(e.target.value)}>
             {DIAL_CODES.map((d) => (
               <option key={d.iso} value={d.iso}>
                 {d.iso} {d.dial}

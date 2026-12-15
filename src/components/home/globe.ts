@@ -271,7 +271,7 @@ export function mountGlobe(canvas: HTMLCanvasElement): () => void {
   if (!gl) return () => {};
 
   const reduce = !fast || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // On phones the globe sits at 38% opacity behind the text: 1.5x is visually identical and cheaper.
+  // On phones the globe sits at low opacity (22%) behind the text: 1.5x is visually identical and cheaper.
   const dpr = Math.min(window.innerWidth < 900 ? 1.5 : 2, window.devicePixelRatio || 1);
   const halfRate = window.innerWidth < 900;
 
@@ -520,7 +520,7 @@ export function mountGlobe(canvas: HTMLCanvasElement): () => void {
   }
 
   function frame(now: number) {
-    // Phones: the globe sits at 38% opacity behind the text, so 30 fps looks the same and halves the
+    // Phones: the globe sits at low opacity (22%) behind the text, so 30 fps looks the same and halves the
     // GPU/battery cost. Motion is time-based (k), so its speed doesn't change.
     if (running && halfRate && last && now - last < 1000 / 30 - 2) {
       raf = requestAnimationFrame(frame);

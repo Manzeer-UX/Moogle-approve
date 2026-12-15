@@ -2,8 +2,14 @@
  * Shape of a service page ported from mooglelabs.com (see lib/service-pages.ts and
  * lib/services/). Rendered by components/service/ServicePage.tsx in this site's theme.
  *
- * Rules for the data: copy text verbatim from the live page (typos included); keep the live
- * section order; every live button keeps its exact label (they all open our #talk form).
+ * Rules for the data: text is ported from the live page and keeps the live section order; buttons
+ * all open our #talk form.
+ *
+ * Since the copy pass of 2026-12-11 the body text is no longer word for word the live page's:
+ * stock marketing words were replaced with plain ones ("leverage" -> "use", "seamless" ->
+ * "smooth", ...), words corrupted by an old search-and-replace were repaired, duplicated cards
+ * and lists were removed on four pages, and two generic button labels were made specific.
+ * Headings, FAQ questions, quotes, calls to action and meta text are still the live site's.
  */
 export type Tone = "light" | "soft" | "dark";
 export type Item = { title: string; text?: string; points?: string[] };

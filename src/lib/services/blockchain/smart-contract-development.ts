@@ -1,4 +1,5 @@
-// Ported verbatim from https://www.mooglelabs.com/smart-contract-development
+// Ported from https://www.mooglelabs.com/smart-contract-development. Body copy was edited on 2026-12-11 (plain wording), so it no longer
+// matches the live page word for word.
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -70,8 +71,8 @@ const page: ServicePageData = {
       title: "The Future Is Immutable!",
       paras: [
         "Introducing Smart Contract Development Services",
-        "Smart contract solutions, characterized by their self-executing and self-enforcing nature through clearly defined terms and conditions, hold the promise of revolutionizing the agreement-making process in various sectors like real estate, supply chain, telecom, manufacturing, healthcare, and beyond.",
-        "MoogleLabs, as a Company stands out as a seasoned entity in smart contract development, possessing extensive proficiency in crafting custom smart contracts aligned with a wide range of industries and business frameworks. With a team of adept smart contract developers, we possess the knowledge and skill set necessary to design exceptional computer-based protocols for streamlining business agreements and delivering world-class Smart Contract Application Development Services.",
+        "Smart contract solutions, characterized by their self-executing and self-enforcing nature through clearly defined terms and conditions, hold the promise of changing the agreement-making process in various sectors like real estate, supply chain, telecom, manufacturing, healthcare, and beyond.",
+        "MoogleLabs, as a Company stands out as a seasoned entity in smart contract development, possessing extensive proficiency in crafting custom smart contracts aligned with a wide range of industries and business frameworks. With a team of adept smart contract developers, we possess the knowledge and skill set necessary to design exceptional computer-based protocols for simplifying business agreements and delivering high-quality Smart Contract Application Development Services.",
       ],
     },
     {
@@ -85,11 +86,11 @@ const page: ServicePageData = {
       items: [
         {
           title: "Smart Contract Architecture",
-          text: "Adhering to robust smart contract development architecture principles, our team ensures the code's quality and resilience.",
+          text: "Adhering to reliable smart contract development architecture principles, our team ensures the code's quality and resilience.",
         },
         {
           title: "Smart Contract Development",
-          text: "We create cutting-edge custom smart contract solutions with a plethora of features tailored for different industries.",
+          text: "We create advanced custom smart contract solutions with a plethora of features suited to different industries.",
         },
         {
           title: "Smart Contract Audit",
@@ -107,7 +108,7 @@ const page: ServicePageData = {
       eyebrow: "Industries",
       title: "Industry-Wide Use Cases For Smart Contract Development",
       paras: [
-        "The inherent self-execution capability of smart contracts empowers their versatile application in numerous industries. As one of the top smart contract development company, MoogleLabs has been catering to a global clientele spanning across industry sectors.",
+        "The inherent self-execution capability of smart contracts supports their versatile application in numerous industries. As one of the top smart contract development company, MoogleLabs has been catering to a global clientele spanning across industry sectors.",
       ],
       button: "Let’s Connect",
       items: [
@@ -143,9 +144,9 @@ const page: ServicePageData = {
       eyebrow: "DeFi",
       title: "DeFi Smart Contract Development",
       paras: [
-        "Automating! Securing! Streamlining!",
+        "Automating! Securing! Simplifying!",
         "The demand for automation has surged across various sectors, and the Finance industry is no different. A multitude of prominent global entities in Finance have begun to employ DeFi smart contract development services to attain a heightened degree of automation, aligning with customer demands.",
-        "As a distinguished DeFi smart contract development company, MoogleLabs extends its expertise to financial institutions, aiding them in enhancing data precision, minimizing paperwork, fortifying security measures, and expediting transaction processing. Our team of Blockchain services specialists collaborates closely with businesses to craft tailored Smart Contract Application Development Services that cater to their specific needs.",
+        "As a distinguished DeFi smart contract development company, MoogleLabs extends its expertise to financial institutions, aiding them in enhancing data precision, minimizing paperwork, fortifying security measures, and expediting transaction processing. Our team of Blockchain services specialists collaborates closely with businesses to craft custom Smart Contract Application Development Services that cater to their specific needs.",
       ],
       button: "Let’s Schedule A Meeting",
     },
@@ -156,11 +157,11 @@ const page: ServicePageData = {
       items: [
         {
           title: "Smart Contracts for Decentralized Exchanges (DEXs)",
-          text: "We excel in smart contract development tailored for decentralized crypto exchanges, enabling automation and seamless contract management.",
+          text: "We excel in smart contract development suited to decentralized crypto exchanges, enabling automation and smooth contract management.",
         },
         {
           title: "Smart Contracts for Crypto Wallets",
-          text: "Elevate the security of your crypto wallet through our smart contract development services, allowing you to launch an exceptionally secure wallet.",
+          text: "Improve the security of your crypto wallet through our smart contract development services, allowing you to launch an exceptionally secure wallet.",
         },
         {
           title: "Smart Contracts for Non-Fungible Tokens (NFTs)",
@@ -172,7 +173,7 @@ const page: ServicePageData = {
         },
         {
           title: "Token Smart Contracts",
-          text: "Based on Ethereum, our smart contracts automate the transfer of ERC-20 tokens between wallets, streamlining the process and saving valuable time.",
+          text: "Based on Ethereum, our smart contracts automate the transfer of ERC-20 tokens between wallets, simplifying the process and saving valuable time.",
         },
         {
           title: "Smart Contracts for Decentralized Applications (dApps)",
@@ -232,7 +233,7 @@ const page: ServicePageData = {
       items: [
         {
           title: "Ethereum Smart Contract Development",
-          text: "We employ a combination of technical expertise, strategic thinking, and design-driven processes to deliver tailored Ethereum smart contract solutions.",
+          text: "We employ a combination of technical expertise, strategic thinking, and design-driven processes to deliver custom Ethereum smart contract solutions.",
         },
         {
           title: "TRON Smart Contract Development",
@@ -244,15 +245,15 @@ const page: ServicePageData = {
         },
         {
           title: "Efficient EOS Smart Contract Development",
-          text: "Our smart contracts on EOS support the development of cutting-edge dApps, ensuring they function seamlessly according to the user's needs.",
+          text: "Our smart contracts on EOS support the development of advanced dApps, ensuring they function smoothly according to the user's needs.",
         },
         {
           title: "Polkadot Smart Contract Development",
-          text: "We harness the interoperability capabilities of the Polkadot platform to design robust smart contracts development services integrating the best of Blockchain services.",
+          text: "We harness the interoperability capabilities of the Polkadot platform to design reliable smart contracts development services integrating the best of Blockchain services.",
         },
         {
           title: "Secure Hyperledger Smart Contract Development",
-          text: "Our dedicated developers specialize in providing enterprises with secure Hyperledger smart contract development services, tailored to their specific requirements.",
+          text: "Our dedicated developers specialize in providing enterprises with secure Hyperledger smart contract development services, suited to their specific requirements.",
         },
       ],
     },
@@ -285,11 +286,11 @@ const page: ServicePageData = {
   faq: [
     {
       q: "How can a Smart Contract Development Company assist my business?",
-      a: "A Smart Contract Development Company specializes in creating tailored smart contract solutions for various industries. They have the expertise to automate complex agreements, ensuring accuracy and security.",
+      a: "A Smart Contract Development Company specializes in creating custom smart contract solutions for various industries. They have the expertise to automate complex agreements, ensuring accuracy and security.",
     },
     {
       q: "What industries can benefit from Smart Contract Solutions?",
-      a: "Smart Contract Solutions find utility across a wide range of industries including real estate, supply chain, finance, healthcare, and more. They streamline processes, reduce manual intervention, and enhance security.",
+      a: "Smart Contract Solutions find utility across a wide range of industries including real estate, supply chain, finance, healthcare, and more. They simplify processes, reduce manual intervention, and enhance security.",
     },
     {
       q: "What tools or platforms are commonly used for Smart Contract Development?",
@@ -301,7 +302,7 @@ const page: ServicePageData = {
     },
     {
       q: "Can Smart Contracts be customized for specific business needs?",
-      a: "Yes, Smart Contracts can be tailored to meet the specific requirements of a business. A skilled Smart Contract Development Company like MoogleLabs can create bespoke solutions that align with your industry and operational needs.",
+      a: "Yes, Smart Contracts can be adapted to meet the specific requirements of a business. A skilled Smart Contract Development Company like MoogleLabs can create custom solutions that align with your industry and operational needs.",
     },
   ],
 };

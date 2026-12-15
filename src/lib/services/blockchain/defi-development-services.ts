@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/defi-development-services */
+/** Ported from https://www.mooglelabs.com/defi-development-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -68,7 +68,7 @@ const page: ServicePageData = {
       title: "Command the Future of Finance with MoogleLabs’ DeFi Development Expertise",
       paras: [
         "The DeFi revolution is transforming global financial systems, and the numbers prove it. The global DeFi market is projected to surpass $32 billion by 2025, growing at an impressive annual rate of 40–54% throughout the decade. As businesses and institutions rapidly pivot towards decentralized technologies, DeFi development solutions have moved beyond experimentation into mainstream financial infrastructure.",
-        "At MoogleLabs, we empower enterprises to capitalize on this explosive growth with secure, scalable, and regulation-ready DeFi platforms. From decentralized exchanges and lending protocols to yield farming and tokenized asset solutions, we build custom DeFi ecosystems engineered for performance, security, and future-proof scalability.",
+        "At MoogleLabs, we enable enterprises to capitalize on this explosive growth with secure, scalable, and regulation-ready DeFi platforms. From decentralized exchanges and lending protocols to yield farming and tokenized asset solutions, we build custom DeFi ecosystems engineered for performance, security, and long-term scalability.",
         "Ready to lead the decentralized finance movement? Speak to our DeFi specialists today.",
       ],
     },
@@ -78,7 +78,7 @@ const page: ServicePageData = {
       eyebrow: "Services",
       title: "Our Offerings as a Top DeFi Development Company",
       paras: [
-        "As a leading DeFi development company, we help enterprises, startups, and financial institutions unlock the full potential of blockchain-powered financial ecosystems through secure, scalable, and high-performance solutions. Backed by expert blockchain architects, smart contract developers, and consultants, MoogleLabs delivers innovative, reliable, and regulation-compliant DeFi services as a complete end-to-end partner.",
+        "As a leading DeFi development company, we help enterprises, startups, and financial institutions make full use of blockchain-powered financial ecosystems through secure, scalable, and high-performance solutions. Backed by expert blockchain architects, smart contract developers, and consultants, MoogleLabs delivers innovative, reliable, and regulation-compliant DeFi services as a complete end-to-end partner.",
       ],
       items: [
         {
@@ -91,7 +91,7 @@ const page: ServicePageData = {
         },
         {
           title: "DeFi Token Development Services",
-          text: "We design and deploy customized tokens, including utility, governance, and security tokens, with robust smart contract logic. Our team ensures these tokens comply with relevant standards and support cross-chain operability.",
+          text: "We design and deploy customized tokens, including utility, governance, and security tokens, with reliable smart contract logic. Our team ensures these tokens comply with relevant standards and support cross-chain operability.",
         },
         {
           title: "Stablecoins",
@@ -103,11 +103,11 @@ const page: ServicePageData = {
         },
         {
           title: "Decentralized Exchange (DEX) Development Services",
-          text: "We build secure, scalable decentralized exchanges featuring automated market makers (AMMs), liquidity pools, multi-asset trading, and integrated staking modules. Our platforms prioritize high throughput, low latency, and seamless user interactions.",
+          text: "We build secure, scalable decentralized exchanges featuring automated market makers (AMMs), liquidity pools, multi-asset trading, and integrated staking modules. Our platforms prioritize high throughput, low latency, and smooth user interactions.",
         },
         {
           title: "DeFi Lending / Borrowing Platform Development Services",
-          text: "Our team builds trustless, over-collateralized lending and borrowing platforms featuring transparent interest rate models, credit risk algorithms, and seamless on-chain governance integration.",
+          text: "Our team builds trustless, over-collateralized lending and borrowing platforms featuring transparent interest rate models, credit risk algorithms, and smooth on-chain governance integration.",
         },
         {
           title: "DeFi Staking Development Services",
@@ -119,7 +119,7 @@ const page: ServicePageData = {
         },
         {
           title: "DeFi dApp Development Services",
-          text: "We develop decentralized applications tailored to diverse DeFi use cases, ranging from asset tokenization and prediction markets to DeFi gaming and synthetic asset platforms, leveraging secure, scalable architectures.",
+          text: "We develop decentralized applications suited to diverse DeFi use cases, ranging from asset tokenization and prediction markets to DeFi gaming and synthetic asset platforms, using secure, scalable architectures.",
         },
         {
           title: "Account Abstraction (ERC-4337)",
@@ -135,7 +135,7 @@ const page: ServicePageData = {
         },
         {
           title: "Cross-Chain Interoperability",
-          text: "To maximize reach and liquidity, we develop seamless cross-chain interoperability features, enabling your DeFi platform to operate fluidly across diverse blockchain environments.",
+          text: "To maximize reach and liquidity, we develop smooth cross-chain interoperability features, enabling your DeFi platform to operate fluidly across diverse blockchain environments.",
         },
         {
           title: "DeFi Insurance Platform Development Services",
@@ -197,7 +197,7 @@ const page: ServicePageData = {
         },
         {
           title: "Secure Smart Contract Development & Auditing",
-          text: "Smart contracts automate trust and transactions in DeFi development solutions. Our blockchain developers create robust, optimized smart contracts tailored to your platform’s logic. We prioritize security through best practices and thorough audits.",
+          text: "Smart contracts automate trust and transactions in DeFi development solutions. Our blockchain developers create reliable, optimized smart contracts suited to your platform’s logic. We prioritize security through best practices and thorough audits.",
         },
         {
           title: "Backend & Frontend Development",
@@ -223,7 +223,7 @@ const page: ServicePageData = {
       eyebrow: "Benefits",
       title: "The Transformative Benefits of DeFi Development Solutions",
       paras: [
-        "DeFi is revolutionizing finance by leveraging blockchain to deliver transparent, secure, and accessible services. Key benefits include:",
+        "DeFi is changing finance by using blockchain to deliver transparent, secure, and accessible services. Key benefits include:",
       ],
       items: [
         {
@@ -252,11 +252,11 @@ const page: ServicePageData = {
         },
         {
           title: "User Control",
-          text: "DeFi empowers users with direct ownership and governance, removing reliance on centralized authorities.",
+          text: "DeFi equips users with direct ownership and governance, removing reliance on centralized authorities.",
         },
         {
           title: "Interoperability & Innovation",
-          text: "Open protocols enable seamless integration and foster rapid development of new financial products.",
+          text: "Open protocols enable smooth integration and foster rapid development of new financial products.",
         },
       ],
     },
@@ -270,7 +270,7 @@ const page: ServicePageData = {
       eyebrow: "Industries",
       title: "Industries We Serve",
       paras: [
-        "We help businesses across industries modernize operations, connect critical systems, and unlock new opportunities through seamless integration.",
+        "We help businesses across industries modernize operations, connect critical systems, and open up new opportunities through smooth integration.",
       ],
       chips: [
         "Banking & Finance",

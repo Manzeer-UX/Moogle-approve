@@ -10,7 +10,6 @@ export function Hero() {
   const items = CHALLENGES.map((c) => ({
     href: pageHref(c.slug),
     question: c.question,
-    tone: c.tone,
     icon: <Icon name={c.icon} />,
   }));
 
@@ -20,13 +19,13 @@ export function Hero() {
       <div className="in">
         <div className="h-grid">
           <div>
-            <span className="h-eb">
-              <i aria-hidden="true" />
-              Enterprise AI Engineering
-            </span>
+            <div className="eyebrow">Enterprise AI Engineering</div>
             <h1 className="split">
               <SplitText
-                parts={[{ text: "From Experimental AI to" }, { text: "Production Intelligence", className: "grad" }]}
+                parts={[
+                  { text: "From Experimental AI to" },
+                  { text: "Production Intelligence", className: "hero-emphasis" },
+                ]}
               />
             </h1>
             <p className="lede">

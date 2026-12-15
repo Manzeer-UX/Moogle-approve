@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/computer-vision-services */
+/** Ported from https://www.mooglelabs.com/computer-vision-services. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -69,7 +69,7 @@ const page: ServicePageData = {
       kind: "intro",
       title: "Custom Computer Vision Solutions To Deliver Dynamic Business Benefits",
       paras: [
-        "MoogleLabs help you yield state-of-the-art applications that seamlessly combine computer vision capabilities with ERP, POS, CCTV, and diagnostic software. From detection of anomalies in the production line to analysis of medical images and image recognition, we help you harness computer vision solutions for ultra-productive enterprise applications and cloud-based services.",
+        "MoogleLabs help you yield modern applications that smoothly combine computer vision capabilities with ERP, POS, CCTV, and diagnostic software. From detection of anomalies in the production line to analysis of medical images and image recognition, we help you harness computer vision solutions for ultra-productive enterprise applications and cloud-based services.",
         "Catering to unique industry objectives, our computer vision experts bring you the best of AI integration aiding computer vision as a service through object classification, feature recognition, segmentation, pattern recognition, object detection, filtering, and more. Collaborate with us to foster computer vision products and prototypes that are made to complement your operations and dominate your niche.",
       ],
     },
@@ -85,11 +85,11 @@ const page: ServicePageData = {
       items: [
         {
           title: "Data Preparation",
-          text: "High-quality data is the cornerstone of effective computer vision solutions. Our team excels in curating, cleaning, and augmenting datasets to ensure optimal model performance. We handle diverse data types, from raw images to annotated video feeds, tailoring preparation pipelines to meet the specific needs of your project.",
+          text: "High-quality data is the cornerstone of effective computer vision solutions. Our team excels in curating, cleaning, and augmenting datasets to ensure optimal model performance. We handle diverse data types, from raw images to annotated video feeds, adapting preparation pipelines to meet the specific needs of your project.",
         },
         {
           title: "Custom Computer Vision AI Solution Development",
-          text: "We design and develop custom AI solutions tailored to your unique business requirements. By leveraging frameworks like TensorFlow, PyTorch, and ONNX, we create scalable, high-performance computer vision systems that address complex challenges in industries ranging from healthcare to retail.",
+          text: "We design and develop custom AI solutions suited to your unique business requirements. By using frameworks like TensorFlow, PyTorch, and ONNX, we create scalable, high-performance computer vision systems that address complex challenges in industries ranging from healthcare to retail.",
         },
         {
           title: "Model Design and Optimization",
@@ -97,23 +97,23 @@ const page: ServicePageData = {
         },
         {
           title: "System Integration",
-          text: "Seamless integration is key to operational success. We specialize in embedding computer vision solutions into existing systems, whether cloud-based platforms, on-premises infrastructure, or edge devices. Our integration expertise ensures smooth workflows and compatibility with your tech stack.",
+          text: "Smooth integration is key to operational success. We specialize in embedding computer vision solutions into existing systems, whether cloud-based platforms, on-premises infrastructure, or edge devices. Our integration expertise ensures smooth workflows and compatibility with your tech stack.",
         },
       ],
     },
     {
       kind: "cards",
       title: "Our Computer Vision Expertise Building the Foundation for Innovation",
-      paras: ["At MoogleLabs, our technical prowess in computer vision empowers us to deliver bespoke solutions."],
+      paras: ["At MoogleLabs, our technical prowess in computer vision enables us to deliver custom solutions."],
       button: "Reach Our Team",
       items: [
         {
           title: "Image Classification",
-          text: "Our robust computer vision solutions are tailored to meet your precise image classification goals using modern architectures like Vision Transformers (ViT), EfficientNet, and ConvNeXt. The process encompasses automated image sorting within applications or visual databases, as well as capabilities for visual search, content moderation, and more. For advanced use cases, we utilize CLIP-based multimodal models combining image and text understanding.",
+          text: "Our reliable computer vision solutions are designed to meet your precise image classification goals using modern architectures like Vision Transformers (ViT), EfficientNet, and ConvNeXt. The process encompasses automated image sorting within applications or visual databases, as well as capabilities for visual search, content moderation, and more. For advanced use cases, we utilize CLIP-based multimodal models combining image and text understanding.",
         },
         {
           title: "Image Segmentation",
-          text: "We make precise, semantic, instance, and panoptic segmentation a reality by using state-of-the-art models like Segment Anything Model (SAM), DeepLabv3+, and Mask R-CNN. Our team of dedicated computer vision experts aims to provide comprehensive object information for medical imaging, robotics, video surveillance, traffic monitoring, and autonomous vehicles with pixel-level accuracy.",
+          text: "We make precise, semantic, instance, and panoptic segmentation a reality by using modern models like Segment Anything Model (SAM), DeepLabv3+, and Mask R-CNN. Our team of dedicated computer vision experts aims to provide comprehensive object information for medical imaging, robotics, video surveillance, traffic monitoring, and autonomous vehicles with pixel-level accuracy.",
         },
         {
           title: "Object Detection",
@@ -141,7 +141,7 @@ const page: ServicePageData = {
         },
         {
           title: "Computer Vision on the Edge",
-          text: "Delivering custom computer vision solutions, we help you leverage on-device resources like NVIDIA Jetson, Google Coral, and Intel Movidius. Equip your business with automated predictions characterized by minimal latency. Get in touch with us for automating monitoring or visual inspection tasks to gain efficiency.",
+          text: "Delivering custom computer vision solutions, we help you use on-device resources like NVIDIA Jetson, Google Coral, and Intel Movidius. Equip your business with automated predictions characterized by minimal latency. Get in touch with us for automating monitoring or visual inspection tasks to gain efficiency.",
         },
         {
           title: "Emotion Detection Analysis",
@@ -149,7 +149,7 @@ const page: ServicePageData = {
         },
         {
           title: "Facial Recognition Systems",
-          text: "Our facial recognition expertise leverages models like FaceNet and ArcFace to deliver secure and accurate identity verification. From access control to personalized customer experiences, we build robust systems that prioritize privacy and performance.",
+          text: "Our facial recognition expertise uses models like FaceNet and ArcFace to deliver secure and accurate identity verification. From access control to personalized customer experiences, we build reliable systems that prioritize privacy and performance.",
         },
         {
           title: "AI Defect Detection",
@@ -186,7 +186,7 @@ const page: ServicePageData = {
           title: "Feature Analysis",
           points: [
             "Employing Probabilistic Models: Utilizing models like Hidden Markov Model and Bayesian networks for comprehensive feature analysis.",
-            "Transfer Learning Techniques: Applying transfer learning methodologies to leverage pre-trained models for enhanced feature analysis.",
+            "Transfer Learning Techniques: Applying transfer learning methodologies to use pre-trained models for enhanced feature analysis.",
             "Algorithms: Implementing a variety of algorithms, including optimization techniques (Metropolis-Hastings, Nelder-Mead), genetic algorithms, SLAM, clustering (K-means, DBScan), classification (SVM, SGD, decision trees, random forests), segmentation, and traditional methods (3-P, homography estimation, edge detection).",
           ],
         },
@@ -197,7 +197,7 @@ const page: ServicePageData = {
       tone: "dark",
       title: "Enabling Industries To See Through The Lens Of Computer Vision",
       paras: [
-        "With massive expertise and a team of computer vision solutions experts, we excel in leveraging cutting-edge technology to create value and drive industry transformation.",
+        "With massive expertise and a team of computer vision solutions experts, we excel in using advanced technology to create value and drive industry transformation.",
       ],
       button: "Reach Our Team",
       items: [
@@ -223,7 +223,7 @@ const page: ServicePageData = {
         },
         {
           title: "Retail",
-          text: "Elevate customer experiences with smart shelves, cashier-less stores, and personalized shopping recommendations using AI algorithms and computer vision in retail.",
+          text: "Improve customer experiences with smart shelves, cashier-less stores, and personalized shopping recommendations using AI algorithms and computer vision in retail.",
         },
         {
           title: "Security",
@@ -252,7 +252,7 @@ const page: ServicePageData = {
     },
     {
       q: "Is my data safe and secure with Computer Vision Services?",
-      a: "Yes, data security is a priority. A computer vision services company like ours always aims to implement robust measures to protect sensitive information and adhere to industry-standard security protocols.",
+      a: "Yes, data security is a priority. A computer vision services company like ours always aims to implement reliable measures to protect sensitive information and adhere to industry-standard security protocols.",
     },
     {
       q: "What is the process for integrating Computer Vision into my existing systems?",

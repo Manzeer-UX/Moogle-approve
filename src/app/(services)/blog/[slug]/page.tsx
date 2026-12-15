@@ -39,7 +39,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const blog = await getBlog((await params).slug);
-  if (!blog) return {};
+  // The 404 page for a missing post is rendered in the browser, which takes its title from here.
+  if (!blog) return { title: "Page not found" };
   return seoMetadata(blog, {
     title: blog.title.trim(),
     description: blog.excerpt ?? htmlToText(blog.content).slice(0, 160),
@@ -163,7 +164,7 @@ export default async function BlogPostPage({ params }: Props) {
               </figure>
             )}
             <BlogActions title={title} />
-            <div className="blog-body" id="article-body" data-media dangerouslySetInnerHTML={{ __html: renderStoredHtml(blog.content, interlinks) }} />
+            <div className="blog-body" id="article-body" data-media dangerouslySetInnerHTML={{ __html: renderStoredHtml(blog.content, interlinks, path) }} />
 
             {questions.length > 0 && (
               <section className="svc-faq blog-faq" aria-labelledby="faq-t">
@@ -175,7 +176,7 @@ export default async function BlogPostPage({ params }: Props) {
                         <span>{q.question}</span>
                         <i aria-hidden="true" />
                       </summary>
-                      <div className="blog-faq-a" dangerouslySetInnerHTML={{ __html: renderStoredHtml(q.answer) }} />
+                      <div className="blog-faq-a" dangerouslySetInnerHTML={{ __html: renderStoredHtml(q.answer, [], path) }} />
                     </details>
                   ))}
                 </div>

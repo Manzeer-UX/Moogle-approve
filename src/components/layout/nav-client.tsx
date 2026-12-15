@@ -200,7 +200,7 @@ export function Drawer({ logo, children }: { logo: ReactNode; children: ReactNod
   useEffect(() => {
     const root = document.documentElement;
     // While open, everything behind the drawer is inert: focus stays inside (a modal dialog).
-    const behind = Array.from(document.querySelectorAll<HTMLElement>("body > header, body > main, body > footer"));
+    const behind = Array.from(document.querySelectorAll<HTMLElement>("body > header, body > main, body > footer, body > aside"));
     if (drawerOpen) {
       wasOpen.current = true;
       root.style.overflow = "hidden";

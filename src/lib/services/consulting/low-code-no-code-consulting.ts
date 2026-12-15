@@ -1,4 +1,4 @@
-/** Ported verbatim from https://www.mooglelabs.com/low-code-no-code-consulting */
+/** Ported from https://www.mooglelabs.com/low-code-no-code-consulting. Body copy was edited on 2026-12-11 (plain wording), so it no longer matches the live page word for word. */
 import type { ServicePageData } from "@/lib/service-types";
 
 const page: ServicePageData = {
@@ -13,7 +13,7 @@ const page: ServicePageData = {
   hero: {
     title: "Accelerate Innovation at Scale with",
     accent: "Low Code No Code Consulting",
-    lede: "Empower your teams, reduce time-to-market, and transform operations with MoogleLabs' low code no code consulting services - your strategic partner in scalable, secure, and future-ready LCNC adoption.",
+    lede: "Support your teams, reduce time-to-market, and transform operations with MoogleLabs' low code no code consulting services - your strategic partner in scalable, secure, and future-ready LCNC adoption.",
     button: "Request a Consultation Now",
   },
   flow: {
@@ -68,7 +68,7 @@ const page: ServicePageData = {
       eyebrow: "Overview",
       title: "Why Strategic LCNC Consulting is Essential in Today’s Digital Landscape",
       paras: [
-        "Low Code No Code platforms have revolutionized software development by making it faster, more inclusive, and cost-efficient. Whether you’re a startup racing to market or an enterprise modernizing legacy systems, low code software consulting will help bridge the gap between vision and technical execution without compromising on performance, security, or scalability.",
+        "Low Code No Code platforms have changed software development by making it faster, more inclusive, and cost-efficient. Whether you’re a startup racing to market or an enterprise modernizing legacy systems, low code software consulting will help bridge the gap between vision and technical execution without compromising on performance, security, or scalability.",
       ],
     },
     {
@@ -83,15 +83,15 @@ const page: ServicePageData = {
         },
         {
           title: "Platform Selection & Integration",
-          text: "We help you evaluate and integrate the most suitable LCNC platforms – such as Mendix, Power Apps, OutSystems, and Bubble – based on enterprise-grade scalability, compliance requirements, and architectural compatibility. Our approach ensures seamless integration across your existing IT landscape.",
+          text: "We help you evaluate and integrate the most suitable LCNC platforms – such as Mendix, Power Apps, OutSystems, and Bubble – based on enterprise-grade scalability, compliance requirements, and architectural compatibility. Our approach ensures smooth integration across your existing IT landscape.",
         },
         {
           title: "Custom App Development",
-          text: "From rapid MVPs to scalable production-grade applications, our low code consultants engineer tailored solutions that align with your compliance frameworks, user experience standards, and operational goals.",
+          text: "From rapid MVPs to scalable production-grade applications, our low code consultants engineer custom solutions that align with your compliance frameworks, user experience standards, and operational goals.",
         },
         {
           title: "Automation & Workflow Optimization",
-          text: "We leverage tools like Zapier, Make, and Power Automate to streamline your operations by automating repetitive tasks, integrating systems, and improving operational visibility and efficiency across departments.",
+          text: "We use tools like Zapier, Make, and Power Automate to simplify your operations by automating repetitive tasks, integrating systems, and improving operational visibility and efficiency across departments.",
         },
         {
           title: "Training & Enablement",
@@ -118,11 +118,11 @@ const page: ServicePageData = {
       items: [
         {
           title: "Multiplatform Expertise, Zero Bias",
-          text: "We are platform-agnostic and experienced across leading LCNC tools, including Webflow, Appgyver, Glide, and more. This allows us to offer truly tailored solutions.",
+          text: "We are platform-agnostic and experienced across leading LCNC tools, including Webflow, Appgyver, Glide, and more. This allows us to offer truly custom solutions.",
         },
         {
           title: "Accelerated Digital Transformation",
-          text: "Our agile playbook helps you unlock results 3x faster than traditional development without sacrificing quality or governance.",
+          text: "Our agile playbook helps you get results 3x faster than traditional development without sacrificing quality or governance.",
         },
         {
           title: "Full-Stack Innovation with LCNC",
@@ -172,7 +172,7 @@ const page: ServicePageData = {
     },
     {
       q: "Can I migrate existing apps to an LCNC platform?",
-      a: "Yes. MoogleLabs helps assess legacy systems and guide seamless migration or hybrid integration.",
+      a: "Yes. MoogleLabs helps assess legacy systems and guide smooth migration or hybrid integration.",
     },
     {
       q: "Will my team need technical knowledge to use LCNC tools?",

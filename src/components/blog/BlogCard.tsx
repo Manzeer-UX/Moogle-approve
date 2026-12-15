@@ -15,8 +15,12 @@ export function blogDate(post: Pick<BlogSummary, "formattedDate" | "publishDate"
 
 export const blogHref = (slug: string) => pageHref(`blog/${encodeURIComponent(slug)}`);
 
-/** A post in a list: image, first tag, title, excerpt, date and reading time. */
-export function BlogCard({ post }: { post: BlogSummary }) {
+/**
+ * A post in a list: image, first tag, title, excerpt, date and reading time. `image` is for the
+ * cards in a page's first screen: "lcp" for the first one (the page's largest paint, fetched with
+ * high priority), "eager" for the rest of its row. Other cards load their image lazily.
+ */
+export function BlogCard({ post, image }: { post: BlogSummary; image?: "lcp" | "eager" }) {
   const img = mediaUrl(post.featuredImage);
   const date = blogDate(post);
   const tag = post.tags?.[0];
@@ -31,6 +35,8 @@ export function BlogCard({ post }: { post: BlogSummary }) {
               width={640}
               height={360}
               sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 400px"
+              preload={image === "lcp"}
+              eager={image === "eager"}
             />
           )}
         </span>

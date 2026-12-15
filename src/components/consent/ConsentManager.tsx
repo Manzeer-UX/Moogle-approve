@@ -29,7 +29,6 @@ export function ConsentManager() {
   const [consent, setConsent] = useState<ConsentChoice | null>(() => readCachedConsent<ConsentChoice>());
   const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState(false);
-  const [footerInView, setFooterInView] = useState(false);
   const [draft, setDraft] = useState({ analytics: false, marketing: false });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -75,41 +74,54 @@ export function ConsentManager() {
     if (open && opener.current) dialog.current?.focus();
   }, [open]);
 
-  // Move the banner above the footer controls while they are on screen.
-  useEffect(() => {
-    if (!open) return;
-    const footerEnd = document.querySelector(".sx-foot-b");
-    if (!footerEnd) return;
-    const observer = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting));
-    observer.observe(footerEnd);
-    return () => observer.disconnect();
-  }, [open, pathname]);
-
-  // Keep the browser's focus scrolling clear of whichever edge holds the banner.
+  // Keep the banner at the bottom until it needs to clear the footer controls.
   useEffect(() => {
     const el = dialog.current;
     if (!open || !el) return;
     const root = document.documentElement;
+    const footerEnd = document.querySelector(".sx-foot-b");
+    let footerVisible = false;
+    let frame = 0;
     const sync = () => {
-      const bounds = el.getBoundingClientRect();
-      if (footerInView) {
-        root.style.scrollPaddingTop = `${Math.ceil(bounds.bottom) + 12}px`;
+      frame = 0;
+      if (footerEnd && footerVisible) {
+        const clearance = window.innerHeight - footerEnd.getBoundingClientRect().top + 12;
+        el.style.setProperty("--cookie-footer-clearance", `${clearance}px`);
       } else {
-        const reserve = `${Math.ceil(window.innerHeight - bounds.top) + 16}px`;
-        root.style.scrollPaddingBottom = reserve;
-        root.style.setProperty("--cookie-reserve", reserve);
+        el.style.removeProperty("--cookie-footer-clearance");
       }
+      const bottom = parseFloat(getComputedStyle(el).bottom);
+      const reserve = `${Math.ceil(el.offsetHeight + bottom) + 16}px`;
+      root.style.scrollPaddingBottom = reserve;
+      root.style.setProperty("--cookie-reserve", reserve);
     };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
+    const onScroll = () => {
+      if (footerVisible) schedule();
+    };
+    const footerObserver = new IntersectionObserver(([entry]) => {
+      footerVisible = entry.isIntersecting;
+      schedule();
+    });
+    if (footerEnd) footerObserver.observe(footerEnd);
+    const bannerObserver = new ResizeObserver(schedule);
+    bannerObserver.observe(el);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", schedule);
     sync();
-    const ro = new ResizeObserver(sync);
-    ro.observe(el);
     return () => {
-      ro.disconnect();
-      root.style.scrollPaddingTop = "";
+      cancelAnimationFrame(frame);
+      footerObserver.disconnect();
+      bannerObserver.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", schedule);
+      el.style.removeProperty("--cookie-footer-clearance");
       root.style.scrollPaddingBottom = "";
       root.style.removeProperty("--cookie-reserve");
     };
-  }, [open, footerInView]);
+  }, [open, pathname]);
 
   /** Closes the banner and puts focus back where it came from (the footer link), if anywhere. */
   const close = () => {
@@ -158,7 +170,7 @@ export function ConsentManager() {
   return (
     <section
       ref={dialog}
-      className={footerInView ? "cookie cookie--above-footer" : "cookie"}
+      className="cookie"
       role="dialog"
       aria-labelledby={`${id}-t`}
       aria-describedby={`${id}-d`}

@@ -66,8 +66,8 @@ section.band.svc-hero {
 .svc-glance {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 22px;
-  box-shadow: 0 34px 70px rgba(22, 20, 26, 0.12);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
   overflow: hidden;
 }
 .svc-glance-h {
@@ -199,7 +199,7 @@ section.band.svc-hero {
 }
 .svc-stats > div {
   padding: 20px;
-  border-radius: 16px;
+  border-radius: var(--card-radius);
   background: var(--card);
   border: 1px solid var(--line);
 }
@@ -248,7 +248,7 @@ section.band.svc-hero {
   padding: 26px 24px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--card-radius);
   overflow: hidden;
   transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease);
 }
@@ -517,8 +517,7 @@ section.band.svc-hero {
   background: var(--ink);
   color: #fff;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
+  font-weight: 700
 }
 .svc-table tbody th {
   font-weight: 700;
@@ -539,7 +538,7 @@ section.band.svc-hero {
   position: relative;
   margin: 28px 0 0;
   padding: 36px 40px 32px 72px;
-  border-radius: 22px;
+  border-radius: var(--card-radius);
   background: var(--card);
   border: 1px solid var(--line);
 }
@@ -615,8 +614,7 @@ section.band.svc-hero {
   top: 22px;
   /* 3:1 on white: the stars are the only visible form of the rating here */
   color: #c67410;
-  font-size: 15px;
-  letter-spacing: 2px;
+  font-size: 15px
 }
 .svc-stars span {
   color: var(--line);
@@ -768,8 +766,7 @@ section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child)
   color: var(--accent-ink);
   font-family: var(--mono);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  font-weight: 700
 }
 .svc-cases h3,
 .svc-insights h3 {
@@ -860,7 +857,7 @@ ul.svc-tech > li {
   justify-content: space-between;
   gap: 32px;
   padding: 40px 48px;
-  border-radius: 24px;
+  border-radius: var(--card-radius);
   background: var(--night);
   color: #fff;
 }
@@ -1000,7 +997,7 @@ ul.svc-tech > li {
   padding: 6px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--card-radius);
 }
 .svc-tc-list button {
   display: grid;
@@ -1057,9 +1054,7 @@ ul.svc-tech > li {
 .svc-tc-count {
   grid-area: count;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  font-size: 11px
   color: var(--ink-3);
 }
 .svc-tc-panel[hidden] {
@@ -1098,7 +1093,7 @@ ul.svc-tech > li {
   padding: 22px 24px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--card-radius);
   transition: border-color 0.25s, transform 0.25s var(--ease);
 }
 .svc-tc-cards li:hover {
@@ -1108,8 +1103,7 @@ ul.svc-tech > li {
 .svc-tc-i {
   font-family: var(--mono);
   font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-weight: 700
   color: var(--accent-ink);
 }
 .svc-tc-cards h4 {
@@ -1184,7 +1178,7 @@ ul.svc-tech > li {
   padding: 56px 24px 22px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--card-radius);
   transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease);
 }
 .tm-card:hover {
@@ -1214,9 +1208,7 @@ ul.svc-tech > li {
 }
 .tm-platform small {
   font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 700
   color: var(--night-ink);
 }
 .tm-platform img {
@@ -1268,8 +1260,7 @@ ul.svc-tech > li {
 }
 .tm-stars {
   /* 3:1 on white (and 5:1 on the dark featured card) */
-  color: #c67410;
-  letter-spacing: 2px;
+  color: #c67410
 }
 .tm-stars span {
   color: var(--line);
@@ -1304,7 +1295,7 @@ ul.svc-tech > li {
   padding: 64px 32px 28px;
   background: var(--night);
   border-color: var(--night-line);
-  box-shadow: 0 34px 70px rgba(22, 20, 26, 0.18);
+  box-shadow: var(--shadow);
 }
 .tm-featured blockquote,
 .tm-featured figcaption b,
@@ -1333,7 +1324,7 @@ ul.svc-tech > li {
   max-height: calc(100vh - 48px);
   padding: 0;
   border: 0;
-  border-radius: 22px;
+  border-radius: var(--card-radius);
   background: var(--card);
   color: var(--ink);
   box-shadow: 0 40px 90px rgba(22, 20, 26, 0.3);
@@ -1367,7 +1358,7 @@ ul.svc-tech > li {
 .tm-review {
   padding: 22px 24px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--card-radius);
   background: var(--bg, #fafafa);
 }
 .tm-review-top {
@@ -1421,15 +1412,13 @@ ul.svc-tech > li {
 }
 .svc-cards.compact li {
   padding: 20px 22px;
-  border-radius: 16px;
+  border-radius: var(--card-radius);
 }
 .svc-cards.compact h3 {
   margin-top: 0;
   font-family: var(--mono);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
+  font-weight: 700
   color: var(--accent-ink);
 }
 .svc-cards.compact .svc-points {

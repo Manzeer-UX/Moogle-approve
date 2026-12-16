@@ -5,12 +5,12 @@
  * 7 slots x 1.1s: input, three steps, first ending, second ending, rest. Every block gets --i
  * (its slot), every travelling dot --d (when it leaves, in slots).
  */
-.wfa{--acc:var(--accent);--acc-soft:var(--accent-soft);--step:1.1s;--cycle:7.7s;display:grid;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 34px 70px rgba(22,20,26,.12);animation:wfa-float 7s ease-in-out infinite}
+.wfa{--acc:var(--accent);--acc-soft:var(--accent-soft);--step:1.1s;--cycle:7.7s;display:grid;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--card-radius);box-shadow:var(--shadow);animation:wfa-float 7s ease-in-out infinite}
 .wfa-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .wfa-top b{font-size:16px;letter-spacing:-.01em}
 .wfa-live{flex:none;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--green-soft);font-family:var(--mono);font-size:11px;font-weight:700;color:var(--green-ink)}
 .wfa-live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:wfa-blink 1.6s infinite}
-.wfa-tag{flex:none;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1px;padding:6px 9px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--ink-3)}
+.wfa-tag{flex:none;font-family:var(--mono);font-size:10.5px;font-weight:700;padding:6px 9px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--ink-3)}
 .wfa-in{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);animation:wfa-hi var(--cycle) ease-in-out infinite;animation-delay:calc(var(--i) * var(--step))}
 .wfa-chips{display:flex;flex-wrap:wrap;gap:5px}
 .wfa-chips span{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink-2)}
@@ -19,7 +19,7 @@
 .wfa-link{position:relative;display:block;width:2px;height:14px;margin-left:26px;background:repeating-linear-gradient(var(--line) 0 4px,transparent 4px 8px)}
 .wfa-link i{position:absolute;left:-3px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);opacity:0;animation:wfa-drop var(--cycle) linear infinite;animation-delay:calc(var(--d) * var(--step))}
 .wfa-link.wn i{background:var(--orange);box-shadow:0 0 0 4px var(--orange-soft)}
-.wfa-run{padding:12px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.wfa-run{padding:12px 14px;border-radius:var(--card-radius);background:var(--surface);border:1px solid var(--line)}
 .wfa-rh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
 .wfa-rh b{font-size:14.5px}
 .wfa-rh span{font-family:var(--mono);font-size:11px;color:var(--ink-3);text-align:right}
@@ -27,7 +27,7 @@
 .wfa-row+.wfa-row{margin-top:5px}
 .wfa-t{flex:1;min-width:0}
 .wfa-row em{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink-3);white-space:nowrap}
-.wfa-m{flex:none;width:66px;padding:4px 0;border-radius:6px;text-align:center;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.wfa-m{flex:none;width:66px;padding:4px 0;border-radius:6px;text-align:center;font-family:var(--mono);font-size:10px;font-weight:700;}
 .wfa-m.ai,.wfa-m.t1{background:var(--violet-soft);color:var(--violet)}
 .wfa-m.api,.wfa-m.t2{background:var(--acc-soft);color:var(--accent-ink)}
 .wfa-m.rpa,.wfa-m.t3{background:var(--orange-soft);color:#96560a}

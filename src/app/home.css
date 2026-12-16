@@ -19,30 +19,13 @@
  * while off screen) then `section.on`. Every animation is opt-in under
  * `prefers-reduced-motion: no-preference`.
  *
- * Spacing is shared, so every section has the same space outside and inside (tokens below).
+ * Spacing is shared, so every section has the same space outside and inside (the spacing tokens in
+ * app/globals.css, which every page uses).
  */
 
-/* Preserve the heading scale while using regular weight for other homepage text. */
-body:has(> main.home) :where(:not(h1, h2, h3, h4, h5, h6, :is(h1, h2, h3, h4, h5, h6) *)),
-body:has(> main.home) :where(*)::before,
-body:has(> main.home) :where(*)::after {
-  font-weight: 400 !important;
-}
-
 /* ---------- shared spacing and type ---------- */
-.home {
-  /* outside: the space above and below every section */
-  --sec-pad: clamp(3.5rem, 2.25rem + 4vw, 7rem);
-  /* inside: from a section's heading block to its content (and to a closing row) */
-  --head-gap: clamp(2rem, 1.25rem + 2.4vw, 3.5rem);
-  /* between sibling panels, cards and tiles */
-  --block-gap: clamp(14px, 1.4vw, 20px);
-  /* between the columns of a heading block or a split panel */
-  --col-gap: clamp(28px, 5vw, 88px);
-  /* inside large panels and smaller cards */
-  --panel-pad: clamp(22px, 3vw, 44px);
-  --tile-pad: clamp(20px, 2.2vw, 30px);
-}
+/* The spacing tokens (--sec-pad, --head-gap, --block-gap, --col-gap, --panel-pad, --tile-pad) and
+   the regular-weight body text are site-wide now: app/globals.css and styles/site-patterns.css. */
 .home section.band:not(.hero) {
   padding-block: var(--sec-pad);
 }

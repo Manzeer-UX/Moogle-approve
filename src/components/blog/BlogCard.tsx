@@ -34,7 +34,8 @@ export function BlogCard({ post, image }: { post: BlogSummary; image?: "lcp" | "
               alt={post.featuredImageAlt?.trim() ?? ""}
               width={640}
               height={360}
-              sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 400px"
+              // The blog's first card leads its page, wider (styles/blog.css .blog-cards.lead).
+              sizes={image === "lcp" ? "(max-width: 900px) 100vw, 720px" : "(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 400px"}
               preload={image === "lcp"}
               eager={image === "eager"}
             />

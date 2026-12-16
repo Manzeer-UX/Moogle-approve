@@ -170,7 +170,8 @@ export function BlogExplorer({
             <p>No articles match {query.search ? `“${query.search}”` : "this category"} yet.</p>
           </div>
         ) : (
-          <ul className={`blog-cards${loading ? " is-loading" : ""}`}>
+          // The first page leads with its newest article (wider, image beside the text): .lead
+          <ul className={`blog-cards${query.page === 1 ? " lead" : ""}${loading ? " is-loading" : ""}`}>
             {/* The first row sits in the first screen: its images must not be lazy (the first one is the LCP). */}
             {data?.blogs.map((post, i) => <BlogCard post={post} key={post._id} image={i === 0 ? "lcp" : i < 3 ? "eager" : undefined} />)}
           </ul>

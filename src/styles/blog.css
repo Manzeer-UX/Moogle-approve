@@ -105,6 +105,38 @@
   font-size: 12px;
   color: var(--ink-3);
 }
+/* The first page of the blog leads with its newest article: across the row, the picture beside
+   a larger title and a longer excerpt, like the front of a publication. */
+@media (min-width: 900px) {
+  .blog-cards.lead > li:first-child {
+    grid-column: 1 / -1;
+  }
+  .blog-cards.lead > li:first-child .blog-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .blog-cards.lead > li:first-child .blog-card-img {
+    aspect-ratio: auto;
+    min-block-size: 340px;
+  }
+  .blog-cards.lead > li:first-child .blog-card-b {
+    justify-content: center;
+    padding: var(--panel-pad);
+  }
+  .blog-cards.lead > li:first-child h3 {
+    font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  .blog-cards.lead > li:first-child p {
+    -webkit-line-clamp: 4;
+    font-size: var(--fs-lede);
+  }
+  .blog-cards.lead > li:first-child small {
+    margin-top: 0;
+    padding-top: 24px;
+  }
+}
 .blog-state {
   margin-top: 28px;
   padding: 48px 24px;
@@ -193,7 +225,7 @@ section.band.blog-hero:not(.svc-hero) {
 .blog-figure {
   margin: 0 0 28px;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: var(--card-radius);
   background: var(--surface);
 }
 .blog-figure img {
@@ -370,8 +402,6 @@ section.band.blog-hero:not(.svc-hero) {
 .blog-author span {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 .blog-author b {

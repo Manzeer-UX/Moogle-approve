@@ -1,18 +1,102 @@
-/* Shared layouts based on the homepage. Route styles own the specialised graphics and data layouts. */
+/*
+ * The site's design language, taken from the homepage and shared by every page: one type scale
+ * (large, light page titles; section titles that carry the weight; regular-weight text), one
+ * spacing system, flat white cards with hairline borders and one corner, labels in sentence case,
+ * section headings laid out like the homepage's, and the same motion. Route styles own each
+ * template's own layouts, graphics and data views; this file only keeps their language the same.
+ */
 
-/* Page introductions */
+/* Headings carry the weight; everything else is regular, as on the homepage. */
+body:has(> main) :where(:not(h1, h2, h3, h4, h5, h6, :is(h1, h2, h3, h4, h5, h6) *)),
+body:has(> main) :where(*)::before,
+body:has(> main) :where(*)::after {
+  font-weight: 400 !important;
+}
+
+/* Page introductions. A content page (a challenge, solution, service, partner or case study) opens
+   like the homepage: its first screen, under the 72px header, holds the title, the introduction and
+   the page's own graphic. A listing or utility page (blog, case studies, testimonials, contact,
+   sitemap) is there to be browsed, so it opens with a compact introduction and its list starts in
+   the first screen. */
 .home section.band.hero,
-.inner-page section.band:is(.hero, .ohero, .svc-hero, .blog-hero, .ct-hero, .smp-hero, .tm-hero, .nf) {
+.inner-page section.band:is(.hero, .ohero, .svc-hero, .nf):not(.svc-hero-solo, .blog-hero, .tm-hero) {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-block-size: 100vh;
-  min-block-size: 100dvh;
+  min-block-size: calc(100vh - 72px);
+  min-block-size: calc(100svh - 72px);
   padding-block: var(--hero-space);
+}
+.inner-page section.band:is(.svc-hero-solo, .blog-hero, .tm-hero, .ct-hero, .smp-hero) {
+  padding-block: clamp(3rem, 1.75rem + 4vw, 6.5rem) clamp(1.75rem, 1rem + 2vw, 3rem);
+}
+.inner-page section.band:is(.svc-hero-solo, .blog-hero, .tm-hero, .smp-hero) + section.band {
+  padding-block-start: 0;
 }
 .home .hero > .in,
 .inner-page :is(.hero, .ohero, .svc-hero, .blog-hero, .ct-hero, .smp-hero, .tm-hero, .nf) > .in {
   inline-size: 100%;
+}
+.inner-page .crumb + h1 {
+  margin-block-start: 18px;
+}
+
+/* Section headings, as on the homepage: on wide screens the title (with its label) on the left and
+   the introduction on the right, their bottoms aligned; stacked on narrower screens. Service pages
+   wrap a heading in .svc-head; the static pages start a section with a label, a title and an
+   introduction. */
+@media (min-width: 961px) {
+  .inner-page .svc-head:has(> .svc-head-p),
+  .inner-page .pg section.band > .in:has(> .eyebrow:first-child + h2 + .lede) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    column-gap: var(--col-gap);
+    align-items: end;
+  }
+  /* a service heading block spans its section's column (its own 820px limit was for stacked
+     headings); a static page's .in keeps the 1240px column */
+  .inner-page .svc-head:has(> .svc-head-p) {
+    max-inline-size: none;
+  }
+  .inner-page .svc-head:has(> .svc-head-p) > :not(.svc-head-p),
+  .inner-page .pg section.band > .in:has(> .eyebrow:first-child + h2 + .lede) > :is(.eyebrow:first-child, .eyebrow:first-child + h2) {
+    grid-column: 1;
+  }
+  .inner-page .svc-head:has(> .svc-head-p) > .svc-head-p,
+  .inner-page .pg section.band > .in:has(> .eyebrow:first-child + h2 + .lede) > .eyebrow:first-child + h2 + .lede {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+    margin: 0;
+  }
+  .inner-page .pg section.band > .in:has(> .eyebrow:first-child + h2 + .lede) > :not(.eyebrow:first-child, .eyebrow:first-child + h2, .eyebrow:first-child + h2 + .lede) {
+    grid-column: 1 / -1;
+  }
+  .inner-page :is(.svc-head-p .lede, .pg section.band > .in > .eyebrow:first-child + h2 + .lede) {
+    max-inline-size: 46ch;
+  }
+}
+/* A section title stays a headline, not a line of text. */
+.inner-page :is(.svc-head > h2, .pg section.band > .in > .eyebrow:first-child + h2) {
+  max-inline-size: 22ch;
+}
+
+/* Labels over headings are quiet, as on the homepage: grey on light surfaces (the brand orange is
+   kept for state). Dark surfaces keep their light label colour. */
+.inner-page :is(.svc-hero, .ohero, .hero) .eyebrow,
+.inner-page :is(.svc-sec, .svc-hero):not(.svc-dark) :is(.svc-head, .svc-intro) .eyebrow {
+  color: var(--ink-3);
+}
+
+/* Headings come into focus as they are revealed (the homepage's BlurText, for whole headings). */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.sx-rv:is(h1, h2), .sx-rv :is(h1, h2)) {
+    filter: blur(8px);
+    transition: filter 0.8s var(--ease);
+  }
+  :is(.sx-rv.sx-in:is(h1, h2), .sx-rv.sx-in :is(h1, h2)) {
+    filter: none;
+  }
 }
 .inner-page :is(.hero, .ohero, .svc-hero, .blog-hero, .ct-hero, .smp-hero, .tm-hero, .nf) h1 {
   max-inline-size: 24ch;
@@ -36,7 +120,8 @@
 }
 :is(.home, .inner-page) a.btn:is(.light, .ghost) {
   background: var(--card);
-  color: var(--accent);
+  /* the deeper orange used for text on light surfaces (6:1 on white; the logo orange is 3.4:1) */
+  color: var(--accent-ink);
   font-size: var(--fs-cta);
   font-weight: var(--fw-cta);
   line-height: 1.25;
@@ -78,6 +163,13 @@
   border-color: var(--line-strong);
   box-shadow: none;
   transform: none;
+}
+/* A hero image whose CMS file is missing is dropped, and the introduction takes the full width. */
+.inner-page .svc-hero-img:has(img.is-broken) {
+  display: none;
+}
+.inner-page .svc-hero .in:has(.svc-hero-img img.is-broken) {
+  grid-template-columns: minmax(0, 1fr);
 }
 .inner-page :is(.svc-glance, .svc-hero-img img, .blog-figure, .blog-author, .cmp-w, .tbl-w, .svc-table-w) {
   border-radius: var(--card-radius);
@@ -171,82 +263,122 @@
   text-transform: none;
 }
 
-/* One native accordion presentation for homepage, solution, challenge, service and article FAQs. */
-:is(.faq-list, .svc-faq-l, .pg .qs) {
-  --question-inset: clamp(14px, 3vw, 26px);
-  display: block;
-  overflow: clip;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--panel-radius);
+/* One FAQ for every page: the homepage's (components/home/Faq.tsx). On wide screens the heading
+   sits on the left and stays in view while the questions scroll beside it. The questions are an
+   open list ruled by hairlines, each led by the react-icons plus, which turns into a cross when
+   its answer is open; the answer sits under the question text and slides open where the browser
+   can animate to an intrinsic size. Answers open independently, so they can be compared. The
+   static pages get this markup from components/inner/faq-html.ts; the homepage, service pages and
+   articles render it. */
+@media (min-width: 961px) {
+  .inner-page .pg section.band > .in:has(> .qs),
+  .inner-page .svc-faq:not(.blog-faq) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: var(--head-gap) var(--col-gap);
+    align-items: start;
+  }
+  .inner-page :is(.pg .faq-head, .svc-faq:not(.blog-faq) > .svc-head) {
+    position: sticky;
+    top: 108px;
+  }
+  .inner-page .pg section.band > .in:has(> .qs) > .qs {
+    margin-block-start: 0;
+  }
 }
 .pg .qs {
   margin-block-start: var(--section-content-gap);
-  max-inline-size: 920px;
 }
-.pg .qs > .qcol {
-  display: contents;
+/* the static pages wrap their questions in one or two columns; the list is one column now */
+.pg .qs > :is(.qcol, div[style]) {
+  display: contents !important;
 }
-:is(.faq-list, .svc-faq-l, .pg .qs) details {
+:is(.faq-list, .svc-faq-l, .pg .qs) {
+  display: block;
+  border-block-start: 1px solid var(--line-strong);
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) details,
+:is(.faq-list, .svc-faq-l, .pg .qs) details[open] {
   padding: 0;
   border: 0;
+  border-block-end: 1px solid var(--line-strong);
   border-radius: 0;
-  background: transparent;
+  background: none;
 }
-:is(.faq-list, .svc-faq-l, .pg .qs) details + details,
-.pg .qs > .qcol + .qcol > details:first-child {
-  border-block-start: 1px solid var(--line);
-}
-:is(.faq-list, .svc-faq-l, .pg .qs) details[open] {
-  background: color-mix(in srgb, var(--surface) 68%, var(--card));
+/* pointing at a question colours its text, not the rule under it */
+.inner-page :is(.svc-faq-l, .pg .qs) details:hover {
+  border-color: var(--line-strong);
 }
 :is(.faq-list, .svc-faq-l, .pg .qs) summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: clamp(14px, 2vw, 20px) var(--question-inset);
-  font-size: var(--fs-h4);
-  font-weight: var(--fw-label);
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 22px 0;
   list-style: none;
   cursor: pointer;
 }
 :is(.faq-list, .svc-faq-l, .pg .qs) summary::-webkit-details-marker {
   display: none;
 }
-:is(.faq-list, .svc-faq-l, .pg .qs) summary:is(:hover, :focus-visible) {
-  color: var(--accent-ink);
-}
 :is(.faq-list, .svc-faq-l, .pg .qs) summary:focus-visible {
-  outline-offset: -3px;
+  outline-offset: 2px;
 }
-:is(.faq-list, .svc-faq-l) summary > :is(.faq-i, i[aria-hidden="true"]) {
-  display: none;
-}
-:is(.faq-list, .svc-faq-l, .pg .qs) summary::after {
-  content: "";
-  flex: 0 0 30px;
-  block-size: 30px;
-  border-radius: 50%;
-  color: var(--ink-2);
-  background:
-    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
-    linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat var(--surface);
-}
-:is(.faq-list, .svc-faq-l, .pg .qs) details[open] summary::after {
-  background-size: 12px 2px, 0 0;
-  background-color: var(--accent-soft);
+:is(.faq-list, .svc-faq-l, .pg .qs) .faq-i {
+  display: grid;
+  place-items: center;
+  padding-block-start: 4px;
   color: var(--accent-ink);
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) .faq-i .ico {
+  width: 20px;
+  height: 20px;
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) details[open] > summary .faq-i .ico {
+  rotate: 45deg;
+}
+:is(.svc-faq-l, .pg .qs) .faq-t {
+  font-size: var(--fs-h4);
+  line-height: 1.45;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+@media (hover: hover) {
+  :is(.svc-faq-l, .pg .qs) summary:hover .faq-t {
+    color: var(--accent-ink);
+  }
 }
 :is(.faq-list, .svc-faq-l, .pg .qs) details > :is(p, .blog-faq-a) {
-  max-inline-size: 76ch;
+  max-inline-size: 66ch;
   margin: 0;
-  padding: 0 var(--question-inset) clamp(16px, 2vw, 22px);
+  padding: 0 0 26px 36px;
   color: var(--ink-2);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) details:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.faq-list, .svc-faq-l, .pg .qs) .faq-i .ico {
+    transition: rotate 0.3s var(--ease);
+  }
+  :is(.faq-list, .svc-faq-l, .pg .qs) details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.35s;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+  }
+}
+@media (max-width: 640px) {
+  :is(.faq-list, .svc-faq-l, .pg .qs) details > :is(p, .blog-faq-a) {
+    padding-inline-start: 0;
+  }
 }
 
 /* Match the homepage's dark closing panels and its compact named link lists. */

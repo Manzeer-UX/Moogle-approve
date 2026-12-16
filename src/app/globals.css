@@ -49,11 +49,20 @@
   /* One typeface everywhere (Plus Jakarta Sans): labels, numbers and code use the text face too. */
   --mono: var(--f);
   --code: var(--f);
-  --shadow: 0 1px 2px rgba(22, 20, 26, 0.04), 0 12px 32px rgba(22, 20, 26, 0.07);
+  /* The one shadow on the site (as under the homepage's challenge cards): light layers that each
+     double the last one's offset and blur, so it fades out evenly instead of ending in a dark band. */
+  --shadow:
+    0 0 0 1px rgba(22, 20, 26, 0.035),
+    0 1px 2px rgba(22, 20, 26, 0.03),
+    0 2px 4px rgba(22, 20, 26, 0.03),
+    0 4px 8px rgba(22, 20, 26, 0.03),
+    0 8px 16px rgba(22, 20, 26, 0.035),
+    0 16px 32px rgba(22, 20, 26, 0.04);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  /* Page headings, section headings, card titles, and reading text share one responsive scale. */
-  --fs-h1: clamp(2.125rem, 1.5rem + 2.25vw, 3.75rem);
-  --fs-h2: clamp(1.75rem, 1.375rem + 1.25vw, 2.625rem);
+  /* Page headings, section headings, card titles, and reading text share one responsive scale:
+     the homepage's. Page titles are large and light; section titles carry the weight. */
+  --fs-h1: clamp(2.25rem, 1.4rem + 3vw, 4.25rem);
+  --fs-h2: clamp(2rem, 1.35rem + 2.1vw, 3.375rem);
   --fs-h2-compact: clamp(1.5rem, 1.25rem + 0.75vw, 2rem);
   --fs-h3: clamp(1.25rem, 1.125rem + 0.5vw, 1.625rem);
   --fs-h4: clamp(1.0625rem, 1rem + 0.22vw, 1.25rem);
@@ -63,25 +72,36 @@
   --fs-label: 0.8125rem;
   --fs-cta: 1.125rem;
   --fw-cta: 400;
-  --fw-display: 800;
+  --fw-display: 560;
   --fw-heading: 750;
   --fw-title: 700;
   --fw-label: 650;
   --lh-body: 1.6;
-  --section-space: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+  /* Spacing, shared by every page (the homepage's system). Outside: the space above and below
+     every section. Inside: from a section's heading block to its content. Then between sibling
+     cards, between the columns of a heading block or split panel, and inside panels and cards. */
+  --sec-pad: clamp(3.5rem, 2.25rem + 4vw, 7rem);
+  --head-gap: clamp(2rem, 1.25rem + 2.4vw, 3.5rem);
+  --block-gap: clamp(14px, 1.4vw, 20px);
+  --col-gap: clamp(28px, 5vw, 88px);
+  --panel-pad: clamp(22px, 3vw, 44px);
+  --tile-pad: clamp(20px, 2.2vw, 30px);
+  /* The inner templates' names for the same spacing. */
+  --section-space: var(--sec-pad);
   --section-space-compact: calc(var(--section-space) / 2);
-  --section-content-gap: clamp(1.25rem, 0.875rem + 1.05vw, 1.875rem);
+  --section-content-gap: var(--head-gap);
   --hero-space: clamp(32px, 7vh, 68px);
   --hero-gap: clamp(24px, 4vw, 56px);
   --intro-action-space: 24px;
   --card-radius: 18px;
-  --panel-radius: 16px;
+  /* panels and cards share one corner */
+  --panel-radius: 18px;
   --media-radius: 11px;
   --control-rail-radius: 11px;
   --control-radius: 8px;
-  --card-gap: 18px;
+  --card-gap: var(--block-gap);
   --image-inset: 10px;
-  --card-padding: clamp(16px, 2vw, 24px);
+  --card-padding: var(--tile-pad);
   --closing-panel-padding: clamp(20px, 4.5vw, 56px);
   --line-strong: #d6ccc1;
   color-scheme: light;
@@ -168,14 +188,14 @@ section.band {
 h1 {
   font-size: var(--fs-h1);
   font-weight: var(--fw-display);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
 }
 h2 {
   font-size: var(--fs-h2);
   font-weight: var(--fw-heading);
-  line-height: 1.14;
-  letter-spacing: -0.028em;
+  line-height: 1.08;
+  letter-spacing: -0.034em;
   margin-top: 10px;
 }
 h3 {

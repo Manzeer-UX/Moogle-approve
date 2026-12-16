@@ -1,4 +1,6 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
+import type { IconType } from "react-icons";
+import { PiArrowUpRight, PiChartLineUp, PiCheckBold, PiExclamationMark, PiShieldCheck, PiUser } from "react-icons/pi";
 import type { FlowIcon, HeroFlow } from "@/lib/service-types";
 
 /**
@@ -6,46 +8,19 @@ import type { FlowIcon, HeroFlow } from "@/lib/service-types";
  * The same markup the solution pages carry as HTML, built here from a page's `flow` data.
  */
 
-const ICONS: Record<FlowIcon, ReactNode> = {
-  check: <path d="M5 12l5 5L20 7" />,
-  up: (
-    <>
-      <path d="M5 19L19 5" />
-      <path d="M9 5h10v10" />
-    </>
-  ),
-  growth: (
-    <>
-      <path d="M4 20h16" />
-      <path d="M5 16l4-4 4 3 6-7" />
-    </>
-  ),
-  shield: (
-    <>
-      <path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" />
-      <path d="M9 12l2 2 4-4" />
-    </>
-  ),
-  user: (
-    <>
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-    </>
-  ),
-  alert: (
-    <>
-      <path d="M12 7v6" />
-      <path d="M12 17h.01" />
-    </>
-  ),
+/** Phosphor glyphs (the solution pages' copies of this graphic get theirs in components/inner/icons-html.ts). */
+const ICONS: Record<FlowIcon, IconType> = {
+  check: PiCheckBold,
+  up: PiArrowUpRight,
+  growth: PiChartLineUp,
+  shield: PiShieldCheck,
+  user: PiUser,
+  alert: PiExclamationMark,
 };
 
 function Icon({ name }: { name: FlowIcon }) {
-  return (
-    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-      {ICONS[name]}
-    </svg>
-  );
+  const Glyph = ICONS[name];
+  return <Glyph className="ico ri" aria-hidden="true" focusable="false" />;
 }
 
 /** Custom properties the stylesheet times the animation with. */

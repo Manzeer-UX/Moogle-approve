@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PiEnvelopeSimple, PiPhone } from "react-icons/pi";
 import { ContactForm } from "@/components/home/ContactForm";
 import { Flag } from "@/components/ui/Flag";
 import { CONTACT_EMAIL, CONTACT_PHONE, OFFICES } from "@/lib/contact-info";
@@ -54,15 +55,11 @@ export default function ContactPage() {
             <h2>Write us a few words about your project</h2>
             <ul className="ct-reach">
               <li>
-                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 6h18v12H3zM3 7l9 6 9-6" />
-                </svg>
+                <PiEnvelopeSimple className="ico ri" aria-hidden="true" />
                 <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </li>
               <li>
-                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-                </svg>
+                <PiPhone className="ico ri" aria-hidden="true" />
                 <a href={`tel:${PHONE.replace(/[^+\d]/g, "")}`}>{PHONE}</a>
               </li>
             </ul>

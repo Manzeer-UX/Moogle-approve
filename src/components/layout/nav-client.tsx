@@ -13,6 +13,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
+import { PiCaretDownBold, PiList, PiX } from "react-icons/pi";
 
 /* ------------------------------------------------------------------ */
 /* Shared state: which mega menu is open, and whether the drawer is.  */
@@ -152,9 +153,7 @@ export function MegaItem({ id, label, drop = false, children }: { id: string; la
         onPointerLeave={(e) => isMouse(e) && closeSoon()}
       >
         {label}
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" />
-        </svg>
+        <PiCaretDownBold className="ri" aria-hidden="true" focusable="false" />
       </button>
       <div
         className={`sx-mega${drop ? " sx-drop" : ""}${isOpen ? " sx-open" : ""}`}
@@ -185,9 +184,7 @@ export function BurgerButton() {
       aria-controls="sx-drawer"
       onClick={() => setDrawerOpen(true)}
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16" />
-      </svg>
+      <PiList className="ri" aria-hidden="true" focusable="false" />
     </button>
   );
 }
@@ -239,9 +236,7 @@ export function Drawer({ logo, children }: { logo: ReactNode; children: ReactNod
       <div className="sx-dh">
         {logo}
         <button ref={closeBtn} className="sx-burger" type="button" aria-label="Close menu" onClick={() => setDrawerOpen(false)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <PiX className="ri" aria-hidden="true" focusable="false" />
         </button>
       </div>
       {children}

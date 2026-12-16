@@ -3,6 +3,7 @@ import { Talk } from "@/components/home/Talk";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CmsImage } from "@/components/ui/CmsImage";
 import { FlowGraphic } from "@/components/ui/FlowGraphic";
+import { Icon } from "@/components/ui/Icon";
 import { routeJsonLd, routeMetadata } from "@/lib/api/server";
 import { CASE_STUDIES_INTRO, type Insight } from "@/lib/case-studies";
 import { CONTACT_HREF, CONTACT_PAGE, pageHref, withBase } from "@/lib/routes";
@@ -17,14 +18,6 @@ import type { ServiceSlug } from "@/lib/service-slugs";
 export function serviceMetadata(slug: ServiceSlug): Promise<Metadata> {
   const { title, description } = SERVICE_PAGES[slug].meta;
   return routeMetadata(slug, { title, description });
-}
-
-function Check() {
-  return (
-    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 12l5 5L20 7" />
-    </svg>
-  );
 }
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -102,7 +95,7 @@ function Points({ points }: { points?: string[] }) {
     <ul className="svc-points">
       {points.map((p) => (
         <li key={p}>
-          <Check />
+          <Icon name="check" />
           {p}
         </li>
       ))}
@@ -300,7 +293,7 @@ function BlockView({ block, id, live }: { block: Block; id: string; live: LiveDa
             {block.items.map((it, i) => (
               <li key={`${i}-${it.title}`}>
                 <span className="svc-tick">
-                  <Check />
+                  <Icon name="check" />
                 </span>
                 <div>
                   <h3>{it.title}</h3>
@@ -469,7 +462,7 @@ export async function ServicePage({ data }: { data: ServicePageData }) {
                 <ul>
                   {highlights.map((h) => (
                     <li key={h}>
-                      <Check />
+                      <Icon name="check" />
                       {h}
                     </li>
                   ))}

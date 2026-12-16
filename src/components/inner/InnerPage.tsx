@@ -12,6 +12,7 @@ import { withBase } from "@/lib/routes";
 import { MediaFallback } from "@/components/ui/MediaFallback";
 import { accessibleInnerHtml } from "./accessible-html";
 import { CASE_STUDIES_MARKER, caseStudiesHtml } from "./case-studies-html";
+import { reactIconsHtml } from "./icons-html";
 import { InnerPageScripts } from "./InnerPageScripts";
 import { RELATED_BLOGS_MARKER, relatedBlogsHtml } from "./related-blogs-html";
 
@@ -73,8 +74,9 @@ export async function InnerPage({ slug: requested }: { slug: string }) {
   const topics = [...html.matchAll(RELATED_BLOGS_MARKER)].map((m) => m[1]);
   const hasBlogs = topics.length > 0;
   for (const topic of topics) html = html.replace(`<!--blogs:${topic}-->`, await relatedBlogsHtml(topic));
-  // Last, so the inserted blocks are covered too (see ./accessible-html.ts).
-  html = accessibleInnerHtml(html);
+  // The ported stroke icons become react-icons glyphs (./icons-html.ts). Last, so the inserted
+  // blocks are covered too (see ./accessible-html.ts).
+  html = accessibleInnerHtml(reactIconsHtml(html));
   const jsonLd = await routeJsonLd(slug);
   return (
     <>

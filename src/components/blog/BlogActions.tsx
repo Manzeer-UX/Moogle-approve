@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { PiPause, PiPlay, PiShareNetwork, PiSpeakerHigh } from "react-icons/pi";
 
 type Speech = "idle" | "playing" | "paused";
 
@@ -140,25 +141,18 @@ export function BlogActions({ title }: { title: string }) {
     <div className="blog-act">
       {canSpeak && (
         <button className="btn light" type="button" onClick={toggleSpeech}>
-          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-            {speech === "playing" ? (
-              <path d="M9 5v14M15 5v14" />
-            ) : speech === "paused" ? (
-              <path d="M7 4.5v15l12-7.5z" />
-            ) : (
-              <path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
-            )}
-          </svg>
+          {speech === "playing" ? (
+            <PiPause className="ico ri" aria-hidden="true" />
+          ) : speech === "paused" ? (
+            <PiPlay className="ico ri" aria-hidden="true" />
+          ) : (
+            <PiSpeakerHigh className="ico ri" aria-hidden="true" />
+          )}
           {speech === "playing" ? "Pause" : speech === "paused" ? "Resume" : "Read aloud"}
         </button>
       )}
       <button className="btn light" type="button" onClick={share}>
-        <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="18" cy="5" r="3" />
-          <circle cx="6" cy="12" r="3" />
-          <circle cx="18" cy="19" r="3" />
-          <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
-        </svg>
+        <PiShareNetwork className="ico ri" aria-hidden="true" />
         Share article
       </button>
       <span className="blog-act-msg" role="status">

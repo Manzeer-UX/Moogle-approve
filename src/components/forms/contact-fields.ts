@@ -1,3 +1,5 @@
+import { PiUploadSimple } from "react-icons/pi";
+import { iconSvg } from "@/components/ui/icon-svg";
 import { DEFAULT_COUNTRY, DIAL_CODES, dialLabel } from "./dial-codes";
 
 /**
@@ -28,8 +30,8 @@ export const countryOptionsHtml = (selected = DEFAULT_COUNTRY) =>
     (d) => `<option value="${d.iso}"${d.iso === selected ? " selected" : ""}>${esc(d.name)} ${d.dial}</option>`,
   ).join("");
 
-export const UPLOAD_ICON =
-  '<svg class="fl-drop-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M5 15v4h14v-4"/></svg>';
+/** The attachment box's upload icon (Phosphor, from react-icons), as HTML for both forms. */
+export const UPLOAD_ICON = iconSvg(PiUploadSimple, 'class="fl-drop-ic ri" aria-hidden="true" focusable="false"');
 
 /**
  * The fields as HTML, for the inner pages' #f form (everything above its submit button). Required

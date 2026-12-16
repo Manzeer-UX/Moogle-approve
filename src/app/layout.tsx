@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { ConsentManager } from "@/components/consent/ConsentManager";
 import { LogoSprite } from "@/components/layout/Logo";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
@@ -18,12 +18,6 @@ const sans = Plus_Jakarta_Sans({
   variable: "--font-sans",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-mono",
-  weight: ["500", "700"],
-});
 
 const description =
   "From enterprise challenge to production-scale intelligence. MoogleLabs finds high-value AI opportunities, defines the technology and data strategy, engineers production-grade solutions and runs them at scale.";
@@ -52,7 +46,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={sans.variable} data-scroll-behavior="smooth">
       {/* Browser extensions (e.g. Grammarly) add attributes to <body> before React loads; ignore those. */}
       <body suppressHydrationWarning>
         <LogoSprite />

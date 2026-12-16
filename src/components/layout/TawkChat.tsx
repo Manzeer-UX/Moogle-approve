@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
+import { PiChatCircleDots } from "react-icons/pi";
 
 /** Tawk.to property/widget of the live chat (from the mooglelabs.com embed code). */
 const TAWK_SRC = "https://embed.tawk.to/625512d67b967b11798a449f/1g0e535n0";
@@ -148,10 +149,7 @@ export function TawkChat() {
       {load && <Script id="tawk-to" src={TAWK_SRC} strategy="afterInteractive" crossOrigin="anonymous" />}
       {!open && (
         <button type="button" className="chat-float" onClick={openChat} aria-label="Chat with us">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z" />
-            <path d="M8.5 12h.01M12 12h.01M15.5 12h.01" strokeWidth="2.6" />
-          </svg>
+          <PiChatCircleDots className="ri" size={28} aria-hidden="true" focusable="false" />
           {unread > 0 && <span className="chat-badge">{unread > 9 ? "9+" : unread}</span>}
         </button>
       )}

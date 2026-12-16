@@ -46,9 +46,9 @@
   --grad: var(--accent);
   --grad-text: #16141a;
   --f: var(--font-sans), "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  /* Labels use the text face; the coding face (--code) is only for code and numeric data. */
+  /* One typeface everywhere (Plus Jakarta Sans): labels, numbers and code use the text face too. */
   --mono: var(--f);
-  --code: var(--font-mono), "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --code: var(--f);
   --shadow: 0 1px 2px rgba(22, 20, 26, 0.04), 0 12px 32px rgba(22, 20, 26, 0.07);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* Page headings, section headings, card titles, and reading text share one responsive scale. */
@@ -245,6 +245,12 @@ p {
   stroke-linejoin: round;
   flex: none;
 }
+/* react-icons glyphs are filled shapes. Route styles still give `.ico` a stroke paint (for the
+   stroke-drawn icons inside the static page content), so the filled paint is enforced here. */
+svg.ri {
+  fill: currentColor !important;
+  stroke: none !important;
+}
 .c-accent {
   background: var(--accent-soft);
   color: var(--accent);
@@ -372,9 +378,6 @@ p {
   width: 12px;
   height: 12px;
   transition: transform 0.2s;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2.4;
 }
 .sx-menu > li > button[aria-expanded="true"] svg {
   transform: rotate(180deg);
@@ -588,10 +591,7 @@ p {
 .sx-burger svg {
   width: 22px;
   height: 22px;
-  stroke: var(--ink);
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
+  color: var(--ink);
 }
 .sx-drawer {
   display: none;

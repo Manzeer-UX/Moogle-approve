@@ -8,7 +8,6 @@
 section.band.svc-hero {
   position: relative;
   overflow: hidden;
-  padding-block: 64px 88px;
 }
 .svc-hero .in {
   position: relative;
@@ -38,16 +37,9 @@ section.band.svc-hero {
 }
 .svc-hero h1 {
   margin-top: 16px;
-  font-size: var(--fs-h1);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
 }
 .svc-hero .crumb + h1 {
   margin-top: 22px;
-}
-.svc-hero .lede {
-  font-size: 19px;
-  margin-top: 20px;
 }
 .ctas {
   display: flex;
@@ -142,9 +134,6 @@ section.band.svc-hero {
 }
 
 /* ---------- sections ---------- */
-section.band.svc-sec {
-  padding-block: 88px;
-}
 .svc-soft {
   background: var(--surface);
 }
@@ -245,7 +234,7 @@ section.band.svc-sec {
 /* cards */
 .svc-cards {
   list-style: none;
-  margin: 40px 0 0;
+  margin: var(--section-content-gap) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -295,9 +284,8 @@ section.band.svc-sec {
 }
 .svc-cards h3 {
   margin-top: 18px;
-  font-size: 18px;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-size: var(--fs-h4);
+  line-height: 1.35;
 }
 .svc-cards p {
   margin: 10px 0 0;
@@ -366,7 +354,7 @@ section.band.svc-sec {
 /* steps */
 .svc-steps {
   list-style: none;
-  margin: 40px 0 0;
+  margin: var(--section-content-gap) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -393,8 +381,7 @@ section.band.svc-sec {
 }
 .svc-steps h3,
 .svc-check h3 {
-  font-size: 18px;
-  line-height: 1.3;
+  font-size: var(--fs-h4);
 }
 .svc-steps p,
 .svc-check p {
@@ -407,7 +394,7 @@ section.band.svc-sec {
 /* checklist */
 .svc-check {
   list-style: none;
-  margin: 40px 0 0;
+  margin: var(--section-content-gap) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -506,7 +493,7 @@ section.band.svc-sec {
 
 /* ---------- table ---------- */
 .svc-table-w {
-  margin-top: 32px;
+  margin-top: var(--section-content-gap);
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -638,7 +625,7 @@ section.band.svc-sec {
 /* ---------- linked cards (similar case studies, blog list) ---------- */
 .svc-links {
   list-style: none;
-  margin: 32px 0 0;
+  margin: var(--section-content-gap) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -662,7 +649,7 @@ section.band.svc-sec {
   transform: translateY(-3px);
 }
 .svc-links h3 {
-  font-size: 17px;
+  font-size: var(--fs-h4);
   line-height: 1.35;
 }
 .svc-links p {
@@ -714,7 +701,7 @@ section.band.svc-sec {
 }
 .svc-cases {
   list-style: none;
-  margin: 24px 0 0;
+  margin: var(--section-content-gap) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -764,13 +751,9 @@ section.band.svc-sec {
 }
 /* listing pages (/case-study, /blog): the filters and grid follow the title directly, so the
    hero's bottom padding plus the next band's top padding left ~180px of blank space */
-section.band.svc-hero.svc-hero-solo,
-section.band.svc-hero.blog-hero {
-  padding-bottom: 56px;
-}
-section.band.svc-hero-solo + section.band.svc-sec,
-section.band.blog-hero.svc-hero + section.band.svc-sec {
-  padding-top: 0;
+section.band:is(.svc-hero-solo, .blog-hero, .tm-hero) + section.band.svc-sec,
+section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child) {
+  padding-block-start: var(--section-space-compact);
 }
 .svc-tabs:first-child,
 .visually-hidden:first-child + .svc-tabs {
@@ -790,7 +773,7 @@ section.band.blog-hero.svc-hero + section.band.svc-sec {
 }
 .svc-cases h3,
 .svc-insights h3 {
-  font-size: 17px;
+  font-size: var(--fs-h4);
   line-height: 1.35;
 }
 .svc-cases p {
@@ -827,9 +810,9 @@ ul.svc-tech > li {
 .svc-more {
   margin-top: auto;
   padding-top: 14px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--accent-ink);
+  font-size: var(--fs-cta);
+  font-weight: var(--fw-cta);
+  color: var(--accent);
 }
 .svc-all {
   margin-top: 28px;
@@ -842,7 +825,7 @@ ul.svc-tech > li {
 /* ---------- insights ---------- */
 .svc-insights {
   list-style: none;
-  margin: 32px 0 0;
+  margin: var(--section-content-gap) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -869,16 +852,6 @@ ul.svc-tech > li {
 /* A banner keeps the same distance (one band padding) from whatever is above and below it.
    A white band next to it already supplies that padding; a coloured band ends at its edge,
    so the banner adds its own padding on that side. */
-section.band.svc-banner-s {
-  padding-block: 0;
-}
-section.band.svc-soft + section.band.svc-banner-s,
-section.band.svc-dark + section.band.svc-banner-s {
-  padding-top: 88px;
-}
-section.band.svc-banner-s:has(+ section.svc-soft, + section.svc-dark) {
-  padding-bottom: 88px;
-}
 .svc-banner {
   position: relative;
   overflow: hidden;
@@ -896,7 +869,7 @@ section.band.svc-banner-s:has(+ section.svc-soft, + section.svc-dark) {
 }
 .svc-banner h2 {
   margin: 0;
-  font-size: clamp(22px, 2.4vw, 32px);
+  font-size: var(--fs-h2-compact);
   line-height: 1.2;
   color: #fff;
   max-width: 30ch;
@@ -966,9 +939,6 @@ section.band.svc-banner-s:has(+ section.svc-soft, + section.svc-dark) {
   gap: 16px;
 }
 /* a heading-less strip right under the hero reads as part of it */
-section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child) {
-  padding-top: 0;
-}
 .svc-head + .svc-facts {
   margin-top: 40px;
 }
@@ -1016,71 +986,6 @@ section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child)
   gap: 56px;
   align-items: start;
 }
-.svc-faq-l {
-  display: grid;
-  gap: 12px;
-}
-.svc-faq details {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  transition: border-color 0.2s;
-}
-.svc-faq details[open] {
-  border-color: rgba(232, 97, 60, 0.35);
-}
-.svc-faq summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-  font-size: 16.5px;
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-}
-.svc-faq summary::-webkit-details-marker {
-  display: none;
-}
-.svc-faq summary i {
-  position: relative;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--surface);
-}
-.svc-faq summary i::before,
-.svc-faq summary i::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 11px;
-  height: 2px;
-  margin: -1px 0 0 -5.5px;
-  border-radius: 2px;
-  background: var(--ink);
-  transition: transform 0.25s var(--ease);
-}
-.svc-faq summary i::after {
-  transform: rotate(90deg);
-}
-.svc-faq details[open] summary i {
-  background: var(--accent-soft);
-}
-.svc-faq details[open] summary i::after {
-  transform: rotate(0deg);
-}
-.svc-faq details p {
-  margin: 0;
-  padding: 0 20px 20px;
-  color: var(--ink-2);
-  font-size: 15.5px;
-  line-height: 1.65;
-}
-
 /* ---------- tabbed service categories (the "tabs" block) ---------- */
 .svc-tc {
   margin-top: 48px;
@@ -1209,10 +1114,6 @@ section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child)
 }
 .svc-tc-cards h4 {
   margin: 10px 0 0;
-  /* h4 sits under the tab's h3, so it stays a step below the page's 17-18px h3 card titles */
-  font-size: 16px;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
 }
 .svc-tc-cards p {
   margin: 8px 0 0;
@@ -1265,9 +1166,6 @@ section.band.svc-hero + section.band.svc-sec:has(> .in > .svc-facts:first-child)
 /* ---------- testimonials page (/testimonial) ---------- */
 .tm-hero h1 .tm-accent {
   color: inherit;
-}
-section.band.tm-hero + section.band.tm-sec {
-  padding-top: 0;
 }
 .tm-grid {
   list-style: none;
@@ -1483,7 +1381,7 @@ section.band.tm-hero + section.band.tm-sec {
   border-bottom: 1px solid var(--line);
 }
 .tm-review h3 {
-  font-size: 17px;
+  font-size: var(--fs-h4);
   line-height: 1.4;
 }
 .tm-review p {
@@ -1550,17 +1448,8 @@ section.band.tm-hero + section.band.tm-sec {
  * Tighter rhythm: shorter bands, a heading beside its intro copy instead of above it, four
  * cards a row instead of 2 x 2, and no double gap between two plain bands.
  */
-.svc-case section.band.svc-hero {
-  padding-block: 48px 56px;
-}
 .svc-case .svc-hero-img img {
   max-height: 440px;
-}
-.svc-case section.band.svc-sec {
-  padding-block: 72px;
-}
-.svc-case section.band.svc-sec:not(.svc-soft, .svc-dark) + section.band.svc-sec:not(.svc-soft, .svc-dark) {
-  padding-top: 8px;
 }
 .svc-case .svc-head:has(.svc-head-p) {
   max-width: none;
@@ -1587,13 +1476,9 @@ section.band.tm-hero + section.band.tm-sec {
 }
 .svc-case .svc-head-p .lede {
   max-width: none;
-  font-size: 17px;
 }
 .svc-case .svc-head-p .lede:first-child {
   margin-top: 0;
-}
-.svc-case .svc-cards {
-  margin-top: 32px;
 }
 .svc-case .svc-label + .svc-cards {
   margin-top: 14px;
@@ -1789,31 +1674,6 @@ section.band.tm-hero + section.band.tm-sec {
     flex-direction: column;
     align-items: flex-start;
     padding: 32px 24px;
-  }
-}
-@media (max-width: 640px) {
-  section.band.svc-hero {
-    padding-block: 40px 64px;
-  }
-  .svc-case section.band.svc-hero {
-    padding-block: 32px 40px;
-  }
-  .svc-case section.band.svc-sec {
-    padding-block: 52px;
-  }
-  section.band.svc-sec {
-    padding-block: 64px;
-  }
-  section.band.svc-hero.svc-hero-solo,
-  section.band.svc-hero.blog-hero {
-    padding-bottom: 40px;
-  }
-  section.band.svc-soft + section.band.svc-banner-s,
-  section.band.svc-dark + section.band.svc-banner-s {
-    padding-top: 64px;
-  }
-  section.band.svc-banner-s:has(+ section.svc-soft, + section.svc-dark) {
-    padding-bottom: 64px;
   }
 }
 

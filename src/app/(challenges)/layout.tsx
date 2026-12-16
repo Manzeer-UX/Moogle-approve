@@ -5,7 +5,7 @@ import "./challenge.css";
 export default function ChallengesLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <main id="main">{children}</main>
+      <main id="main" className="inner-page">{children}</main>
       <SiteFooter />
     </>
   );

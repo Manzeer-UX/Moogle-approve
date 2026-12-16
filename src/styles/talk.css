@@ -1,15 +1,12 @@
-/*
- * The #talk contact section (<Talk>: .cta / .two / .fl / .sub / .done), copied from home.css for
- * pages that don't load the homepage stylesheet (sitemap, service pages).
- */
+/* Shared dark closing panel, contact form and responsive field layout. */
 .cta {
   background: var(--night);
   color: #fff;
-  border-radius: 28px;
-  padding: 56px;
+  border-radius: var(--card-radius);
+  padding: var(--closing-panel-padding);
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 48px;
+  gap: var(--hero-gap);
   position: relative;
   overflow: hidden;
 }
@@ -92,10 +89,6 @@
 @media (max-width: 640px) {
   .two {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .cta {
-    padding: 32px 20px;
-    border-radius: 22px;
   }
 }
 /* Dark surfaces: muted, accent and status text use the lighter values that stay readable on dark. */

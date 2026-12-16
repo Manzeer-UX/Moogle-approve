@@ -5,18 +5,14 @@
 
 /* ---------- heading + steps ---------- */
 section.band.ct-hero {
-  padding-block: 72px 48px;
   background: var(--surface);
 }
 .ct-hero h1 {
   margin-top: 14px;
-  font-size: var(--fs-h1);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
 }
 .ct-steps {
   list-style: none;
-  margin: 40px 0 0;
+  margin: var(--section-content-gap) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -72,12 +68,6 @@ section.band.ct-hero {
 }
 
 /* ---------- form ---------- */
-section.band.ct-form {
-  padding-block: 64px;
-}
-.ct-form .cta h2 {
-  font-size: var(--fs-h2);
-}
 .ct-reach {
   list-style: none;
   margin: 28px 0 0;
@@ -102,11 +92,8 @@ section.band.ct-form {
 }
 
 /* ---------- offices ---------- */
-section.band.ct-offices {
-  padding-block: 32px 96px;
-}
 .ct-grid {
-  margin-top: 32px;
+  margin-top: var(--section-content-gap);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
@@ -152,14 +139,5 @@ section.band.ct-offices {
   }
   .ct-steps li:not(:last-child)::after {
     display: none;
-  }
-}
-@media (max-width: 640px) {
-  /* match the 64px mobile band rhythm */
-  section.band.ct-hero {
-    padding-block: 56px 40px;
-  }
-  section.band.ct-offices {
-    padding-bottom: 64px;
   }
 }

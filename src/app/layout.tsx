@@ -8,6 +8,7 @@ import { TawkChat } from "@/components/layout/TawkChat";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SITE_URL } from "@/lib/api/config";
 import "./globals.css";
+import "@/styles/site-patterns.css";
 
 // Self-hosted at build time, preloaded, with metric-matched fallbacks (no layout shift on swap).
 const sans = Plus_Jakarta_Sans({

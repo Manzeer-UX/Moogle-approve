@@ -1,0 +1,285 @@
+/* Shared layouts based on the homepage. Route styles own the specialised graphics and data layouts. */
+
+/* Page introductions */
+.home section.band.hero,
+.inner-page section.band:is(.hero, .ohero, .svc-hero, .blog-hero, .ct-hero, .smp-hero, .tm-hero, .nf) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  padding-block: var(--hero-space);
+}
+.home .hero > .in,
+.inner-page :is(.hero, .ohero, .svc-hero, .blog-hero, .ct-hero, .smp-hero, .tm-hero, .nf) > .in {
+  inline-size: 100%;
+}
+.inner-page :is(.hero, .ohero, .svc-hero, .blog-hero, .ct-hero, .smp-hero, .tm-hero, .nf) h1 {
+  max-inline-size: 24ch;
+}
+.inner-page :is(.hero, .ohero, .svc-hero, .blog-hero, .ct-hero, .smp-hero, .tm-hero, .nf) .lede {
+  max-inline-size: 54ch;
+  margin-block-start: 16px;
+}
+.inner-page :is(.hero, .ohero, .svc-hero, .blog-hero, .ct-hero, .smp-hero, .tm-hero) h1 .grad {
+  color: var(--accent);
+}
+.inner-page :is(.hero, .ohero, .svc-hero) > .in {
+  column-gap: var(--hero-gap);
+}
+.inner-page :is(.hero, .ohero, .svc-hero) .ctas {
+  margin-block-start: var(--intro-action-space);
+}
+.inner-page :is(.hero, .ohero, .svc-hero) .btn,
+.inner-page .cta .btn {
+  white-space: normal;
+}
+:is(.home, .inner-page) a.btn:is(.light, .ghost) {
+  background: var(--card);
+  color: var(--accent);
+  font-size: var(--fs-cta);
+  font-weight: var(--fw-cta);
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.inner-page :is(.pg > .soft, .svc-soft, .ct-offices) {
+  background: var(--surface);
+}
+.inner-page :is(.pg > .dark, .svc-dark) {
+  background: var(--night);
+}
+
+.inner-page :is(.ohero > .in > .trust, .svc-strip, .hero .ticks) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+}
+.inner-page .ohero > .in > .trust {
+  margin-block-start: 0;
+  padding-inline: 12px;
+}
+.inner-page :is(.svc-strip, .hero .ticks) {
+  padding: 12px 16px;
+}
+
+/* Editorial cards and panels. Keep each template's own colour and content layout. */
+.inner-page :is(
+  .pg .caps > *, .pg .pains > *, .pg .uses > *, .pg .ucs > *,
+  .pg .pts > *, .pg .stops > *, .pg .oc > *, .pg .rel > *, .pg .tg,
+  .pg .inds > *, .pg .pt-card, .pg .pt-blog, .pg .cases > .case,
+  .svc-cards > li, .svc-tc-cards > li, .svc-cases > li, .svc-insights > li,
+  .svc-links > li > :is(a, div), .svc-quote, .tm-card, .blog-card, .ct-office
+) {
+  border-radius: var(--card-radius);
+  min-inline-size: 0;
+}
+.inner-page :is(.pt-card, .pt-blog, .blog-card, .ocard, .rl):is(:hover, :focus-visible) {
+  border-color: var(--line-strong);
+  box-shadow: none;
+  transform: none;
+}
+.inner-page :is(.svc-glance, .svc-hero-img img, .blog-figure, .blog-author, .cmp-w, .tbl-w, .svc-table-w) {
+  border-radius: var(--card-radius);
+}
+.inner-page :is(.svc-cases, .svc-insights, .blog-cards, .pg .pt-cards, .pg .pt-blogs, .pg .cases, .ct-grid) {
+  gap: var(--card-gap);
+}
+.inner-page :is(.blog-card, .svc-cases > li, .pt-blog, .pg .cases > .case) {
+  position: relative;
+}
+.inner-page .svc-cases > li.has-img {
+  padding-block-start: var(--image-inset);
+}
+.inner-page .svc-case-img {
+  margin-inline: calc(var(--image-inset) - 24px);
+  margin-block-end: 16px;
+}
+.inner-page :is(.blog-card-img, .pt-blog-img, .pg .cases > .case > .cv) {
+  margin: var(--image-inset) var(--image-inset) 0;
+}
+.inner-page .pg .cases > .case > .cv {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+.inner-page :is(.svc-case-img, .blog-card-img, .pt-blog-img, .pg .cases > .case > .cv) {
+  background: var(--surface);
+  border-radius: var(--media-radius);
+  overflow: clip;
+}
+.inner-page :is(.svc-case-img, .blog-card-img, .pt-blog-img):not(:has(img:not(.is-broken))) {
+  display: none;
+}
+.inner-page :is(.svc-cases > li > h3, .pg .cases .cb > :is(h3, h4)) > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.inner-page :is(.svc-cases > li, .pg .cases > .case):has(:is(h3, h4) > a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.inner-page .svc-cases > li:has(h3 > a:hover) {
+  border-color: var(--line-strong);
+}
+.inner-page :is(.svc-cases h3, .pg .cases .cb > :is(h3, h4)) a:focus-visible {
+  outline: none;
+}
+
+/* Controls use the quiet tab track and accent selection from the delivery stages. */
+.inner-page :is(.svc-tabs, .svc-tc-list) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--control-rail-radius);
+  padding: 5px;
+  gap: 5px;
+}
+.inner-page .svc-tabs {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+.inner-page :is(.svc-tabs, .svc-tc-list) button {
+  border-radius: var(--control-radius);
+  min-block-size: 42px;
+}
+.inner-page :is(.svc-tabs, .svc-tc-list) button:is([aria-pressed="true"], [aria-selected="true"]) {
+  background: var(--card);
+  color: var(--accent-ink);
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+.inner-page .svc-tc-list button[aria-selected="true"] .svc-tc-n {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.inner-page .svc-dark :is(.svc-tabs, .svc-tc-list) {
+  background: var(--night-2);
+  border-color: var(--night-line);
+}
+.inner-page .svc-dark :is(.svc-tabs, .svc-tc-list) button:is(:hover, [aria-pressed="true"], [aria-selected="true"]) {
+  background: var(--night);
+  border-color: var(--night-line);
+  color: #fff;
+}
+.inner-page .svc-dark .svc-tc-list button[aria-selected="true"] .svc-tc-n {
+  background: var(--night-line);
+  color: var(--accent-ink);
+}
+.inner-page .svc-tc-count {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* One native accordion presentation for homepage, solution, challenge, service and article FAQs. */
+:is(.faq-list, .svc-faq-l, .pg .qs) {
+  --question-inset: clamp(14px, 3vw, 26px);
+  display: block;
+  overflow: clip;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+}
+.pg .qs {
+  margin-block-start: var(--section-content-gap);
+  max-inline-size: 920px;
+}
+.pg .qs > .qcol {
+  display: contents;
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) details {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) details + details,
+.pg .qs > .qcol + .qcol > details:first-child {
+  border-block-start: 1px solid var(--line);
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) details[open] {
+  background: color-mix(in srgb, var(--surface) 68%, var(--card));
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(14px, 2vw, 20px) var(--question-inset);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-label);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  list-style: none;
+  cursor: pointer;
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) summary::-webkit-details-marker {
+  display: none;
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) summary:is(:hover, :focus-visible) {
+  color: var(--accent-ink);
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) summary:focus-visible {
+  outline-offset: -3px;
+}
+:is(.faq-list, .svc-faq-l) summary > :is(.faq-i, i[aria-hidden="true"]) {
+  display: none;
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) summary::after {
+  content: "";
+  flex: 0 0 30px;
+  block-size: 30px;
+  border-radius: 50%;
+  color: var(--ink-2);
+  background:
+    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat var(--surface);
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) details[open] summary::after {
+  background-size: 12px 2px, 0 0;
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+}
+:is(.faq-list, .svc-faq-l, .pg .qs) details > :is(p, .blog-faq-a) {
+  max-inline-size: 76ch;
+  margin: 0;
+  padding: 0 var(--question-inset) clamp(16px, 2vw, 22px);
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* Match the homepage's dark closing panels and its compact named link lists. */
+.inner-page :is(.cta, .svc-banner) {
+  border-radius: var(--card-radius);
+  padding: var(--closing-panel-padding);
+  column-gap: var(--hero-gap);
+}
+.inner-page .smp-grid > * {
+  min-inline-size: 0;
+  padding: var(--card-padding);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+}
+.inner-page .smp-body h3 {
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.inner-page .nf-links a {
+  border-radius: var(--control-radius);
+}
+
+@media (max-width: 900px) {
+  .inner-page .svc-tc-list {
+    display: grid;
+    overflow: visible;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  }
+  .inner-page .svc-tc-list button {
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+}

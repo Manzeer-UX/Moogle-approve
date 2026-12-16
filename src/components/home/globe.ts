@@ -241,6 +241,7 @@ function program(gl: WebGLRenderingContext, vs: string, fs: string) {
     gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "shader");
     gl.attachShader(p, s);
+    gl.deleteShader(s);
   }
   gl.linkProgram(p);
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || "link");
@@ -268,7 +269,7 @@ export function mountGlobe(canvas: HTMLCanvasElement): () => void {
   // main thread for ~85 ms. There the globe is drawn once and kept still rather than animated.
   const fast = canvas.getContext("webgl", { ...attrs, failIfMajorPerformanceCaveat: true });
   const gl = fast ?? canvas.getContext("webgl", attrs);
-  if (!gl) return () => {};
+  if (!gl || gl.isContextLost()) return () => {};
 
   const reduce = !fast || matchMedia("(prefers-reduced-motion: reduce)").matches;
   // On phones the globe sits at low opacity (22%) behind the text: 1.5x is visually identical and cheaper.
@@ -600,6 +601,16 @@ export function mountGlobe(canvas: HTMLCanvasElement): () => void {
     document.removeEventListener("visibilitychange", onVisibility);
     canvas.removeEventListener("webglcontextlost", stop);
     canvas.classList.remove("on");
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    // Fast Refresh can mount again on this canvas. Free this scene's resources
+    // and leave the context available for the next mount.
+    if (gl.isContextLost()) return;
+    gl.useProgram(null);
+    for (const { p } of [pts, flat, glowP]) gl.deleteProgram(p);
+    for (const b of [nodeBuf, lineBuf, quadBuf, discBuf, glowBuf]) gl.deleteBuffer(b);
+    for (const arc of arcBufs) gl.deleteBuffer(arc.buf);
+    for (const ring of rings) {
+      gl.deleteBuffer(ring.pos);
+      gl.deleteBuffer(ring.idx);
+    }
   };
 }

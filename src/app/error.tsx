@@ -28,7 +28,7 @@ export default function AppError({ retry }: Props) {
   }, []);
 
   return (
-    <main id="main">
+    <main id="main" className="inner-page">
       <section className="band nf">
         <div className="in">
           <p className="eyebrow">Something went wrong</p>

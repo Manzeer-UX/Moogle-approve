@@ -14,13 +14,13 @@ const TAWK_SRC = "https://embed.tawk.to/625512d67b967b11798a449f/1g0e535n0";
 const THEME_ID = "ml-tawk-theme";
 const THEME_CSS = `
 html:root {
-  --tawk-header-background-color: #b9401d !important;
-  --tawk-header-background-color-alpha: #b9401d50 !important;
+  --tawk-header-background-color: var(--ml-tawk-accent) !important;
+  --tawk-header-background-color-alpha: color-mix(in srgb, var(--ml-tawk-accent) 31%, transparent) !important;
 }
-html .tawk-custom-color { background: #b9401d !important; }
-html .tawk-home-bg { background: #b9401d !important; }
+html .tawk-custom-color { background: var(--ml-tawk-accent) !important; }
+html .tawk-home-bg { background: var(--ml-tawk-accent) !important; }
 html .tawk-header-text { background: transparent !important; }
-html .tawk-agent-chat-bubble, html .tawk-agent-chat-bubble-dots { background: #b9401d !important; }
+html .tawk-agent-chat-bubble, html .tawk-agent-chat-bubble-dots { background: var(--ml-tawk-accent) !important; }
 `;
 
 /** Adds the theme sheet to every Tawk iframe that doesn't have it yet. */
@@ -35,7 +35,9 @@ function themeTawkFrames() {
     if (!doc?.head || doc.getElementById(THEME_ID)) continue;
     const style = doc.createElement("style");
     style.id = THEME_ID;
-    style.textContent = THEME_CSS;
+    // Tawk's text is white, so its embedded theme uses the deeper link color.
+    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent-ink").trim();
+    style.textContent = `html:root { --ml-tawk-accent: ${accent}; }\n${THEME_CSS}`;
     doc.head.appendChild(style);
   }
 }

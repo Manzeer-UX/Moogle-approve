@@ -32,6 +32,7 @@ const PATHS = {
     "M7 21V6M10 21V6M7 9l3 3M10 12l-3 3M7 15l3 3M5 21h7M3 6h18M3 6v3h3V6M7 6l1.5-4L10 6M8.5 2L21 6M8.5 2L3 6M17 6v6M15 12h4v3h-4z",
   columns: "M3 9l9-5 9 5zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M4 18h16M3 21h18",
   chevron: "M6 9l6 6 6-6",
+  arrowRight: "M4 12h16m-6-6 6 6-6 6",
   menu: "M4 7h16M4 12h16M4 17h16",
   close: "M6 6l12 12M18 6L6 18",
 } as const;

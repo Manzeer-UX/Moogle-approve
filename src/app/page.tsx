@@ -8,6 +8,7 @@ import { Talk } from "@/components/home/Talk";
 import { Why } from "@/components/home/Why";
 import { Work } from "@/components/home/Work";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import "@/styles/talk.css";
 import "./home.css";
 
 export default function HomePage() {

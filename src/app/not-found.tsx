@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <main id="main">
+      <main id="main" className="inner-page">
         <NotFoundContent />
       </main>
       <SiteFooter />

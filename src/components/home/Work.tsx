@@ -1,5 +1,6 @@
 import { TechChips } from "@/components/service/TechChips";
 import { CmsImage } from "@/components/ui/CmsImage";
+import { Icon } from "@/components/ui/Icon";
 import { MediaFallback } from "@/components/ui/MediaFallback";
 import { listCaseStudyHighlights, optional } from "@/lib/api/server";
 import { mediaUrl } from "@/lib/api/media";
@@ -53,7 +54,10 @@ export async function Work() {
                     </div>
                     <footer aria-hidden="true">
                       <span className="case-more">
-                        Read case study <span className="case-more-arrow">&#8594;</span>
+                        Read case study
+                        <span className="case-more-arrow">
+                          <Icon name="arrowRight" />
+                        </span>
                       </span>
                     </footer>
                   </div>

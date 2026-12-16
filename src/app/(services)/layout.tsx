@@ -7,7 +7,7 @@ import "./service.css";
 export default function ServicesLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <main id="main">{children}</main>
+      <main id="main" className="inner-page">{children}</main>
       <SiteFooter />
     </>
   );

@@ -6,7 +6,7 @@ import "./solution.css";
 export default function SolutionsLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <main id="main">{children}</main>
+      <main id="main" className="inner-page">{children}</main>
       <SiteFooter />
     </>
   );

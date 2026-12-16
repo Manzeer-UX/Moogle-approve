@@ -85,7 +85,7 @@
   padding: 22px;
 }
 .blog-card h3 {
-  font-size: 17px;
+  font-size: var(--fs-h4);
   line-height: 1.35;
 }
 .blog-card p {
@@ -155,15 +155,11 @@
 
 /* ---------- article ---------- */
 section.band.blog-hero:not(.svc-hero) {
-  padding-block: 56px 40px;
   background: var(--surface);
 }
 .blog-hero h1 {
   max-width: 24ch;
   margin-top: 14px;
-  font-size: var(--fs-h1);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
 }
 .blog-tags {
   display: flex;
@@ -184,9 +180,6 @@ section.band.blog-hero:not(.svc-hero) {
   font-family: var(--mono);
   font-size: 13px;
   color: var(--ink-3);
-}
-section.band.blog-main {
-  padding-block: 48px 96px;
 }
 .blog-grid {
   display: grid;
@@ -232,7 +225,7 @@ section.band.blog-main {
 
 /* stored article HTML */
 .blog-body {
-  font-size: 17px;
+  font-size: var(--fs-lede);
   line-height: 1.75;
   color: var(--ink-2);
   overflow-wrap: anywhere;
@@ -248,15 +241,8 @@ section.band.blog-main {
   letter-spacing: -0.02em;
 }
 .blog-body h2 {
-  font-size: clamp(24px, 2.4vw, 30px);
+  font-size: var(--fs-h2-compact);
   line-height: 1.2;
-}
-.blog-body h3 {
-  font-size: 21px;
-  line-height: 1.3;
-}
-.blog-body h4 {
-  font-size: 18px;
 }
 .blog-body p,
 .blog-body ul,
@@ -341,13 +327,7 @@ section.band.blog-main {
 }
 .blog-faq h2 {
   margin-bottom: 22px;
-  font-size: clamp(26px, 2.6vw, 34px);
-}
-.blog-faq-a {
-  padding: 0 20px 20px;
-  color: var(--ink-2);
-  font-size: 15.5px;
-  line-height: 1.65;
+  font-size: var(--fs-h2-compact);
 }
 .blog-faq-a > :first-child {
   margin-top: 0;
@@ -451,17 +431,8 @@ section.band.blog-main {
   .blog-search input {
     width: 100%;
   }
-  .blog-body {
-    font-size: 16px;
-  }
   .blog-author {
     flex-direction: column;
-  }
-}
-@media (max-width: 640px) {
-  /* match the 64px mobile band rhythm */
-  section.band.blog-main {
-    padding-bottom: 64px;
   }
 }
 

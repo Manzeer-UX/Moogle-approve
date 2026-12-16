@@ -1291,9 +1291,13 @@ body:has(> main.home) :where(*)::after {
   scroll-snap-type: x mandatory;
   scroll-padding-inline: max(16px, calc((100cqw - 1240px) / 2));
 }
+/* One column per stage. The cards share the rail's four rows (subgrid: number and name, text,
+   drawing, links), so their text, drawings and links line up and every drawing gets the same room. */
 .lc-rail {
-  display: flex;
-  gap: var(--block-gap);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: auto auto minmax(112px, 1fr) auto;
+  gap: 22px var(--block-gap);
   width: max-content;
   list-style: none;
   margin: 0;
@@ -1302,9 +1306,8 @@ body:has(> main.home) :where(*)::after {
 }
 .lc-card {
   display: grid;
-  grid-template-rows: auto auto minmax(112px, 1fr) auto;
-  gap: 22px;
-  flex: none;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
   width: clamp(280px, 30vw, 410px);
   padding: var(--tile-pad);
   background: var(--card);
@@ -1343,6 +1346,8 @@ body:has(> main.home) :where(*)::after {
 }
 .lc-solves {
   display: grid;
+  /* packed at the top: the shared row is as tall as the card with the most links */
+  align-content: start;
   justify-items: start;
   gap: 6px;
   padding-top: 16px;
@@ -1846,17 +1851,51 @@ body:has(> main.home) :where(*)::after {
       grid-template-rows: auto minmax(0, 1fr);
       align-content: center;
       height: calc(100svh - 72px);
-      padding-block: clamp(16px, 3vh, 40px);
+      /* about 32px on a 1080px-tall screen as before, down to 12px on the shortest pinned ones */
+      padding-block: clamp(8px, 7vh - 43px, 40px);
     }
     .lc-viewport {
       overflow: clip;
       scroll-snap-type: none;
+      /* its height (what is left for the cards) sizes the cards' spacing below */
+      container-type: size;
     }
+    /* Pinned, the cards are only as tall as the screen leaves room for, so everything in them
+       gives way to keep their Solves links inside: the spacing and the stage number tighten on
+       shorter screens, and the drawings take just the height that is left (the same for every
+       card) and are left out when that is too little to make them out. Tall screens keep the
+       full sizes. */
     .lc-rail {
       height: 100%;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      row-gap: clamp(12px, 2.6cqh, 22px);
       animation: lc-slide linear both;
       animation-timeline: --lc;
       animation-range: contain 0% contain 100%;
+    }
+    .lc-card {
+      padding-block: clamp(18px, 3.8cqh, 30px);
+    }
+    .lc-num {
+      font-size: min(clamp(2.5rem, 1.6rem + 2.4vw, 4rem), 8cqh);
+    }
+    .lc-dl {
+      gap: clamp(8px, 1.7cqh, 14px);
+    }
+    .lc-solves {
+      padding-top: clamp(10px, 2cqh, 16px);
+    }
+    .lc-art {
+      container: lc-art / size;
+    }
+    .sa {
+      /* as wide as fits the space's height too (the drawing is 240 by 110) */
+      width: min(100%, 250px, 218cqh);
+    }
+    @container lc-art (max-height: 52px) {
+      .sa {
+        display: none;
+      }
     }
   }
 }

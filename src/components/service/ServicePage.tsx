@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CmsImage } from "@/components/ui/CmsImage";
 import { FlowGraphic } from "@/components/ui/FlowGraphic";
 import { Icon } from "@/components/ui/Icon";
+import { MediaFallback } from "@/components/ui/MediaFallback";
 import { routeJsonLd, routeMetadata } from "@/lib/api/server";
 import { CASE_STUDIES_INTRO, type Insight } from "@/lib/case-studies";
 import { CONTACT_HREF, CONTACT_PAGE, pageHref, withBase } from "@/lib/routes";
@@ -103,9 +104,21 @@ function Points({ points }: { points?: string[] }) {
   );
 }
 
-function Cards({ items, compact }: { items: Item[]; compact?: boolean }) {
+/**
+ * How a block of cards is laid out. A page's card blocks take turns between a grid of cards and an
+ * index of numbered rows (title beside its text, like a specification), so a page made of several
+ * card blocks does not repeat one grid down its length. Compact blocks (facts, tools) stay a grid.
+ */
+type CardsLayout = "grid" | "rows";
+
+function cardLayouts(blocks: Block[]): (CardsLayout | undefined)[] {
+  let n = 0;
+  return blocks.map((b) => (b.kind === "cards" && !b.compact ? (n++ % 2 ? "rows" : "grid") : undefined));
+}
+
+function Cards({ items, compact, layout = "grid" }: { items: Item[]; compact?: boolean; layout?: CardsLayout }) {
   return (
-    <ul className={`svc-cards${items.length === 4 ? " c2" : ""}${compact ? " compact" : ""}`}>
+    <ul className={`svc-cards${layout === "rows" ? " rows" : ""}${items.length === 4 ? " c2" : ""}${compact ? " compact" : ""}`}>
       {items.map((it, i) => (
         <li key={`${i}-${it.title}`}>
           {!compact && <span className="svc-n">{num(i)}</span>}
@@ -129,7 +142,7 @@ function Stars({ rating }: { rating?: number }) {
   );
 }
 
-function BlockView({ block, id, live }: { block: Block; id: string; live: LiveData }) {
+function BlockView({ block, id, live, layout }: { block: Block; id: string; live: LiveData; layout?: CardsLayout }) {
   if (block.kind === "banner") {
     return (
       <section className="band svc-banner-s" id={id}>
@@ -250,7 +263,7 @@ function BlockView({ block, id, live }: { block: Block; id: string; live: LiveDa
         {block.kind === "cards" && (
           <>
             {block.label && <div className="svc-label">{block.label}</div>}
-            <Cards items={block.items} compact={block.compact} />
+            <Cards items={block.items} compact={block.compact} layout={layout} />
             {block.footnote && <p className="lede svc-foot">{block.footnote}</p>}
           </>
         )}
@@ -398,6 +411,7 @@ export async function ServicePage({ data }: { data: ServicePageData }) {
   const flow = data.hero.image ? undefined : data.flow;
   const showGlance =
     !data.hero.image && !flow && data.glance !== false && highlights.length > 0 && cardsBlock?.kind === "cards";
+  const layouts = cardLayouts(data.blocks);
 
   return (
     <>
@@ -435,7 +449,9 @@ export async function ServicePage({ data }: { data: ServicePageData }) {
             )}
           </div>
           {data.hero.image && (
-            <div className="svc-hero-img">
+            // data-media: if the CMS file is missing, MediaFallback marks the image and the hero
+            // drops the empty frame (styles/site-patterns.css).
+            <div className="svc-hero-img" data-media>
               <CmsImage
                 src={data.hero.image}
                 alt={data.hero.imageAlt ?? ""}
@@ -479,7 +495,7 @@ export async function ServicePage({ data }: { data: ServicePageData }) {
       </section>
 
       {data.blocks.map((b, i) => (
-        <BlockView block={b} id={`s${i}`} key={i} live={live} />
+        <BlockView block={b} id={`s${i}`} key={i} live={live} layout={layouts[i]} />
       ))}
 
       {data.faq.length > 0 && (
@@ -489,12 +505,16 @@ export async function ServicePage({ data }: { data: ServicePageData }) {
               <div className="eyebrow">FAQ</div>
               <h2>Frequently Asked Questions</h2>
             </div>
+            {/* The homepage's FAQ: each question led by a plus that turns into a cross; answers open
+                independently so they can be compared (styles/site-patterns.css). */}
             <div className="svc-faq-l">
               {data.faq.map((f, i) => (
-                <details name="faq" open={i === 0} key={f.q}>
+                <details open={i === 0} key={f.q}>
                   <summary>
-                    <span>{f.q}</span>
-                    <i aria-hidden="true" />
+                    <span className="faq-i" aria-hidden="true">
+                      <Icon name="plus" />
+                    </span>
+                    <span className="faq-t">{f.q}</span>
                   </summary>
                   <p>{f.a}</p>
                 </details>
@@ -513,6 +533,7 @@ export async function ServicePage({ data }: { data: ServicePageData }) {
       {data.insights !== false && <Insights items={live.insights} />}
 
       {data.contact !== false && <Talk />}
+      {data.hero.image && <MediaFallback />}
     </>
   );
 }

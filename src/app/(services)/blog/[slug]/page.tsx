@@ -7,6 +7,7 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { Talk } from "@/components/home/Talk";
 import { JsonLd, toJsonLd } from "@/components/seo/JsonLd";
 import { CmsImage } from "@/components/ui/CmsImage";
+import { Icon } from "@/components/ui/Icon";
 import { absoluteMediaUrl, mediaUrl } from "@/lib/api/media";
 import { SITE_URL } from "@/lib/api/config";
 import {
@@ -171,10 +172,12 @@ export default async function BlogPostPage({ params }: Props) {
                 <h2 id="faq-t">Frequently Asked Questions</h2>
                 <div className="svc-faq-l">
                   {questions.map((q, i) => (
-                    <details name="faq" open={i === 0} key={q.id}>
+                    <details open={i === 0} key={q.id}>
                       <summary>
-                        <span>{q.question}</span>
-                        <i aria-hidden="true" />
+                        <span className="faq-i" aria-hidden="true">
+                          <Icon name="plus" />
+                        </span>
+                        <span className="faq-t">{q.question}</span>
                       </summary>
                       <div className="blog-faq-a" dangerouslySetInnerHTML={{ __html: renderStoredHtml(q.answer, [], path) }} />
                     </details>

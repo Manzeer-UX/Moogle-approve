@@ -55,7 +55,7 @@ section.band.ct-hero {
   margin-top: 16px;
   font-family: var(--mono);
   font-size: 12px;
-  font-weight: 700
+  font-weight: 700;
   color: var(--ink-3);
 }
 .ct-steps b {

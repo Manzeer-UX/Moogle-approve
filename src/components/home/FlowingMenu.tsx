@@ -15,11 +15,13 @@ const REPEAT = 6;
 
 /**
  * FlowingMenu, after React Bits (reactbits.dev, `@react-bits/FlowingMenu-TS-CSS`; its Hugeicons
- * are swapped for react-icons): rows divided by hairlines (columns in the wide hero). Pointing at a row slides a band in
- * from the edge the pointer came through, with the destination's name flowing across it; leaving
- * slides it out through the nearest edge. Keyboard focus opens the band too. The rows are plain
- * links, so touch, keyboard and screen readers work without the effect. With reduced motion the
- * band appears in place and its text stands still (app/home.css).
+ * are swapped for react-icons): each entry is a raised card (side by side in the wide hero,
+ * stacked below it). Pointing at a card lifts it and slides a band in from the edge the pointer
+ * came through, with the destination's name flowing across it; leaving slides it out through the
+ * nearest edge. Keyboard focus does the same. The list item stays put and takes the pointer while
+ * the card inside it lifts, so the card never moves out from under the pointer. The entries are
+ * plain links, so touch, keyboard and screen readers work without the effect. With reduced motion
+ * the band appears in place and its text stands still (app/home.css).
  */
 export function FlowingMenu({ items, labelledBy }: { items: FlowingItem[]; labelledBy?: string }) {
   const rows = useRef<(HTMLLIElement | null)[]>([]);
@@ -65,26 +67,28 @@ export function FlowingMenu({ items, labelledBy }: { items: FlowingItem[]; label
           data-rv
           style={{ "--i": i + 2 } as CSSProperties}
         >
-          <a className="fm-link" href={item.href}>
-            <span className="fm-n" aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="fm-i" aria-hidden="true">
-              {item.icon}
-            </span>
-            <span className="fm-t">{item.text}</span>
-            <span className="fm-a" aria-hidden="true">
-              <Icon name="arrowRight" />
-            </span>
-          </a>
-          <div className="fm-band" aria-hidden="true">
-            <div className="fm-track">
-              {Array.from({ length: REPEAT * 2 }, (_, k) => (
-                <Fragment key={k}>
-                  <span className="fm-m">{item.marquee}</span>
-                  <span className="fm-sep">{item.icon}</span>
-                </Fragment>
-              ))}
+          <div className="fm-card">
+            <a className="fm-link" href={item.href}>
+              <span className="fm-n" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="fm-i" aria-hidden="true">
+                {item.icon}
+              </span>
+              <span className="fm-t">{item.text}</span>
+              <span className="fm-a" aria-hidden="true">
+                <Icon name="arrowRight" />
+              </span>
+            </a>
+            <div className="fm-band" aria-hidden="true">
+              <div className="fm-track">
+                {Array.from({ length: REPEAT * 2 }, (_, k) => (
+                  <Fragment key={k}>
+                    <span className="fm-m">{item.marquee}</span>
+                    <span className="fm-sep">{item.icon}</span>
+                  </Fragment>
+                ))}
+              </div>
             </div>
           </div>
         </li>

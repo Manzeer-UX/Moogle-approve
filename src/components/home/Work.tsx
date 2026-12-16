@@ -1,45 +1,48 @@
+import type { CSSProperties } from "react";
 import { TechChips } from "@/components/service/TechChips";
+import { BlurText } from "@/components/ui/BlurText";
 import { CmsImage } from "@/components/ui/CmsImage";
 import { Icon } from "@/components/ui/Icon";
 import { MediaFallback } from "@/components/ui/MediaFallback";
+import { RevealSection } from "@/components/ui/RevealSection";
 import { listCaseStudyHighlights, optional } from "@/lib/api/server";
 import { mediaUrl } from "@/lib/api/media";
 import { pageHref } from "@/lib/routes";
+import { WorkIndex } from "./WorkIndex";
 
-/** The latest case study is featured above the next two. The title link covers the whole card. */
+/** The three latest case studies as an index; the title link covers its whole row. */
 export async function Work() {
   const cases = await optional(listCaseStudyHighlights(3), [], "homepage case studies");
 
   return (
-    <section className="band work" id="work">
+    <RevealSection className="band work" id="work" threshold={0.15}>
       <div className="in">
-        <div className="work-h">
-          <div>
-            <div className="eyebrow">Work we&apos;ve delivered</div>
-            <h2>Proof, not promises</h2>
-          </div>
+        <div className="eyebrow" data-rv>
+          Work we&apos;ve delivered
         </div>
+        <h2>
+          <BlurText text="Proof, not promises" />
+        </h2>
         {cases.length > 0 && (
-          <div className="cases">
+          <WorkIndex>
             {cases.map((c, i) => {
               const href = pageHref(`case-study/${c.slug}`);
               const img = mediaUrl(c.image);
-              const lead = i === 0;
               const meta = [...new Set([c.industry, c.category].filter(Boolean))].join(" ");
               return (
-                <article className={lead ? "case lead" : "case"} key={c.slug} data-media>
+                <article className="case" key={c.slug} data-media>
                   {img && (
                     <div className="case-media">
                       <CmsImage
                         src={img}
                         alt={c.imageAlt ?? ""}
-                        width={lead ? 1200 : 800}
-                        height={lead ? 900 : 450}
-                        sizes={lead ? "(max-width: 900px) 100vw, 680px" : "(max-width: 900px) 100vw, 610px"}
+                        width={1200}
+                        height={900}
+                        sizes="(max-width: 900px) 100vw, 700px"
                       />
                     </div>
                   )}
-                  <div className="case-copy">
+                  <div className="case-copy" data-rv style={{ "--i": i + 1 } as CSSProperties}>
                     <header>
                       {meta && <p className="case-meta">{meta}</p>}
                       <h3>
@@ -55,19 +58,17 @@ export async function Work() {
                     <footer aria-hidden="true">
                       <span className="case-more">
                         Read case study
-                        <span className="case-more-arrow">
-                          <Icon name="arrowRight" />
-                        </span>
+                        <Icon name="arrowRight" />
                       </span>
                     </footer>
                   </div>
                 </article>
               );
             })}
-          </div>
+          </WorkIndex>
         )}
       </div>
       <MediaFallback />
-    </section>
+    </RevealSection>
   );
 }

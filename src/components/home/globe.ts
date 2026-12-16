@@ -263,7 +263,7 @@ function buffer(gl: WebGLRenderingContext, data: BufferSource, target: number = 
 
 export function mountGlobe(canvas: HTMLCanvasElement): () => void {
   const hero = canvas.parentElement as HTMLElement;
-  const picker = hero.querySelector<HTMLElement>(".picker");
+  const picker = hero.querySelector<HTMLElement>(".globe-anchor, .picker");
   const attrs: WebGLContextAttributes = { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" };
   // With no usable GPU the browser falls back to software rendering, where every frame blocks the
   // main thread for ~85 ms. There the globe is drawn once and kept still rather than animated.
@@ -363,7 +363,7 @@ export function mountGlobe(canvas: HTMLCanvasElement): () => void {
     focal = H / 2 / Math.tan(FOV / 2);
     const wpp = (2 * CAM_Z * Math.tan(FOV / 2)) / H; // world units per CSS pixel at z = 0
     if (picker && W >= 900) {
-      // centre the globe behind the picker card, 70% across and 36% down
+      // centre the globe on its anchor box (formerly the picker card), 70% across and 36% down
       const o = offsetIn(picker, hero);
       const cx = o.x + picker.offsetWidth * 0.7, cy = o.y + picker.offsetHeight * 0.36;
       base.x = (cx - W / 2) * wpp;

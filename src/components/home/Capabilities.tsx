@@ -1,36 +1,48 @@
+import type { CSSProperties } from "react";
+import { BlurText } from "@/components/ui/BlurText";
 import { Icon } from "@/components/ui/Icon";
-import { CAPABILITIES, INDUSTRIES } from "@/lib/content";
+import { RevealSection } from "@/components/ui/RevealSection";
+import { CAPABILITIES } from "@/lib/content";
 import { pageHref } from "@/lib/routes";
-import { CapabilitiesExplorer } from "./CapabilitiesExplorer";
+import { ScrollStack } from "./ScrollStack";
 
-/** Capabilities & Solutions: pick one of four categories to see its solutions, then the industries we serve. */
+/** Capabilities & Solutions: the four categories as a ScrollStack of cards, each listing its solutions. */
 export function Capabilities() {
-  const categories = CAPABILITIES.map((cat) => ({
-    title: cat.title,
-    icon: cat.icon,
-    text: cat.text,
-    items: cat.items.map((s) => ({ title: s.title, text: s.text, href: pageHref(s.slug) })),
-  }));
   return (
-    <section className="band" id="capabilities">
+    <RevealSection className="band" id="capabilities" threshold={0.1}>
       <div className="in">
-        <h2>Capabilities &amp; Solutions</h2>
+        <h2>
+          <BlurText text="Capabilities & Solutions" />
+        </h2>
 
-        <CapabilitiesExplorer categories={categories} />
-
-        <div className="ind-line">
-          <h3>Industries We Serve</h3>
-          <p className="lede">Intelligence built around how your sector actually operates.</p>
-          <ul>
-            {INDUSTRIES.map((ind) => (
-              <li key={ind.name}>
-                <Icon name={ind.icon} />
-                <span>{ind.name}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ScrollStack>
+          {CAPABILITIES.map((cat, i) => (
+            <article className="ss-card cap-card" key={cat.title} style={{ "--i": i } as CSSProperties}>
+              <header className="cap-card-h">
+                <span className="cap-card-n">
+                  <Icon name={cat.icon} />
+                  Category {i + 1}:
+                </span>
+                <h3>{cat.title}</h3>
+                <p>{cat.text}</p>
+              </header>
+              <ul className="cap-items">
+                {cat.items.map((s) => (
+                  <li key={s.slug}>
+                    <a className="cap-it" href={pageHref(s.slug)}>
+                      <b>{s.title}</b>
+                      <span className="cap-it-desc">{s.text}</span>
+                      <span className="cap-it-arrow">
+                        <Icon name="arrowRight" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </ScrollStack>
       </div>
-    </section>
+    </RevealSection>
   );
 }

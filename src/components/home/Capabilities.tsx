@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { BlurText } from "@/components/ui/BlurText";
 import { Icon } from "@/components/ui/Icon";
 import { RevealSection } from "@/components/ui/RevealSection";
@@ -17,7 +16,7 @@ export function Capabilities() {
 
         <ScrollStack>
           {CAPABILITIES.map((cat, i) => (
-            <article className="ss-card cap-card" key={cat.title} style={{ "--i": i } as CSSProperties}>
+            <article className="ss-card cap-card" key={cat.title}>
               <header className="cap-card-h">
                 <span className="cap-card-n">
                   <Icon name={cat.icon} />

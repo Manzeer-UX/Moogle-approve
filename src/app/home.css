@@ -591,12 +591,22 @@ body:has(> main.home) :where(*)::after {
   border-radius: var(--card-radius);
   transform-origin: 50% 0;
 }
-/* Pinned one under the other, 24px apart, only where a whole card fits on screen. */
+/* Pinned at one height, only where a whole card fits on screen: each card slides up over the last,
+   which fades away beneath it (ScrollStack), so only the card on top is seen. */
 @media (min-width: 901px) and (min-height: 700px) {
   .ss-card {
     position: sticky;
-    top: calc(104px + var(--i) * 24px);
+    top: 104px;
   }
+}
+/* A covered card that holds keyboard focus comes back to the front, so the focused link is seen. */
+.ss-card:has(:focus-visible) {
+  z-index: 1;
+  opacity: 1 !important;
+  scale: none !important;
+  filter: none !important;
+  clip-path: none !important;
+  pointer-events: auto !important;
 }
 .cap-card-h {
   display: grid;

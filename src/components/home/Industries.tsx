@@ -1,23 +1,14 @@
-import { Fragment, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { BlurText } from "@/components/ui/BlurText";
 import { Icon } from "@/components/ui/Icon";
 import { RevealSection } from "@/components/ui/RevealSection";
 import { INDUSTRIES } from "@/lib/content";
-import { ScrollVelocity } from "./ScrollVelocity";
 
-/** Industries We Serve: the sectors as two ScrollVelocity rows (the list itself is read to assistive technology). */
+/**
+ * Industries We Serve: every sector at once, as an index of numbered tiles in one ruled panel
+ * (three across on wide screens, a list on narrow ones), rising in one after another.
+ */
 export function Industries() {
-  const half = Math.ceil(INDUSTRIES.length / 2);
-  const row = (list: typeof INDUSTRIES) =>
-    list.map((ind) => (
-      <Fragment key={ind.name}>
-        <span className="sv-word">{ind.name}</span>
-        <span className="sv-sep">
-          <Icon name={ind.icon} />
-        </span>
-      </Fragment>
-    ));
-
   return (
     <RevealSection className="band ind" id="industries" threshold={0.15}>
       <div className="in">
@@ -29,14 +20,21 @@ export function Industries() {
             Intelligence built around how your sector actually operates.
           </p>
         </div>
-        <ul className="visually-hidden">
-          {INDUSTRIES.map((ind) => (
-            <li key={ind.name}>{ind.name}</li>
-          ))}
-        </ul>
-      </div>
-      <div data-rv style={{ "--i": 2 } as CSSProperties}>
-        <ScrollVelocity rows={[row(INDUSTRIES.slice(0, half)), row(INDUSTRIES.slice(half))]} />
+        <div className="ind-wrap">
+          <ul className="ind-grid">
+            {INDUSTRIES.map((ind, i) => (
+              <li key={ind.name} className="ind-i" data-rv style={{ "--i": i + 2 } as CSSProperties}>
+                <span className="ind-ic" aria-hidden="true">
+                  <Icon name={ind.icon} />
+                </span>
+                <span className="ind-n" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="ind-name">{ind.name}</h3>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </RevealSection>
   );

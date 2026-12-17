@@ -10,7 +10,6 @@ export function Hero() {
   const challenges = CHALLENGES.map((c) => ({
     href: pageHref(c.slug),
     text: c.question,
-    marquee: c.label,
     icon: <Icon name={c.icon} />,
   }));
 
@@ -46,7 +45,7 @@ export function Hero() {
           <div className="globe-anchor" aria-hidden="true" />
         </div>
 
-        {/* The five challenge entry points, as a FlowingMenu row along the foot of the hero. */}
+        {/* The five challenge entry points, as a row of cards along the foot of the hero. */}
         <div className="h-pick" id="pick">
           <div className="h-pick-h">
             <b id="pick-title">Where is your AI roadmap encountering friction?</b>

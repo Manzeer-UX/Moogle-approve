@@ -16,8 +16,8 @@ import {
 import { Icon } from "@/components/ui/Icon";
 import { useArmedReveal } from "@/components/ui/useArmedReveal";
 
-/** How long each stage shows while the chart plays on its own. */
-const CYCLE_MS = 3200;
+/** How long each stage shows while the chart plays on its own: stage 01, the simplest, is shorter. */
+const DWELL_MS = [1200, 2600, 2600];
 /** One beat for every loop in the drawing (app/home.css --beat), so all its motion stays in step. */
 const BEAT_MS = 2200;
 const R = 30;
@@ -53,12 +53,13 @@ const stageLabel = (i: number) => `Stage ${String(i + 1).padStart(2, "0")}`;
  * reaches the platform together, the platform answers on arrival, and across the enterprise the
  * replies go back out on the half beat.
  *
- * The stages are tabs in a row above the drawing. The chart plays through them on its own while it
- * is on screen; choosing a stage (click, or arrow keys) jumps there and the play carries on from
- * it. It holds on the active stage while the pointer is over the stage cards (not the drawing) and
- * while a keyboard user is on the tabs. Off screen before its turn it waits at stage
- * 01; without JavaScript, or with reduced motion, it shows stage 03 and changes only when a stage
- * is chosen.
+ * The stages are tabs in a row above the drawing. The chart plays through them on its own, without
+ * stopping, while it is on screen. Choosing a stage (click, or arrow keys) stops the play on that
+ * stage and shows it as the active card, so its part of the drawing stays in view; a click
+ * anywhere outside the stages, Escape, or scrolling the chart out of view lets the play carry on.
+ * It also holds while a keyboard user is on the tabs. Off screen
+ * before its turn it waits at stage 01; without JavaScript, or with reduced motion, it shows
+ * stage 03 and changes only when a stage is chosen.
  */
 export function OperatingModelChart({
   stages,
@@ -67,16 +68,16 @@ export function OperatingModelChart({
   stages: { title: string; text: string }[];
   rows: { label: string; cells: string[] }[];
 }) {
-  const [ref, phase] = useArmedReveal<HTMLDivElement>(0.25);
+  const [ref, phase] = useArmedReveal<HTMLDivElement>(0.05);
   const last = stages.length - 1;
   const [tick, setTick] = useState(-1);
-  // bumped when a stage is chosen, so that stage gets a full turn before the play moves on
-  const [restart, setRestart] = useState(0);
+  // a chosen stage stays until a click outside the stages, Escape, or the chart leaving the screen
+  const [pinned, setPinned] = useState(false);
   const [hold, setHold] = useState(false);
-  const [hover, setHover] = useState(false);
   const [visible, setVisible] = useState(false);
   const [motion, setMotion] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tablist = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -84,7 +85,13 @@ export function OperatingModelChart({
     const sync = () => setMotion(!reduce.matches);
     sync();
     reduce.addEventListener("change", sync);
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setVisible(entry.isIntersecting);
+        if (!entry.isIntersecting) setPinned(false);
+      },
+      { threshold: 0.05 },
+    );
     if (el) io.observe(el);
     return () => {
       reduce.removeEventListener("change", sync);
@@ -92,24 +99,41 @@ export function OperatingModelChart({
     };
   }, [ref]);
 
+  // While a stage is held, a press anywhere outside the stage cards (or Escape) lets the play go on.
+  useEffect(() => {
+    if (!pinned) return;
+    const onDown = (e: globalThis.PointerEvent) => {
+      if (!tablist.current?.contains(e.target as Node)) setPinned(false);
+    };
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") setPinned(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [pinned]);
+
   // Before it plays: stage 01 while waiting off screen (or just revealed), otherwise the last stage.
   const idle = phase === "armed" || phase === "play" ? 0 : last;
-  const playing = motion && !hold && !hover && visible && phase !== "armed";
+  const playing = motion && !pinned && !hold && visible && phase !== "armed";
+
+  const stage = tick < 0 ? idle : tick;
 
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setInterval(
-      () => setTick((t) => (t < 0 ? (idle + 1) % stages.length : (t + 1) % stages.length)),
-      CYCLE_MS,
+    const timer = window.setTimeout(
+      () => setTick((stage + 1) % stages.length),
+      DWELL_MS[stage] ?? DWELL_MS[DWELL_MS.length - 1],
     );
-    return () => clearInterval(timer);
-  }, [playing, idle, stages.length, restart]);
-
-  const stage = tick < 0 ? idle : tick;
+    return () => clearTimeout(timer);
+  }, [playing, stage, stages.length]);
   const pick = (i: number, focus = false) => {
     const n = (i + stages.length) % stages.length;
     setTick(n);
-    setRestart((r) => r + 1);
+    setPinned(true);
     if (focus) tabs.current[n]?.focus();
   };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -135,19 +159,17 @@ export function OperatingModelChart({
       className="omg"
       data-stage={stage}
       data-playing={playing || undefined}
-      style={{ "--cycle": `${CYCLE_MS}ms` } as CSSProperties}
+      data-pinned={pinned || undefined}
     >
       <div className="omg-head">
         <div className="omx-ax" aria-hidden="true">
           Business value <Icon name="arrowUp" className="ax-i" />
         </div>
-        {/* pointing at the stage cards holds the active stage; the drawing keeps playing under the pointer */}
         <div
+          ref={tablist}
           className="omg-tabs"
           role="tablist"
           aria-label="Stages"
-          onPointerEnter={(e) => e.pointerType !== "touch" && setHover(true)}
-          onPointerLeave={() => setHover(false)}
           onKeyDown={onKeyDown}
           onFocus={(e) => setHold(e.target.matches(":focus-visible"))}
           onBlur={() => setHold(false)}
@@ -169,8 +191,6 @@ export function OperatingModelChart({
               <span className="omg-tab-n">{stageLabel(i)}</span>
               <b>{s.title}</b>
               <span className="omg-tab-t">{s.text}</span>
-              {/* the time left on this stage while the chart plays on its own */}
-              {i === stage && <i className="omg-timer" key={`${stage}-${restart}`} aria-hidden="true" />}
             </button>
           ))}
         </div>
